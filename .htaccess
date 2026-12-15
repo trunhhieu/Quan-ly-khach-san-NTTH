@@ -1,0 +1,31 @@
+RewriteEngine On
+Options -Indexes
+# Keep admin interface files behind Laravel authentication. Never serve this directory directly.
+RewriteRule ^frontend/admin/pages/?$ /Quanlykhachsan/admin/dashboard.html [R=302,L,NC]
+RewriteRule ^frontend/admin/pages/dashboard\.html$ /Quanlykhachsan/admin/dashboard.html [R=302,L,NC]
+RewriteRule ^frontend/admin/pages/banners\.html$ /Quanlykhachsan/admin/dashboard.html#content [R=302,L,NC,NE]
+
+# Keep the backend source tree private when the project root is the web root.
+RewriteRule ^backend(?:/|$) - [F,END,NC]
+RewriteRule ^$ index.php [END]
+
+# Dispatch the preserved standalone pages and old PHP endpoints from their new homes.
+RewriteRule ^(booking|change-password|home|my-bookings|policies|profile|room-detail|rooms|services|support)\.php$ backend/legacy/customer/$1.php [END]
+RewriteCond %{REQUEST_URI} ^(.*/)customer/[^/]+$
+RewriteRule ^customer/(booking|change-password|home|my-bookings|policies|profile|room-detail|rooms|services|support)\.php$ %1$1.php [R=307,END]
+RewriteRule ^routes/(booking-review|change-password|legacy-api|profile)\.php$ backend/legacy/routes/$1.php [END]
+RewriteRule ^staff/(api|auth|index|logout)\.php$ backend/legacy/staff/$1.php [END]
+
+# Older PHP pages request these paths; serve the frontend copies without changing their URLs.
+RewriteRule ^staff/assets/(.*)$ frontend/assets/staff/$1 [END]
+RewriteRule ^assets/(.*)$ frontend/assets/$1 [END]
+
+# Laravel and legacy staff asset URLs resolve to the single canonical frontend copy.
+RewriteRule ^client/(css|js|images)/(.*)$ frontend/assets/$1/$2 [END]
+RewriteRule ^staff/(css|js)/(.*)$ frontend/assets/staff/$3 [END]
+
+# Laravel handles all remaining application URLs. Interface/ remains directly accessible.
+DirectoryIndex index.php index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [END]

@@ -1,0 +1,2277 @@
+
+/* =========================================
+   ROOM DETAIL - NTTH HOTEL
+   GIAO DIEN CHI TIET PHONG
+========================================= */
+
+
+/* =========================================
+   1. TRANG CHI TIET PHONG
+========================================= */
+
+.room-detail-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 20px 80px;
+    background: #f7f8fa;
+    box-sizing: border-box;
+}
+
+.room-detail-page *,
+.room-detail-page *::before,
+.room-detail-page *::after {
+    box-sizing: border-box;
+}
+
+.room-detail-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   2. DUONG DAN QUAY LAI
+========================================= */
+
+.room-detail-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 25px;
+
+    font-size: 14px;
+    color: #777;
+}
+
+.room-detail-breadcrumb a {
+    color: #1677d2;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.room-detail-breadcrumb a:hover {
+    color: #095ba9;
+    text-decoration: underline;
+}
+
+.room-detail-breadcrumb span:last-child {
+    color: #333;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   3. TEN PHONG
+========================================= */
+
+.room-detail-heading {
+    margin-bottom: 25px;
+}
+
+.room-detail-heading h1 {
+    margin: 0 0 12px;
+
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    color: #222;
+}
+
+.room-detail-heading p {
+    margin: 0;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: #666;
+}
+
+
+/* =========================================
+   4. THU VIEN ANH
+========================================= */
+
+.room-detail-gallery-section {
+    width: 100%;
+    margin-bottom: 35px;
+}
+
+/*
+   Bo cuc gallery:
+
+   1 anh lon ben trai
+   6 anh nho ben phai
+   2 hang x 3 cot
+*/
+
+.room-detail-gallery {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2fr)
+        minmax(0, 1.35fr);
+
+    gap: 10px;
+
+    width: 100%;
+    height: 440px;
+}
+
+
+/* ANH LON */
+
+.gallery-main {
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+    border-radius: 12px;
+
+    background: #e5e7eb;
+}
+
+.gallery-main img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.3s ease;
+}
+
+
+/* 6 ANH NHO */
+
+.gallery-side {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    grid-template-rows:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+.gallery-thumb {
+    position: relative;
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+    border-radius: 10px;
+
+    background: #e5e7eb;
+}
+
+.gallery-thumb img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.3s ease;
+}
+
+
+/* HIEU UNG ANH */
+
+.gallery-main:hover img,
+.gallery-thumb:hover img {
+    transform: scale(1.04);
+}
+
+.gallery-more {
+    cursor: pointer;
+}
+
+
+/* XEM TAT CA HINH ANH */
+
+.gallery-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px;
+
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+}
+
+
+/* =========================================
+   5. KHUNG NOI DUNG CHUNG
+========================================= */
+
+.room-detail-info-section,
+.room-detail-services-section,
+.room-detail-price-section,
+.room-detail-reviews-section {
+    width: 100%;
+
+    margin-bottom: 25px;
+    padding: 30px;
+
+    background: #fff;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+
+    box-shadow:
+        0 3px 15px rgba(0, 0, 0, 0.035);
+}
+
+
+/* =========================================
+   6. TIEU DE CAC KHU VUC
+========================================= */
+
+.room-detail-info-section h2,
+.room-detail-services-section h2,
+.room-detail-price-section h2,
+.room-detail-reviews-section h2 {
+    margin: 0 0 22px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #edf0f3;
+
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: #222;
+}
+
+
+/* =========================================
+   7. THONG TIN PHONG
+========================================= */
+
+.room-detail-info {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px 35px;
+}
+
+.room-detail-info p {
+    margin: 0;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: #555;
+}
+
+.room-detail-info strong {
+    color: #333;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   8. DICH VU BO SUNG
+========================================= */
+
+
+/* KHUNG DICH VU */
+
+.room-detail-services-section {
+    padding: 32px;
+
+    border-color: #e5eaf0;
+    border-radius: 16px;
+
+    box-shadow:
+        0 4px 18px rgba(0, 0, 0, 0.035);
+}
+
+
+/* TIEU DE */
+
+.room-detail-services-section h2 {
+    margin-bottom: 16px;
+    padding-bottom: 18px;
+
+    font-size: 25px;
+    color: #202733;
+}
+
+
+/* MO TA */
+
+.room-detail-services-section .room-service-description {
+    margin: 0 0 25px;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: #717b8a;
+}
+
+
+/* DANH SACH DICH VU */
+
+.room-detail-services-section .room-service-list {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+
+/* THE DICH VU */
+
+.room-detail-services-section .room-service-item {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    min-width: 0;
+    min-height: 135px;
+
+    padding: 22px;
+
+    background: #fff;
+
+    border: 1px solid #dfe5ec;
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+
+/* HOVER THE DICH VU */
+
+.room-detail-services-section .room-service-item:hover {
+    border-color: #86b9eb;
+    background: #f8fbff;
+
+    box-shadow:
+        0 5px 16px rgba(21, 105, 185, 0.07);
+
+    transform: translateY(-2px);
+}
+
+
+/* CHECKBOX */
+
+.room-detail-services-section .room-service-checkbox {
+    width: 21px;
+    height: 21px;
+
+    flex-shrink: 0;
+
+    margin: 2px 0 0;
+
+    accent-color: #1677d2;
+
+    cursor: pointer;
+}
+
+
+/* NOI DUNG DICH VU */
+
+.room-detail-services-section .room-service-info {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 9px;
+    min-width: 0;
+}
+
+.room-detail-services-section .room-service-info h3 {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: #263241;
+}
+
+.room-detail-services-section .room-service-info p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    color: #778292;
+}
+
+
+/* THE DICH VU DUOC CHON */
+
+.room-detail-services-section
+.room-service-item:has(.room-service-checkbox:checked) {
+    background: #f0f7ff;
+
+    border-color: #1677d2;
+
+    box-shadow:
+        0 0 0 1px rgba(22, 119, 210, 0.12);
+}
+
+.room-detail-services-section
+.room-service-item:has(.room-service-checkbox:checked)
+.room-service-info h3 {
+    color: #1268ba;
+}
+
+
+/* TRANG THAI FOCUS */
+
+.room-detail-services-section
+.room-service-item:focus-within {
+    outline: 2px solid #1677d2;
+    outline-offset: 2px;
+}
+
+
+/* =========================================
+   9. SO NGUOI SU DUNG DICH VU
+========================================= */
+
+.room-detail-services-section .room-service-guests {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+    gap: 16px;
+
+    margin: 0 0 15px;
+    padding: 20px 24px;
+
+    background: #f7f9fc;
+
+    border: 1px solid #edf0f4;
+    border-radius: 12px;
+}
+
+.room-detail-services-section .room-service-guests label {
+    margin: 0;
+
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: #333c49;
+}
+
+.room-detail-services-section .room-service-guests select {
+    min-width: 150px;
+    min-height: 44px;
+
+    padding: 10px 14px;
+
+    background: #fff;
+
+    border: 1px solid #dce3eb;
+    border-radius: 9px;
+
+    font-size: 15px;
+    color: #263241;
+
+    outline: none;
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.room-detail-services-section
+.room-service-guests select:focus {
+    border-color: #1677d2;
+
+    box-shadow:
+        0 0 0 3px rgba(22, 119, 210, 0.12);
+}
+
+
+/* =========================================
+   10. GHI CHU DICH VU
+========================================= */
+
+.room-detail-services-section .room-service-note {
+    margin: 12px 0 24px;
+
+    font-size: 13px;
+    line-height: 1.7;
+
+    color: #7c8797;
+}
+
+
+/* =========================================
+   11. TONG CHI PHI DICH VU
+========================================= */
+
+.room-detail-services-section .room-service-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-top: 0;
+    padding: 22px 24px;
+
+    background: #edf6ff;
+
+    border: 1px solid #d8eafd;
+    border-radius: 12px;
+}
+
+.room-detail-services-section
+.room-service-summary span {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    color: #263241;
+}
+
+.room-detail-services-section
+.room-service-summary strong {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    color: #146fc3;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   12. GIA PHONG
+========================================= */
+
+.room-detail-price-section > p {
+    margin: 0 0 14px;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: #555;
+}
+
+.room-detail-price-section del {
+    color: #999;
+}
+
+.room-detail-price-section strong {
+    color: #222;
+}
+
+
+/* =========================================
+   13. BANG CHI TIET GIA
+========================================= */
+
+.room-price-summary {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+}
+
+.room-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    color: #555;
+}
+
+.room-price-row span {
+    min-width: 0;
+}
+
+.room-price-row strong {
+    font-weight: 600;
+    color: #222;
+    text-align: right;
+}
+
+
+/* =========================================
+   14. TONG TIEN CUOI CUNG
+========================================= */
+
+.room-payment-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    box-sizing: border-box;
+    width: min(480px, calc(100% - 32px));
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    padding: clamp(20px, 4vw, 30px);
+    border: 1px solid #e8eaee;
+    border-radius: 16px;
+    background: #fff;
+    color: #26313f;
+    box-shadow: 0 20px 70px #18202e33;
+    font-family: system-ui, sans-serif;
+}
+.room-payment-dialog::backdrop { background: #18202e80; }
+.room-detail-availability-error { margin: 0 0 16px; color: #a32e27; line-height: 1.6; }
+.room-payment-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+.room-payment-heading h2 { margin: 0; font-size: 23px; }
+.room-payment-close { border: 0; border-radius: 4px; background: transparent; color: #737b87; font-size: 28px; cursor: pointer; padding: 0 6px; }
+.room-payment-form { display: grid; gap: 14px; }
+.room-payment-total { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 18px; margin-bottom: 8px; border-radius: 10px; background: #faf3e3; }
+.room-payment-total strong { font-size: 26px; color: #b62929; overflow-wrap: anywhere; }
+.room-payment-form > label { font-weight: 600; }
+.room-payment-form select { width: 100%; min-height: 46px; padding: 10px; border: 1px solid #a6b6ad; border-radius: 8px; color: inherit; background: #fff; font: inherit; }
+.room-payment-note { margin: 0; color: #737b87; font-size: 14px; line-height: 1.6; }
+.room-payment-form .room-payment-terms { display: flex; align-items: flex-start; gap: 10px; margin: 8px 0; font-weight: 400; font-size: 14px; line-height: 1.6; cursor: pointer; }
+.room-payment-terms input { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 3px; accent-color: #795a1d; }
+.room-payment-terms a { color: #795a1d; text-decoration: underline; }
+.room-payment-dialog .room-booking-button { width: 100%; min-height: 48px; }
+.room-payment-dialog .room-booking-button:disabled { opacity: .5; cursor: not-allowed; }
+.room-payment-dialog :focus-visible { outline: 2px solid #99742c; outline-offset: 3px; }
+
+.room-price-total {
+    margin-top: 10px;
+    padding-top: 20px;
+
+    border-top: 1px solid #e5e7eb;
+}
+
+.room-detail-price-section
+.room-price-total > strong {
+    font-size: 27px;
+    font-weight: 700;
+
+    color: #df3030;
+
+    white-space: nowrap;
+}
+
+
+/* HIEN THI LOI NGAY THANG */
+
+.room-detail-date-error {
+    margin-top: 20px !important;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    color: #d93025 !important;
+}
+
+.room-detail-date-notice {
+    margin-top: 20px !important;
+
+    font-size: 14px;
+    color: #777 !important;
+}
+
+
+/* =========================================
+   15. NUT DAT PHONG
+========================================= */
+
+.room-booking-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+
+    margin-top: 22px;
+    padding: 12px 30px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #1677d2;
+    color: #fff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.room-payment-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.room-payment-actions .room-booking-button {
+    margin-top: 0;
+}
+
+.room-booking-button[hidden] {
+    display: none;
+}
+
+.room-booking-button:focus-visible {
+    outline: 3px solid #095ba9;
+    outline-offset: 3px;
+}
+
+.room-booking-button:hover {
+    background: #095ba9;
+    transform: translateY(-1px);
+}
+
+.room-booking-button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================
+   16. DANH GIA KHACH HANG
+========================================= */
+
+.room-detail-reviews-section > p {
+    margin: 0;
+
+    font-size: 15px;
+    line-height: 1.7;
+
+    color: #777;
+}
+
+
+/* TONG QUAN DANH GIA */
+
+.room-reviews-summary {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.room-rating-score {
+    font-size: 30px;
+    font-weight: 700;
+
+    color: #222;
+}
+
+.room-rating-stars {
+    font-size: 20px;
+    letter-spacing: 2px;
+
+    color: #f5a623;
+}
+
+
+/* DANH SACH DANH GIA */
+
+.room-review-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+
+/* THE DANH GIA */
+
+.room-review-card {
+    padding: 20px;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+
+    background: #fff;
+}
+
+.room-review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.room-review-author {
+    font-size: 15px;
+    font-weight: 600;
+
+    color: #222;
+}
+
+.room-review-date {
+    font-size: 13px;
+    color: #999;
+}
+
+.room-review-comment {
+    margin: 10px 0 0;
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    color: #555;
+}
+
+
+/* =========================================
+   17. RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 992px) {
+
+    .room-detail-container {
+        max-width: 100%;
+    }
+
+    .room-detail-heading h1 {
+        font-size: 29px;
+    }
+
+    .room-detail-gallery {
+        height: 350px;
+    }
+
+    .room-detail-info-section,
+    .room-detail-services-section,
+    .room-detail-price-section,
+    .room-detail-reviews-section {
+        padding: 24px;
+    }
+
+    /* DICH VU */
+
+    .room-detail-services-section .room-service-list {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 15px;
+    }
+
+    .room-detail-services-section .room-service-item {
+        min-height: 125px;
+    }
+
+}
+
+
+/* =========================================
+   18. RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    /* TRANG CHI TIET */
+
+    .room-detail-page {
+        padding: 20px 12px 50px;
+    }
+
+    .room-detail-breadcrumb {
+        margin-bottom: 20px;
+        font-size: 12px;
+    }
+
+    .room-detail-heading {
+        margin-bottom: 20px;
+    }
+
+    .room-detail-heading h1 {
+        font-size: 25px;
+    }
+
+    .room-detail-heading p {
+        font-size: 13px;
+    }
+
+
+    /* THU VIEN ANH */
+
+    .room-detail-gallery {
+        display: flex;
+        flex-direction: column;
+
+        height: auto;
+        gap: 8px;
+    }
+
+    .gallery-main {
+        height: 260px;
+        flex-shrink: 0;
+    }
+
+    .gallery-side {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        grid-template-rows:
+            repeat(2, 100px);
+
+        gap: 8px;
+    }
+
+    .gallery-thumb {
+        border-radius: 7px;
+    }
+
+    .gallery-overlay {
+        font-size: 13px;
+    }
+
+
+    /* CAC KHU VUC NOI DUNG */
+
+    .room-detail-info-section,
+    .room-detail-services-section,
+    .room-detail-price-section,
+    .room-detail-reviews-section {
+        padding: 20px 16px;
+        margin-bottom: 18px;
+    }
+
+    .room-detail-info-section h2,
+    .room-detail-services-section h2,
+    .room-detail-price-section h2,
+    .room-detail-reviews-section h2 {
+        font-size: 20px;
+    }
+
+
+    /* THONG TIN PHONG */
+
+    .room-detail-info {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+
+    /* DICH VU */
+
+    .room-detail-services-section {
+        border-radius: 12px;
+    }
+
+    .room-detail-services-section
+    .room-service-description {
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    .room-detail-services-section .room-service-list {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .room-detail-services-section .room-service-item {
+        min-height: auto;
+        padding: 18px;
+    }
+
+    .room-detail-services-section .room-service-guests {
+        align-items: stretch;
+        flex-direction: column;
+
+        padding: 18px;
+    }
+
+    .room-detail-services-section
+    .room-service-guests select {
+        width: 100%;
+    }
+
+    .room-detail-services-section .room-service-summary {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 10px;
+        padding: 18px;
+    }
+
+    .room-detail-services-section
+    .room-service-summary strong {
+        font-size: 24px;
+        white-space: normal;
+    }
+
+
+    /* BANG GIA */
+
+    .room-price-row {
+        align-items: flex-start;
+    }
+
+    .room-detail-price-section
+    .room-price-total > strong {
+        font-size: 22px;
+        white-space: normal;
+    }
+
+    .room-booking-button {
+        width: 100%;
+    }
+
+
+    /* DANH GIA */
+
+    .room-review-header {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 5px;
+    }
+
+}
+
+
+/* =========================================
+   19. MOBILE NHO
+========================================= */
+
+@media (max-width: 380px) {
+
+    .gallery-main {
+        height: 220px;
+    }
+
+    .gallery-side {
+        grid-template-rows:
+            repeat(2, 80px);
+    }
+
+    .room-detail-heading h1 {
+        font-size: 23px;
+    }
+
+    .room-detail-services-section
+    .room-service-summary strong {
+        font-size: 21px;
+    }
+
+    .room-detail-price-section
+    .room-price-total > strong {
+        font-size: 20px;
+    }
+
+}
+
+
+/* =========================================
+   20. GIAM CHUYEN DONG
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gallery-main img,
+    .gallery-thumb img,
+    .room-detail-services-section .room-service-item,
+    .room-detail-services-section .room-service-guests select,
+    .room-booking-button {
+        transition: none;
+    }
+
+}
+
+/* =========================================
+   ROOM REVIEWS - BO SUNG GIAO DIEN
+========================================= */
+
+.room-detail-reviews-section .room-reviews-summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 22px;
+    margin-bottom: 25px;
+
+    background: #f7f9fc;
+    border: 1px solid #e9edf3;
+    border-radius: 12px;
+}
+
+.room-detail-reviews-section .room-rating-score {
+    font-size: 32px;
+    font-weight: 700;
+    color: #202733;
+}
+
+.room-detail-reviews-section .room-rating-stars {
+    font-size: 21px;
+    letter-spacing: 2px;
+    color: #f5a623;
+}
+
+.room-detail-reviews-section .room-reviews-summary p {
+    margin: 7px 0 0;
+    font-size: 13px;
+    color: #778292;
+}
+
+.room-detail-reviews-section .room-review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.room-detail-reviews-section .room-review-card {
+    padding: 22px;
+
+    background: #fff;
+    border: 1px solid #e5eaf0;
+    border-radius: 12px;
+}
+
+.room-detail-reviews-section .room-review-author {
+    margin-bottom: 6px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.room-detail-reviews-section .room-review-date {
+    font-size: 13px;
+    color: #8892a0;
+}
+
+.room-detail-reviews-section .room-review-comment {
+    margin: 15px 0 0;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #4b5563;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+
+    .room-detail-reviews-section .room-reviews-summary {
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .room-detail-reviews-section .room-rating-score {
+        font-size: 26px;
+    }
+
+    .room-detail-reviews-section .room-review-card {
+        padding: 18px;
+    }
+
+}
+
+/* =========================================
+   ROOM REVIEWS - PAGINATION
+========================================= */
+
+
+/* =========================
+   TIÊU ĐỀ DANH SÁCH ĐÁNH GIÁ
+========================= */
+
+.room-review-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-bottom: 20px;
+}
+
+.room-review-list-header h3 {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 600;
+    color: #222;
+}
+
+.room-review-list-header span {
+    font-size: 13px;
+    color: #777;
+}
+
+
+/* =========================
+   KHU VỰC PHÂN TRANG
+========================= */
+
+.room-review-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin-top: 28px;
+}
+
+
+/* =========================
+   NÚT PHÂN TRANG
+========================= */
+
+.review-page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 40px;
+    min-height: 40px;
+
+    padding: 8px 13px;
+
+    background: #fff;
+    color: #444;
+
+    border: 1px solid #dfe5ec;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+/* =========================
+   HOVER
+========================= */
+
+.review-page-btn:hover {
+    background: #f0f7ff;
+    color: #1677d2;
+
+    border-color: #1677d2;
+}
+
+
+/* =========================
+   TRANG ĐANG CHỌN
+========================= */
+
+.review-page-btn.active,
+.review-page-btn[aria-current="page"] {
+    background: #1677d2;
+    color: #fff;
+
+    border-color: #1677d2;
+
+    font-weight: 700;
+}
+
+.review-page-btn.active:hover {
+    background: #095ba9;
+    color: #fff;
+}
+
+
+/* =========================
+   NÚT TRƯỚC VÀ TIẾP
+========================= */
+
+.review-page-prev,
+.review-page-next {
+    padding: 8px 16px;
+}
+
+
+/* =========================
+   DẤU BA CHẤM
+========================= */
+
+.review-page-dots {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 25px;
+    color: #888;
+
+    font-size: 15px;
+}
+
+
+/* =========================
+   THÔNG TIN CUỐI PHÂN TRANG
+========================= */
+
+.room-review-page-info {
+    margin: 18px 0 0;
+
+    font-size: 13px;
+    text-align: center;
+
+    color: #888;
+}
+
+
+/* =========================
+   VỊ TRÍ KHI NHẤN PHÂN TRANG
+========================= */
+
+#room-reviews {
+    scroll-margin-top: 100px;
+}
+
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 650px) {
+
+    .room-review-list-header h3 {
+        font-size: 16px;
+    }
+
+    .room-review-pagination {
+        gap: 6px;
+    }
+
+    .review-page-btn {
+        min-width: 36px;
+        min-height: 36px;
+        padding: 7px 10px;
+
+        font-size: 13px;
+    }
+
+    .review-page-prev,
+    .review-page-next {
+        padding: 7px 12px;
+    }
+
+}
+
+/* =========================================
+   ROOM GALLERY - BUTTON
+========================================= */
+
+.gallery-image-button {
+    display: block;
+
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 0;
+    border: 0;
+
+    background: transparent;
+
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.gallery-image-button img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.gallery-image-button:focus-visible {
+    outline: 3px solid #1677d2;
+    outline-offset: -3px;
+}
+
+.gallery-empty {
+    padding: 35px 20px;
+
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+
+    color: #777;
+    text-align: center;
+}
+
+
+/* =========================================
+   ROOM GALLERY - LIGHTBOX
+========================================= */
+
+.room-gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 60px 75px;
+
+    background: rgba(0, 0, 0, 0.94);
+}
+
+.room-gallery-lightbox[hidden] {
+    display: none !important;
+}
+
+.gallery-lightbox-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 1200px;
+    max-height: 100%;
+
+    gap: 18px;
+}
+
+.gallery-lightbox-content img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 75vh;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.gallery-lightbox-content p {
+    margin: 0;
+
+    font-size: 15px;
+    color: #fff;
+
+    text-align: center;
+}
+
+.gallery-lightbox-close,
+.gallery-lightbox-prev,
+.gallery-lightbox-next {
+    position: absolute;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+.gallery-lightbox-close:hover,
+.gallery-lightbox-prev:hover,
+.gallery-lightbox-next:hover {
+    background: rgba(255, 255, 255, 0.28);
+}
+
+.gallery-lightbox-close {
+    top: 20px;
+    right: 25px;
+
+    width: 45px;
+    height: 45px;
+
+    font-size: 30px;
+}
+
+.gallery-lightbox-prev,
+.gallery-lightbox-next {
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 48px;
+    height: 48px;
+
+    font-size: 25px;
+}
+
+.gallery-lightbox-prev {
+    left: 20px;
+}
+
+.gallery-lightbox-next {
+    right: 20px;
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .room-gallery-lightbox {
+        padding: 70px 15px;
+    }
+
+    .gallery-lightbox-content img {
+        max-height: 65vh;
+    }
+
+    .gallery-lightbox-close {
+        top: 15px;
+        right: 15px;
+    }
+
+    .gallery-lightbox-prev,
+    .gallery-lightbox-next {
+        top: auto;
+        bottom: 25px;
+        transform: none;
+
+        width: 42px;
+        height: 42px;
+    }
+
+    .gallery-lightbox-prev {
+        left: 25px;
+    }
+
+    .gallery-lightbox-next {
+        right: 25px;
+    }
+
+}
+
+/* =========================================
+   FULLSCREEN ROOM GALLERY LIGHTBOX
+========================================= */
+
+.room-gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100dvh;
+
+    background: rgba(8, 10, 16, 0.97);
+    color: #fff;
+
+    overflow: hidden;
+}
+
+.room-gallery-lightbox[hidden] {
+    display: none !important;
+}
+
+.room-gallery-lightbox * {
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.lightbox-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    min-height: 70px;
+    padding: 15px 30px;
+
+    flex-shrink: 0;
+}
+
+.lightbox-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.lightbox-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.12);
+    color: #fff;
+
+    font-size: 30px;
+    cursor: pointer;
+
+    transition: background .2s ease;
+}
+
+.lightbox-close:hover {
+    background: rgba(255,255,255,.25);
+}
+
+
+/* =========================================
+   VIEWER
+========================================= */
+
+.lightbox-viewer {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+
+    padding: 5px 75px;
+}
+
+
+/* =========================================
+   STAGE CHỨA 3 ẢNH
+========================================= */
+
+.lightbox-stage {
+    position: relative;
+
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 3fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 22px;
+
+    width: 100%;
+    max-width: 1400px;
+    height: 100%;
+
+    min-height: 0;
+}
+
+
+/* =========================================
+   ẢNH Ở GIỮA
+========================================= */
+
+.lightbox-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    z-index: 2;
+}
+
+.lightbox-center img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+
+    opacity: 1;
+    transform: translateX(0) scale(1);
+
+    filter: blur(0);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.35);
+}
+
+
+/* =========================================
+   ẢNH MỜ HAI BÊN
+========================================= */
+
+.lightbox-side {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    min-width: 0;
+    min-height: 0;
+
+    opacity: .4;
+
+    filter: blur(3px);
+
+    transform: scale(.86);
+
+    transition:
+        opacity .3s ease,
+        filter .3s ease,
+        transform .3s ease;
+
+    cursor: pointer;
+}
+
+.lightbox-side img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 75%;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+}
+
+.lightbox-side:hover {
+    opacity: .7;
+    filter: blur(1px);
+    transform: scale(.91);
+}
+
+
+/* =========================================
+   NÚT CHUYỂN ẢNH
+========================================= */
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+
+    transform: translateY(-50%);
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    padding: 0;
+
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.12);
+    color: #fff;
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+.lightbox-nav:hover {
+    background: rgba(255,255,255,.3);
+}
+
+.lightbox-prev {
+    left: 18px;
+}
+
+.lightbox-next {
+    right: 18px;
+}
+
+.lightbox-nav:disabled {
+    opacity: .25;
+    cursor: default;
+}
+
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+/* Ảnh cũ mờ dần trước khi đổi */
+
+.lightbox-stage.is-exiting .lightbox-center img {
+    animation: lightboxFadeOut .16s ease forwards;
+}
+
+/* Ảnh mới chuyển từ phải vào */
+
+.lightbox-stage.is-entering-next .lightbox-center img {
+    animation: lightboxEnterNext .32s ease both;
+}
+
+/* Ảnh mới chuyển từ trái vào */
+
+.lightbox-stage.is-entering-prev .lightbox-center img {
+    animation: lightboxEnterPrev .32s ease both;
+}
+
+@keyframes lightboxFadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(.93);
+        filter: blur(5px);
+    }
+}
+
+@keyframes lightboxEnterNext {
+    from {
+        opacity: .25;
+        transform: translateX(65px) scale(.88);
+        filter: blur(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes lightboxEnterPrev {
+    from {
+        opacity: .25;
+        transform: translateX(-65px) scale(.88);
+        filter: blur(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+
+/* =========================================
+   BỘ ĐẾM ẢNH
+========================================= */
+
+.lightbox-counter {
+    padding: 12px 0 8px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    text-align: center;
+    color: rgba(255,255,255,.8);
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================
+   THUMBNAILS
+========================================= */
+
+.lightbox-thumbnails-wrapper {
+    flex-shrink: 0;
+
+    width: 100%;
+    padding: 12px 25px 22px;
+
+    background: rgba(0,0,0,.2);
+}
+
+.lightbox-thumbnails {
+    display: flex;
+    align-items: center;
+    justify-content: safe center;
+
+    gap: 10px;
+
+    max-width: 1100px;
+    margin: 0 auto;
+
+    overflow-x: auto;
+    padding: 6px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #777 transparent;
+}
+
+.lightbox-thumbnail {
+    flex: 0 0 90px;
+
+    width: 90px;
+    height: 62px;
+
+    padding: 0;
+
+    border: 2px solid transparent;
+    border-radius: 7px;
+
+    background: transparent;
+
+    overflow: hidden;
+
+    opacity: .48;
+    cursor: pointer;
+
+    transition:
+        opacity .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+.lightbox-thumbnail img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.lightbox-thumbnail:hover {
+    opacity: .85;
+}
+
+.lightbox-thumbnail.active {
+    opacity: 1;
+    border-color: #fff;
+    transform: translateY(-2px);
+}
+
+.lightbox-thumbnail:focus-visible,
+.lightbox-nav:focus-visible,
+.lightbox-close:focus-visible {
+    outline: 2px solid #79baff;
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .lightbox-viewer {
+        padding: 5px 55px;
+    }
+
+    .lightbox-stage {
+        grid-template-columns:
+            minmax(0, .7fr)
+            minmax(0, 3.5fr)
+            minmax(0, .7fr);
+
+        gap: 10px;
+    }
+
+    .lightbox-side {
+        opacity: .3;
+    }
+
+    .lightbox-prev {
+        left: 8px;
+    }
+
+    .lightbox-next {
+        right: 8px;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .lightbox-header {
+        min-height: 60px;
+        padding: 12px 16px;
+    }
+
+    .lightbox-title {
+        font-size: 14px;
+    }
+
+    .lightbox-viewer {
+        padding: 10px 15px;
+    }
+
+    .lightbox-stage {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .lightbox-center {
+        width: 100%;
+    }
+
+    .lightbox-center img {
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .lightbox-side {
+        display: none;
+    }
+
+    .lightbox-nav {
+        top: auto;
+        bottom: 12px;
+
+        transform: none;
+
+        width: 40px;
+        height: 40px;
+    }
+
+    .lightbox-prev {
+        left: 18px;
+    }
+
+    .lightbox-next {
+        right: 18px;
+    }
+
+    .lightbox-thumbnails-wrapper {
+        padding: 8px 12px 20px;
+    }
+
+    .lightbox-thumbnail {
+        flex-basis: 65px;
+
+        width: 65px;
+        height: 50px;
+    }
+
+}
+
+
+/* =========================================
+   GIẢM CHUYỂN ĐỘNG
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .lightbox-stage.is-exiting .lightbox-center img,
+    .lightbox-stage.is-entering-next .lightbox-center img,
+    .lightbox-stage.is-entering-prev .lightbox-center img {
+        animation: none;
+    }
+
+    .lightbox-side,
+    .lightbox-thumbnail {
+        transition: none;
+    }
+
+}
+
+/* Visual hierarchy: room identity, supporting details, then payment. */
+.room-detail-eyebrow,
+.room-price-eyebrow {
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: .1em;
+    color: #667085;
+}
+
+.room-detail-heading h1 {
+    margin-bottom: 10px;
+    font-size: clamp(28px, 3vw, 38px);
+    letter-spacing: -.025em;
+}
+
+.room-heading-rating {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+    color: #526071;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.room-heading-rating strong { color: #263241; }
+.room-heading-rating-star { color: #b77900; font-size: 18px; }
+.room-heading-rating:hover { text-decoration: underline; }
+.room-heading-rating:focus-visible { outline: 2px solid #1677d2; outline-offset: 4px; }
+
+.room-detail-info-section,
+.room-detail-services-section,
+.room-detail-reviews-section {
+    box-shadow: none;
+}
+
+.room-detail-info-section h2,
+.room-detail-services-section h2,
+.room-detail-reviews-section h2 {
+    font-size: 21px;
+    color: #344054;
+}
+
+.room-detail-services-section .room-service-guests {
+    padding: 16px 18px;
+    background: #f8fafc;
+}
+
+.room-detail-services-section .room-service-summary {
+    padding: 15px 0 0;
+    background: transparent;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.room-detail-services-section .room-service-summary span {
+    color: #667085;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.room-detail-services-section .room-service-summary strong {
+    font-size: 18px;
+    font-weight: 600;
+    color: #344054;
+    white-space: normal;
+}
+
+.room-detail-price-section {
+    background: #fff;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.035);
+}
+
+.room-price-eyebrow { color: #667085; }
+.room-detail-price-section h2 { font-size: 24px; color: #222; }
+
+.room-price-total {
+    margin-top: 8px;
+    padding: 20px;
+    background: #edf5ff;
+}
+
+.room-detail-price-section .room-price-total > strong {
+    font-size: clamp(26px, 3vw, 34px);
+    line-height: 1.25;
+    color: #d32f2f;
+    overflow-wrap: anywhere;
+}
+
+.room-price-total span strong { font-size: 16px; color: #263b55; }
+.room-payment-actions .room-booking-button {
+    min-height: 50px;
+    min-width: 200px;
+    font-size: 17px;
+    background: #d32f2f;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(211, 47, 47, .18);
+}
+
+.room-payment-actions .room-booking-button:hover {
+    background: #b71c1c;
+}
+
+.room-payment-actions .room-booking-button:focus-visible {
+    outline-color: #d32f2f;
+}
+
+.room-payment-actions .room-booking-button:disabled {
+    background: #aaa;
+    box-shadow: none;
+}
+
+@media (max-width: 650px) {
+    .room-detail-info-section,
+    .room-detail-services-section,
+    .room-detail-price-section,
+    .room-detail-reviews-section { padding: 20px; }
+    .room-price-total { padding: 16px; flex-wrap: wrap; gap: 10px; }
+    .room-detail-price-section .room-price-total > strong { white-space: normal; }
+    .room-payment-actions .room-booking-button { width: 100%; min-width: 0; }
+}

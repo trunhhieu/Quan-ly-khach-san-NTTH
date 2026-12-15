@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Đặt phòng</title>
+
+    <!-- HEADER -->
+    <link
+        rel="stylesheet"
+        href="../../assets/css/header.css"
+    >
+
+    <!-- THANH TÌM KIẾM -->
+    <link
+        rel="stylesheet"
+        href="../../assets/css/room-search.css?v="
+    >
+
+    <!-- BỘ LỌC -->
+    <link
+        rel="stylesheet"
+        href="../../assets/css/Room-filter.css"
+    >
+
+    <!-- GIAO DIỆN TRANG PHÒNG -->
+
+    <!-- DANH SÁCH PHÒNG -->
+    <link
+        rel="stylesheet"
+        href="../../assets/css/room-list.css?v="
+    >
+
+    <!-- ĐĂNG NHẬP -->
+    <link
+        rel="stylesheet"
+        href="../../assets/css/login-modal.css"
+    >
+
+    <!-- ĐĂNG KÝ -->
+    <link
+        rel="stylesheet"
+        href="../../assets/css/register-modal.css"
+    >
+
+    <!-- GOOGLE FONT ALLURA -->
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Allura&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../../assets/css/site-footer.css?v=">
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
+    
+
+<header class="main-header" id="page-top" tabindex="-1">
+
+    <div class="header-container">
+
+        <!-- Logo -->
+        <a
+            href="../../../home.html"
+            class="logo"
+        >
+            NTTH
+        </a>
+
+
+        <!-- Navigation -->
+        <nav class="main-nav">
+
+            <a
+                href="../../../rooms.html"
+                class="active"
+            >
+                Đặt phòng
+            </a>
+
+
+            <a
+                href="../../../services.html"
+                class="active"
+            >
+                Dịch vụ
+            </a>
+
+
+            <a
+                href="../../../policies.html"
+                class="active"
+            >
+                Chính sách
+            </a>
+
+
+            <a
+                href="../../../support.html"
+                class="active"
+            >
+                Hỗ trợ
+            </a>
+
+        </nav>
+
+
+        <!-- Account -->
+        <div class="account-area">
+
+            
+
+                <img
+                    src="../../assets/images/userimange/avata.jpg"
+                    alt=""
+                    class="avatar"
+                >
+
+                <div class="auth-links">
+
+                    <a
+                        href="#"
+                        id="openLoginModal"
+                    >
+                        Đăng nhập
+                    </a>
+
+                    <span>/</span>
+
+                    <a
+                        href="#"
+                        id="openRegisterModal"
+                    >
+                        Đăng ký
+                    </a>
+
+                </div>
+
+            
+
+                <div class="user-menu">
+
+                    <button
+                        class="user-button"
+                        id="userButton"
+                        type="button"
+                    >
+
+                        <img
+                            src="../../assets/images/userimange/avata.jpg"
+                            alt=""
+                            class="avatar"
+                        >
+
+                        <span class="user-display-name" title="Thông tin mẫu">
+                            Thông tin mẫu
+                        </span>
+
+                        <span class="arrow">
+                            ▼
+                        </span>
+
+                    </button>
+
+
+                    <div
+                        class="user-dropdown"
+                        id="userDropdown"
+                    >
+
+                        <a href="../../../profile.html">
+                            Hồ sơ cá nhân
+                        </a>
+
+                        <a href="../../../my-bookings.html">
+                            Lịch sử đặt phòng
+                        </a>
+
+                        <a href="../../../change-password.html">
+                            Thông báo
+                        </a>
+
+                        <div class="dropdown-line"></div>
+
+                        <a
+                            href="../../../logout.html"
+                            class="logout-link"
+                        >
+                            Đăng xuất
+                        </a>
+
+                    </div>
+
+                </div>
+
+            
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+    <!-- =========================
+         MODAL ĐĂNG NHẬP / ĐĂNG KÝ
+    ========================= -->
+
+     <div class="modal-overlay" id="loginModal">
+
+    <div class="login-container">
+
+        <button
+            type="button"
+            class="modal-close"
+            id="closeLoginModal"
+        >
+            ×
+        </button>
+
+        <h1>Đăng nhập</h1>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+
+                <label for="username">
+                    Tên đăng nhập
+                </label>
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Nhập tên đăng nhập"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">
+                    Mật khẩu
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Nhập mật khẩu"
+                    required
+                >
+
+            </div>
+
+            <button
+                type="submit"
+                class="login-button"
+                id="loginButton"
+            >
+                Đăng nhập
+            </button>
+
+        </form>
+
+        <div id="result"></div>
+
+        <div class="register-link">
+
+            Chưa có tài khoản?
+
+            <a href="#" id="switchToRegister">
+                Đăng ký
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- =========================
+     MODAL ĐĂNG KÝ
+========================= -->
+
+<div class="modal-overlay" id="registerModal">
+
+    <div class="register-container">
+
+        <button
+            type="button"
+            class="modal-close"
+            id="closeRegisterModal"
+        >
+            ×
+        </button>
+
+        <h1>Đăng ký</h1>
+
+        <form id="modalRegisterForm">
+
+            <div class="form-group">
+                <label for="registerUsername">
+                    Tên đăng nhập
+                </label>
+
+                <input
+                    type="text"
+                    id="registerUsername"
+                    placeholder="Nhập tên đăng nhập"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="registerPhone">Số điện thoại</label>
+                <input
+                    type="tel"
+                    id="registerPhone"
+                    name="phone"
+                    placeholder="Nhập số điện thoại"
+                    autocomplete="tel"
+                    inputmode="tel"
+                    maxlength="25"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="registerEmail">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="registerEmail"
+                    placeholder="Nhập email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="registerPassword">
+                    Mật khẩu
+                </label>
+
+                <input
+                    type="password"
+                    id="registerPassword"
+                    placeholder="Nhập mật khẩu"
+                    required
+                >
+            </div>
+
+            <!-- OTP -->
+            <div class="form-group">
+
+                <label for="registerOtp">
+                    Mã OTP
+                </label>
+
+                <div class="otp-row">
+
+                    <input
+                        type="text"
+                        id="registerOtp"
+                        maxlength="6"
+                        inputmode="numeric"
+                        pattern="[0-9]{6}"
+                        placeholder="Nhập mã OTP"
+                        required
+                         
+                    >
+
+                    <button
+                        type="button"
+                        id="sendOtpButton"
+                    >
+                        Gửi mã
+                    </button>
+
+                    <span id="otpCountdown"></span>
+
+                </div>
+
+            </div>
+
+            <!-- THÔNG BÁO -->
+            <div id="modalRegisterResult"></div>
+
+            <!-- NÚT ĐĂNG KÝ -->
+            <button
+                type="submit"
+                class="main-button"
+                id="modalRegisterButton"
+                disabled
+            >
+                Đăng ký
+            </button>
+
+        </form>
+
+        <div class="login-link">
+
+            Đã có tài khoản?
+
+            <a href="#" id="switchToLogin">
+                Đăng nhập
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+
+    <!-- =========================
+         THANH TÌM KIẾM
+    ========================= -->
+
+    
+
+
+<section class="room-search-section room-search-section--detail">
+
+    <!-- =========================
+         TIÊU ĐỀ
+    ========================= -->
+
+    
+    <div class="room-search-heading">
+
+        <h2>
+            Tìm phòng trống cho chuyến đi của bạn
+        </h2>
+
+    </div>
+    
+
+
+    <!-- =========================
+         FORM TÌM KIẾM
+    ========================= -->
+
+    <form
+        class="room-search-form room-search-form--auto"
+        action="../../../room-detail.html"
+        method="GET"
+        id="roomSearchForm"
+        data-server-now=""
+        data-auto-search
+    >
+
+        
+            <input type="hidden" name="sort" value="">
+        
+
+
+        <!-- =========================
+             GIỮ THÔNG TIN CHI TIẾT
+        ========================= -->
+
+        
+            
+                <input type="hidden" name="" value="">
+            
+        
+
+
+        
+
+        <!-- =========================
+             NGÀY NHẬN PHÒNG
+        ========================= -->
+
+        <div class="search-field">
+
+            <label for="checkIn">
+                Ngày nhận phòng
+            </label>
+
+            <input
+                type="text"
+                id="checkIn"
+                min="2026-12-10"
+                readonly inputmode="none" aria-haspopup="dialog" placeholder="Chọn ngày"
+                name="check_in"
+                value="2026-12-10"
+                
+            >
+
+        </div>
+
+
+        <!-- =========================
+             NGÀY TRẢ PHÒNG
+        ========================= -->
+
+        <div class="search-field">
+
+            <label for="checkOut">
+                Ngày trả phòng
+            </label>
+
+            <input
+                type="text"
+                id="checkOut"
+                min="2026-12-10"
+                readonly inputmode="none" aria-haspopup="dialog" placeholder="Chọn ngày"
+                name="check_out"
+                value="2026-12-10"
+                
+            >
+
+        </div>
+
+
+        <!-- =========================
+             GIỮ ĐIỀU KIỆN LỌC
+             CHỈ DÙNG CHO rooms.php
+        ========================= -->
+
+        
+
+            <input
+                type="hidden"
+                name="floor"
+                id="searchFloor"
+                value=""
+            >
+
+            <input
+                type="hidden"
+                name="balcony"
+                id="searchBalcony"
+                value=""
+            >
+
+            <input
+                type="hidden"
+                name="discount"
+                id="searchDiscount"
+                value=""
+            >
+
+        
+
+
+        <!-- =========================
+             NÚT TÌM KIẾM TRANG CHỦ
+        ========================= -->
+
+        
+        <div class="search-button-wrapper">
+
+            <button
+                type="submit"
+                class="search-room-button"
+            >
+
+                Tìm phòng
+
+            </button>
+
+        </div>
+        
+
+    </form>
+
+    
+        
+        <script type="application/json" id="roomCalendarData"></script>
+        <dialog id="roomDateDialog" class="room-date-dialog" aria-labelledby="roomDateTitle">
+            <div class="room-date-heading">
+                <h2 id="roomDateTitle">Chọn ngày nhận phòng</h2>
+                <button type="button" id="roomDateClose" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="room-date-navigation">
+                <button type="button" id="roomDatePrevious" aria-label="Tháng trước">&#8249;</button>
+                <strong id="roomDateMonth" aria-live="polite"></strong>
+                <button type="button" id="roomDateNext" aria-label="Tháng sau">&#8250;</button>
+            </div>
+            <div class="room-date-weekdays" aria-hidden="true"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
+            <div id="roomDateGrid" class="room-date-grid" role="group" aria-label="Ngày trong tháng"></div>
+        </dialog>
+        <p id="roomStayError" class="room-stay-error" role="alert" hidden></p>
+    
+</section>
+
+
+
+    <!-- =========================
+         NỘI DUNG TRANG PHÒNG
+    ========================= -->
+
+    <main class="rooms-page">
+
+        <div class="rooms-container">
+
+
+            <!-- BỘ LỌC BÊN TRÁI -->
+
+            
+
+
+
+<aside
+    class="room-filter"
+    id="roomFilter"
+>
+
+    <!-- =========================
+         HEADER BỘ LỌC
+    ========================= -->
+
+    <div class="room-filter-header">
+
+        <h2>
+            Bộ lọc phòng
+        </h2>
+
+        <button
+            type="button"
+            class="clear-filter-button"
+            id="clearRoomFilter"
+        >
+            Xóa bộ lọc
+        </button>
+
+    </div>
+
+
+    <!-- =========================
+         LOẠI PHÒNG
+    ========================= -->
+
+    <div class="filter-group">
+
+        <h3>
+            Loại phòng
+        </h3>
+
+
+        <!-- PHÒNG NHỎ -->
+
+        <label class="filter-option">
+
+            <input
+                type="checkbox"
+                class="room-filter-input"
+                name="room_size"
+                value="Small"
+                data-filter="room-type"
+
+                checked
+            >
+
+            <span>
+                Phòng nhỏ
+            </span>
+
+            <small>
+                1 - 2 người
+            </small>
+
+        </label>
+
+
+        <!-- PHÒNG LỚN -->
+
+        <label class="filter-option">
+
+            <input
+                type="checkbox"
+                class="room-filter-input"
+                name="room_size"
+                value="Large"
+                data-filter="room-type"
+
+                checked
+            >
+
+            <span>
+                Phòng lớn
+            </span>
+
+            <small>
+                3 - 4 người
+            </small>
+
+        </label>
+
+    </div>
+
+
+    <!-- =========================
+         TIỆN NGHI
+    ========================= -->
+
+    <div class="filter-group">
+
+        <h3>
+            Tiện nghi
+        </h3>
+
+
+        <!-- BAN CÔNG -->
+
+        <label class="filter-option">
+
+            <input
+                type="checkbox"
+                class="room-filter-input"
+                name="balcony"
+                value="1"
+                data-filter="balcony"
+
+                checked
+            >
+
+            <span>
+                Ban công
+            </span>
+
+        </label>
+
+    </div>
+
+
+    <!-- =========================
+         TẦNG
+    ========================= -->
+
+    <div class="filter-group">
+
+        <h3>
+            Tầng
+        </h3>
+
+
+        <!-- TẦNG 2 -->
+
+        <label class="filter-option">
+
+            <input
+                type="checkbox"
+                class="room-filter-input"
+                name="floor"
+                value="2"
+                data-filter="floor"
+
+                checked
+            >
+
+            <span>
+                Tầng 2
+            </span>
+
+        </label>
+
+
+        <!-- TẦNG 3 -->
+
+        <label class="filter-option">
+
+            <input
+                type="checkbox"
+                class="room-filter-input"
+                name="floor"
+                value="3"
+                data-filter="floor"
+
+                checked
+            >
+
+            <span>
+                Tầng 3
+            </span>
+
+        </label>
+
+
+        <!-- TẦNG 4 -->
+
+        <label class="filter-option">
+
+            <input
+                type="checkbox"
+                class="room-filter-input"
+                name="floor"
+                value="4"
+                data-filter="floor"
+
+                checked
+            >
+
+            <span>
+                Tầng 4
+            </span>
+
+        </label>
+
+
+        <!-- TẦNG 5 -->
+
+        <label class="filter-option">
+
+            <input
+                type="checkbox"
+                class="room-filter-input"
+                name="floor"
+                value="5"
+                data-filter="floor"
+
+                checked
+            >
+
+            <span>
+                Tầng 5
+            </span>
+
+        </label>
+
+    </div>
+
+
+    <!-- =========================
+         ƯU ĐÃI
+    ========================= -->
+
+    <div class="filter-group">
+
+        <h3>
+            Ưu đãi
+        </h3>
+
+
+        <!-- CÓ GIẢM GIÁ -->
+
+        <label class="filter-option">
+
+            <input
+                type="checkbox"
+                class="room-filter-input"
+                name="discount"
+                value="1"
+                data-filter="discount"
+
+                checked
+            >
+
+            <span>
+                Có giảm giá
+            </span>
+
+        </label>
+
+    </div>
+
+</aside>
+
+
+
+            <!-- DANH SÁCH BÊN PHẢI -->
+
+            <section class="rooms-list">
+
+                <form class="room-sort-bar" id="roomSortForm" action="../../../rooms.html" method="GET">
+                    
+                        
+                            <input type="hidden" name="" value="">
+                        
+                    
+                    <label for="roomSort">Sắp xếp theo</label>
+                    <select id="roomSort" name="sort">
+                        
+                            <option value="" selected></option>
+                        
+                    </select>
+                    <button type="submit" id="roomSortSubmit">Áp dụng</button>
+                </form>
+
+                
+
+
+<section class="room-list-section" id="room-list">
+
+    <!-- =========================
+         TIÊU ĐỀ DANH SÁCH
+    ========================= -->
+
+
+
+    <!-- =========================
+         DANH SÁCH PHÒNG
+    ========================= -->
+
+
+    <div class="room-list-container">
+
+
+        <!-- =========================
+             LỖI TẢI DỮ LIỆU
+        ========================= -->
+
+        
+
+            <div class="room-list-empty" role="status">
+                <h3>Xin hãy chọn địa điểm bạn muốn đến</h3>
+            </div>
+
+        
+
+            <div class="room-list-empty" role="status">
+                <h3>Phòng Deluxe</h3>
+            </div>
+
+        
+
+            <div class="room-list-empty">
+
+                <h3>
+                    Không thể tải danh sách phòng
+                </h3>
+
+                <p>
+                    Đã xảy ra lỗi khi lấy dữ liệu.
+                    Vui lòng thử lại sau.
+                </p>
+
+            </div>
+
+
+        <!-- =========================
+             KHÔNG TÌM THẤY PHÒNG
+        ========================= -->
+
+        
+
+            <div class="room-list-empty">
+
+                <h3>
+                    Không tìm thấy phòng phù hợp
+                </h3>
+
+                <p>
+                    Hiện chưa có phòng phù hợp
+                    để hiển thị.
+                </p>
+
+            </div>
+
+
+        <!-- =========================
+             HIỂN THỊ DANH SÁCH PHÒNG
+        ========================= -->
+
+        
+
+            
+
+                
+
+
+                <!-- =========================
+                     CARD PHÒNG
+                ========================= -->
+
+                <article class="room-card">
+
+
+                    <!-- =========================
+                         1. ẢNH PHÒNG
+                    ========================= -->
+
+                    <div class="room-card-image">
+
+                        <img
+                            src="../../assets/images/roomimage/301/room301-1.jpg"
+                            alt=""
+                            loading="lazy"
+                        >
+
+                    </div>
+
+
+                    <!-- =========================
+                         2. THÔNG TIN PHÒNG
+                    ========================= -->
+
+                    <div class="room-card-info">
+
+
+                        <!-- TÊN PHÒNG -->
+
+                        <h3 class="room-card-title">
+
+                            
+
+                        </h3>
+
+
+                        <p class="room-card-type">
+                            Còn 3 phòng trống
+                        </p>
+
+                        <h4 class="room-card-info-title">Thông tin phòng</h4>
+                        <div class="room-card-details">
+                            
+                        </div>
+
+                    </div>
+
+
+                    <!-- =========================
+                         3. GIÁ PHÒNG
+                    ========================= -->
+
+                    <div class="room-card-price">
+
+
+                        <!-- =========================
+                             GIẢM GIÁ
+                        ========================= -->
+
+                        
+
+                            <span class="room-discount">
+
+                                Giảm 10%
+
+                            </span>
+
+
+                            <!-- GIÁ GỐC -->
+
+                            <span class="room-original-price">
+
+                                1.200.000
+
+                            </span>
+
+                        
+
+
+                        <!-- =========================
+                             GIÁ MỖI ĐÊM
+                        ========================= -->
+
+                        <div class="room-night-price">
+
+                            <strong>
+
+                                Từ 1.200.000
+
+                            </strong>
+
+                            <span>
+                                / đêm
+                            </span>
+
+                        </div>
+
+
+                        <!-- =========================
+                             TỔNG TIỀN
+                        ========================= -->
+
+                        <div class="room-total-price">
+
+                            
+
+                                <p>
+
+                                    Tổng tiền phòng
+                                    (2 đêm)
+
+                                </p>
+
+                                <strong>
+
+                                    Từ 1.200.000
+
+                                </strong>
+
+                            
+
+                                <p>
+                                    Chọn ngày lưu trú để
+                                    xem tổng tiền
+                                </p>
+
+                            
+
+                        </div>
+
+
+                        <!-- =========================
+                             XEM CHI TIẾT PHÒNG
+                        ========================= -->
+
+                        <a
+                            href="../../../room-detail.html"
+                            class="room-detail-button"
+                        >
+
+                            Xem chi tiết
+
+                        </a>
+
+                    </div>
+
+                </article>
+
+            
+
+        
+
+    </div>
+
+    
+        <nav class="room-list-pagination" aria-label="Phân trang danh sách phòng">
+            
+                <a href="../../../room-detail.html">&laquo; Trước</a>
+            
+
+            
+            
+                <a href="../../../room-detail.html" aria-label="Trang 1">1</a>
+                <span aria-hidden="true">…</span>
+            
+
+            
+                
+                    <span class="is-current" aria-current="page" aria-label="Trang 1">1</span>
+                
+                    <a href="../../../room-detail.html" aria-label="Trang 1"></a>
+                
+            
+
+            
+                <span aria-hidden="true">…</span>
+                <a href="1.200.000" aria-label="Trang 1.200.000">1.200.000</a>
+            
+
+            
+                <a href="../../../room-detail.html">Sau &raquo;</a>
+            
+        </nav>
+    
+</section>
+
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script src="../../assets/js/app-paths.js"></script>
+<script src="../../assets/js/header.js"></script>
+
+    <script src="../../assets/js/Room-filter.js?v="></script>
+
+    <script src="../../assets/js/login-modal.js?v="></script>
+
+    <script src="../../assets/js/register-modal.js"></script>
+
+    <script src="../../assets/js/room-search.js?v="></script>
+    <script src="../../assets/js/room-booking-calendar.js?v="></script>
+
+
+<footer class="site-footer">
+    <div class="site-footer-inner">
+        <div class="site-footer-grid">
+            <section>
+                <a class="site-footer-logo" href="../../../home.html" aria-label="Trang chủ NTTH">NTTH</a>
+                <p>NTTH Hotels &amp; Resorts là chuỗi khách sạn phục vụ khách du lịch và công tác tại nhiều tỉnh, thành phố.</p>
+                <address class="site-footer-contact">
+                    <span>Hotline đặt phòng (mẫu) · 1900 xxxx</span>
+                    <a href="mailto:support@ntthhotel.vn">support@ntthhotel.vn</a>
+                    <span>Giờ hỗ trợ · 24/7</span>
+                </address>
+            </section>
+
+            <nav aria-labelledby="footer-branches">
+                <h2 id="footer-branches">Hệ thống chi nhánh</h2>
+                <ul class="site-footer-links">
+                    
+                        <li><a href="../../../rooms.html?province=Thông tin mẫu">Chi nhánh Thông tin mẫu</a></li>
+                    
+                    
+                        <li><a href="../../../rooms.html">Tìm phòng theo địa điểm</a></li>
+                    
+                </ul>
+            </nav>
+
+            <nav aria-labelledby="footer-help">
+                <h2 id="footer-help">Chính sách &amp; Hỗ trợ</h2>
+                <ul class="site-footer-links">
+                    <li><a href="../../../policies.html#nhan-tra-phong">Quy định nhận &amp; trả phòng</a></li>
+                    <li><a href="../../../policies.html#huy-doi-lich">Chính sách hủy &amp; đổi lịch đặt phòng</a></li>
+                    <li><a href="../../../policies.html#bao-mat">Chính sách bảo mật thông tin</a></li>
+                    <li><a href="../../../support.html#faq">Câu hỏi thường gặp (FAQ)</a></li>
+                </ul>
+            </nav>
+
+            <section aria-labelledby="footer-social">
+                <h2 id="footer-social">Kết nối với NTTH</h2>
+                <ul class="site-footer-social">
+                    <li><a href="https://www.facebook.com/search/top/?q=NTTH%20Hotels%20%26%20Resorts" aria-label="Tìm NTTH trên Facebook" title="Facebook">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 22v-9h3l.5-3H14V8c0-1 .4-2 2-2h2V3.3A17 17 0 0 0 15.3 3C12.6 3 11 4.7 11 7.8V10H8v3h3v9z"/></svg>
+                    </a></li>
+                    <li><a href="https://www.instagram.com/explore/search/keyword/?q=NTTH%20Hotels%20%26%20Resorts" aria-label="Tìm NTTH trên Instagram" title="Instagram">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".7" fill="currentColor" stroke="none"/></svg>
+                    </a></li>
+                    <li><a href="https://www.youtube.com/results?search_query=NTTH+Hotels+%26+Resorts" aria-label="Tìm NTTH trên YouTube" title="YouTube">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M7 5h10a5 5 0 0 1 5 5v4a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5v-4a5 5 0 0 1 5-5Zm3 3v8l6-4z"/></svg>
+                    </a></li>
+                    <li><a href="https://www.tiktok.com/search?q=NTTH%20Hotels%20%26%20Resorts" aria-label="Tìm NTTH trên TikTok" title="TikTok">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 3h3c.3 2.4 1.6 3.8 4 4v3a8 8 0 0 1-4-1.4V16a5.5 5.5 0 1 1-5.5-5.5h.6v3h-.6A2.5 2.5 0 1 0 14 16z"/></svg>
+                    </a></li>
+                </ul>
+                <h3>Phương thức thanh toán</h3>
+                <p class="site-footer-payment-label">Thanh toán tại quầy</p>
+                <p class="site-footer-payment-note">Hỏi chi nhánh về các phương thức sau</p>
+                <ul class="site-footer-payment-options">
+                    <li>Thẻ nội địa</li>
+                    <li>Visa/Mastercard</li>
+                    <li>Chuyển khoản QR</li>
+                </ul>
+            </section>
+        </div>
+
+        <div class="site-footer-bottom">
+            <p>© 2026 NTTH Hotels &amp; Resorts. Đồ án môn học Quản lý Khách sạn.</p>
+            <a href="#page-top"><span aria-hidden="true">↑</span> Lên đầu trang</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+
+</html>

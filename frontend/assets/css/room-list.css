@@ -1,0 +1,406 @@
+
+/* =========================
+   ROOM LIST
+========================= */
+
+.room-list-section {
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================
+   TIÊU ĐỀ DANH SÁCH
+========================= */
+
+.room-list-header {
+    margin-bottom: 24px;
+}
+
+.room-list-header h2 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #222;
+    margin: 0 0 8px;
+}
+
+.room-list-header p {
+    font-size: 14px;
+    color: #777;
+    margin: 0;
+}
+
+/* =========================
+   DANH SÁCH CARD
+========================= */
+
+.room-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* =========================
+   CARD PHÒNG
+========================= */
+
+.room-card {
+    display: grid;
+    grid-template-columns: 30% minmax(0, 1fr) 215px;
+
+    min-height: 245px;
+
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.room-card:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   1. ẢNH PHÒNG
+========================= */
+
+.room-card-image {
+    width: 100%;
+    min-height: 245px;
+    overflow: hidden;
+    background: #f3f4f6;
+}
+
+.room-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.3s ease;
+}
+
+.room-card:hover .room-card-image img {
+    transform: scale(1.04);
+}
+
+/* =========================
+   2. THÔNG TIN PHÒNG
+========================= */
+
+.room-card-info {
+    min-width: 0;
+    padding: 22px 18px;
+}
+
+.room-card-title {
+    font-size: 21px;
+    font-weight: 700;
+    color: #222;
+
+    margin: 0 0 12px;
+}
+
+.room-card-type {
+    font-size: 15px;
+    color: #17653a;
+    font-weight: 600;
+    margin: 0 0 18px;
+}
+
+.room-card-info-title {
+    margin: 0 0 6px;
+    color: #344054;
+    font-size: 14px;
+}
+
+.room-card-details {
+    display: grid;
+    gap: 4px;
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.room-card-details p {
+    margin: 0;
+}
+
+/* =========================
+   3. GIÁ PHÒNG
+========================= */
+
+.room-card-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 10px;
+
+    min-width: 0;
+    padding: 20px 16px;
+
+    border-left: 1px solid #e5e7eb;
+    text-align: right;
+}
+
+.room-discount {
+    align-self: flex-end;
+
+    padding: 5px 10px;
+
+    background: #e8f7ed;
+    color: #16803c;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    border-radius: 5px;
+}
+
+.room-original-price {
+    font-size: 13px;
+    color: #999;
+    text-decoration: line-through;
+}
+
+.room-night-price {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+}
+
+.room-night-price strong {
+    font-size: 23px;
+    color: #df3030;
+    font-weight: 700;
+}
+
+.room-night-price span {
+    font-size: 13px;
+    color: #777;
+}
+
+/* =========================
+   TỔNG TIỀN LƯU TRÚ
+========================= */
+
+.room-total-price {
+    width: 100%;
+
+    margin-top: 6px;
+    padding-top: 12px;
+
+    border-top: 1px solid #eee;
+}
+
+.room-total-price p {
+    font-size: 13px;
+    color: #777;
+
+    margin: 0 0 6px;
+}
+
+.room-total-price strong {
+    display: block;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    color: #222;
+}
+
+/* =========================
+   NÚT XEM CHI TIẾT
+========================= */
+
+.room-detail-button {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+
+    margin-top: 8px;
+    padding: 12px 14px;
+
+    background: #1677d2;
+    color: #fff;
+
+    border-radius: 7px;
+
+    text-align: center;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: background 0.2s ease;
+}
+
+.room-detail-button:hover {
+    background: #095ba9;
+}
+
+/* =========================
+   KHÔNG TÌM THẤY PHÒNG
+========================= */
+
+.room-list-empty {
+    padding: 55px 25px;
+
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+
+    text-align: center;
+}
+
+.room-list-empty h3 {
+    font-size: 20px;
+    color: #333;
+    margin: 0 0 10px;
+}
+
+.room-list-empty p {
+    font-size: 14px;
+    color: #777;
+    margin: 0;
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+
+@media (max-width: 1100px) {
+
+    .room-card {
+        grid-template-columns: 35% minmax(0, 1fr);
+    }
+
+    .room-card-image {
+        min-height: 220px;
+    }
+
+    .room-card-price {
+        grid-column: 1 / -1;
+
+        border-left: none;
+        border-top: 1px solid #e5e7eb;
+
+        align-items: flex-end;
+    }
+
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .room-list-header h2 {
+        font-size: 22px;
+    }
+
+    .room-card {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .room-card-image {
+        height: 210px;
+        min-height: 0;
+    }
+
+    .room-card-info {
+        padding: 18px;
+    }
+
+    .room-card-price {
+        padding: 18px;
+        align-items: flex-end;
+    }
+
+    .room-night-price strong {
+        font-size: 22px;
+    }
+
+    .room-total-price strong {
+        font-size: 20px;
+    }
+
+}
+
+.room-list-count { margin: 0 0 18px; color: #667085; font-size: 14px; line-height: 1.6; }
+.room-list-section { scroll-margin-top: 24px; }
+.room-list-update-status { margin: 0; font-size: 13px; line-height: 1.6; color: #667085; }
+.room-list-update-status:not(:empty) { margin-bottom: 10px; }
+.rooms-list[aria-busy="true"] .room-list-container { opacity: .55; }
+.room-list-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+}
+.room-list-pagination a,
+.room-list-pagination .is-current {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+.room-list-pagination a:hover { border-color: #1677d2; color: #1677d2; background: #f0f7ff; }
+.room-list-pagination .is-current { background: #1677d2; color: #fff; border-color: #1677d2; }
+.room-list-pagination a:focus-visible { outline: 2px solid #1677d2; outline-offset: 3px; }
+
+.room-sort-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0 0 20px;
+    padding: 16px 20px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+}
+.room-sort-bar label { margin: 0; font-size: 15px; font-weight: 600; color: #344054; }
+.room-sort-bar select {
+    min-height: 44px;
+    padding: 10px 36px 10px 12px;
+    max-width: 100%;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #222;
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+.room-sort-bar button { padding: 10px 16px; min-height: 44px; border: 0; border-radius: 8px; background: #1677d2; color: #fff; cursor: pointer; }
+.room-sort-bar button[hidden] { display: none; }
+.room-sort-bar select:focus-visible,
+.room-sort-bar button:focus-visible { outline: 2px solid #1677d2; outline-offset: 3px; }
+@media (max-width: 600px) {
+    .room-sort-bar { padding: 14px 16px; }
+    .room-sort-bar select { flex: 1; min-width: 0; }
+}

@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tổng quan | Nhân viên NTTH Hotel</title>
+    <link rel="stylesheet" href="../../assets/staff/staff.css">
+</head>
+<body>
+<svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="icon-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="icon-bed" viewBox="0 0 24 24"><path d="M3 18v3m18-3v3M3 10V4h18v6M2 18v-5a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v5H2Z"/><path d="M6 10V7h5v3m2 0V7h5v3"/></symbol>
+    <symbol id="icon-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18m-13 4h2m4 0h2"/></symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M2 21v-2a7 7 0 0 1 14 0v2m1-16a3 3 0 0 1 0 6m3 10v-2a7 7 0 0 0-3-5"/></symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24"><path d="M20 7V4H5a3 3 0 0 0 0 6h16v11H5a3 3 0 0 1-3-3V7"/><path d="M21 13h-6v5h6m-3-2.5h.01"/></symbol>
+    <symbol id="icon-coffee" viewBox="0 0 24 24"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Zm13 1h2a3 3 0 0 1 0 6h-2M3 23h16M7 3v2m4-4v4m4-2v2"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 10h18c0-3-3-3-3-10m-9 13h6"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="icon-building" viewBox="0 0 24 24"><path d="M5 22V3h14v19M2 22h20M9 22v-5h6v5M9 7h1m4 0h1M9 12h1m4 0h1"/></symbol>
+</defs></svg>
+<div class="staff-shell">
+    <button class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Đóng menu" hidden></button>
+    <aside class="staff-sidebar" id="staffSidebar" aria-label="Menu nhân viên">
+        <a class="brand" href="#overview"><span class="brand-mark">N</span><span>NTTH HOTEL<small>KHÔNG GIAN NHÂN VIÊN</small></span></a>
+        <div class="property-card"><svg class="icon"><use href="#icon-building"></use></svg><div><strong>NTTH Hotel</strong><span>Cơ sở khách sạn</span></div><span class="online-dot" title="Đang hoạt động"></span></div>
+        <p class="nav-caption">QUẢN LÝ KHÁCH SẠN</p>
+        <nav class="staff-navigation">
+            <a href="#overview" data-view="overview"><svg class="icon"><use href="#icon-dashboard"></use></svg><span>Tổng quan</span></a>
+            <a href="#rooms" data-view="rooms"><svg class="icon"><use href="#icon-bed"></use></svg><span>Sơ đồ phòng</span></a>
+            <a href="#bookings" data-view="bookings"><svg class="icon"><use href="#icon-calendar"></use></svg><span>Đặt phòng</span><span class="nav-count" id="sidebarPending">0</span></a>
+            <a href="#payments" data-view="payments"><svg class="icon"><use href="#icon-wallet"></use></svg><span>Thanh toán</span></a>
+            <a href="#services" data-view="services"><svg class="icon"><use href="#icon-coffee"></use></svg><span>Dịch vụ</span></a>
+            <a href="#reviews" data-view="reviews"><svg class="icon"><use href="#icon-star"></use></svg><span>Đánh giá</span></a>
+            <a href="#notifications" data-view="notifications"><svg class="icon"><use href="#icon-bell"></use></svg><span>Thông báo</span></a>
+        </nav>
+        <div class="sidebar-bottom"><div class="shift-card"><span class="online-dot"></span><div><strong>Chúc bạn một ca làm tốt!</strong><small>Mọi chi tiết tạo nên trải nghiệm.</small></div></div><a class="customer-link" href="../../client/pages/home.html"><svg class="icon"><use href="#icon-arrow"></use></svg> Về trang khách hàng</a><form action="../../../staff/logout.html" method="post"><input type="hidden" name="csrf_token" value=""><button type="submit" class="staff-logout">Đăng xuất</button></form></div>
+    </aside>
+    <div class="staff-main">
+        <header class="staff-topbar">
+            <button class="icon-button mobile-menu" id="sidebarToggle" aria-controls="staffSidebar" aria-expanded="false" aria-label="Mở menu"><svg class="icon"><use href="#icon-menu"></use></svg></button>
+            <div class="breadcrumb">Không gian nhân viên<span>/</span><strong id="breadcrumbTitle">Tổng quan</strong></div>
+            <form class="global-search" id="staffSearchForm" role="search"><svg class="icon"><use href="#icon-search"></use></svg><input type="search" id="staffSearch" placeholder="Tìm phòng, mã đơn, tên khách, SĐT…" aria-label="Tìm phòng, mã đặt phòng, tên khách, số điện thoại hoặc email"><kbd>/</kbd></form>
+            <button class="icon-button notification-button" data-view="notifications" aria-label="Thông báo"><svg class="icon"><use href="#icon-bell"></use></svg><span></span></button>
+            <button class="staff-profile" id="staffProfileButton" aria-label="Thông tin nhân viên"><span class="avatar-circle">NV</span><span><strong>Nhân viên</strong><small>Nhân viên</small></span></button>
+        </header>
+        <main class="workspace" id="workspace">
+            <div class="workspace-heading"><div><p class="eyebrow">NTTH HOTEL · Cơ sở khách sạn</p><h1 id="viewTitle">Tổng quan khách sạn</h1><p id="viewDescription">Một góc nhìn rõ ràng để bắt đầu ca làm việc.</p></div><div class="heading-actions"><span class="date-chip" id="todayLabel"></span><button class="button button-primary" data-action="create"><svg class="icon"><use href="#icon-plus"></use></svg>Đặt phòng tại quầy</button></div></div>
+            <div class="live-data-bar"><span class="online-dot"></span><span id="staffSyncStatus" role="status">Đang tải dữ liệu…</span><button type="button" class="button button-link" id="staffRefresh">Làm mới</button></div>
+            <div id="viewContent"></div>
+        </main>
+        <footer class="staff-footer"><span>NTTH Hotel · Không gian làm việc của bạn</span><span>Chăm chút từng kỳ nghỉ.</span></footer>
+    </div>
+</div>
+<dialog id="detailDrawer" class="detail-drawer" aria-labelledby="drawerTitle"><div class="drawer-header"><div><p class="eyebrow" id="drawerEyebrow">CHI TIẾT PHÒNG</p><h2 id="drawerTitle"></h2></div><button class="icon-button" data-close="detailDrawer" aria-label="Đóng chi tiết"><svg class="icon"><use href="#icon-close"></use></svg></button></div><div id="drawerContent"></div></dialog>
+<dialog id="actionDialog" class="action-dialog" aria-labelledby="actionTitle"><div class="dialog-header"><h2 id="actionTitle"></h2><button class="icon-button" data-close="actionDialog" aria-label="Đóng"><svg class="icon"><use href="#icon-close"></use></svg></button></div><div id="actionContent"></div></dialog>
+<div id="staffToast" class="staff-toast" role="status" aria-live="polite" hidden></div>
+<script id="staffData" type="application/json">{"today":"","serverNow":0,"employee":{"name":"Nhân viên","role":"Nhân viên","workAddress":"Cơ sở khách sạn","initials":"NV"},"rooms":[],"bookings":[],"services":[],"reviews":[],"loadError":""}</script>
+<script src="../../assets/js/app-paths.js"></script>
+<script src="../../assets/staff/staff.js"></script>
+</body>
+</html>

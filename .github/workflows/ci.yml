@@ -1,0 +1,53 @@
+name: CI - NTTH Hotel
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  php-check-and-test:
+    name: PHP syntax, Composer and integration tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, pdo_mysql, pdo_sqlite, sqlite3, fileinfo, openssl, tokenizer, xml, ctype
+          coverage: none
+
+      - name: Validate Composer configuration
+        working-directory: backend
+        run: composer validate --no-check-publish
+
+      - name: Install PHP dependencies
+        working-directory: backend
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Check PHP syntax
+        shell: bash
+        run: |
+          set -e
+          find . -type f -name '*.php' \\
+            -not -path './backend/vendor/*' \\
+            -print0 | while IFS= read -r -d '' file; do
+              php -l "$file"
+            done
+
+      - name: Run staff integration tests
+        working-directory: backend
+        run: php tests/staff-integration.php
+
+      - name: Run booking review tests
+        working-directory: backend
+        run: php tests/booking-reviews.php

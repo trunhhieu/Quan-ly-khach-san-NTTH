@@ -1,0 +1,361 @@
+/* =========================
+   ROOMS PAGE
+========================= */
+
+.rooms-page {
+    width: 100%;
+
+    padding: 0 20px 70px;
+
+    background: #ffffff;
+}
+
+
+/* =========================
+   ROOMS CONTAINER
+========================= */
+
+.rooms-container {
+    width: min(1180px, 100%);
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns:
+        260px
+        minmax(0, 1fr);
+
+    gap: 28px;
+
+    align-items: start;
+}
+
+
+/* =========================
+   ROOM FILTER
+========================= */
+
+.room-filter {
+    width: 260px;
+
+    padding: 20px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #e5e5e5;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 4px 14px
+        rgba(0, 0, 0, 0.05);
+}
+
+
+/* =========================
+   FILTER HEADER
+========================= */
+
+.room-filter-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+
+.room-filter-header h2 {
+    margin: 0;
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+    color: #222222;
+}
+
+
+/* =========================
+   CLEAR FILTER BUTTON
+========================= */
+
+.clear-filter-button {
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: #777777;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition:
+        color 0.2s ease;
+}
+
+
+.clear-filter-button:hover {
+    color: #d9534f;
+}
+
+
+/* =========================
+   FILTER GROUP
+========================= */
+
+.filter-group {
+    padding: 16px 0;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+
+.filter-group:last-child {
+    padding-bottom: 0;
+
+    border-bottom: none;
+}
+
+
+.filter-group h3 {
+    margin: 0 0 10px;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    color: #333333;
+}
+
+
+/* =========================
+   FILTER OPTION
+========================= */
+
+.filter-option {
+    min-height: 32px;
+
+    display: grid;
+
+    grid-template-columns:
+        18px
+        1fr;
+
+    align-items: center;
+
+    column-gap: 9px;
+
+    margin-bottom: 5px;
+
+    padding: 5px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease;
+}
+
+
+.filter-option:last-child {
+    margin-bottom: 0;
+}
+
+
+.filter-option:hover {
+    background: #f7f7f7;
+}
+
+
+/* =========================
+   CHECKBOX + RADIO
+========================= */
+
+.filter-option input[type="checkbox"],
+.filter-option input[type="radio"] {
+    width: 17px;
+    height: 17px;
+
+    margin: 0;
+
+    cursor: pointer;
+
+    accent-color: #f6b400;
+}
+
+
+/* =========================
+   OPTION TEXT
+========================= */
+
+.filter-option span {
+    font-size: 14px;
+
+    font-weight: 500;
+
+    color: #333333;
+}
+
+
+/* =========================
+   SMALL DESCRIPTION
+========================= */
+
+.filter-option small {
+    grid-column: 2;
+
+    margin-top: 1px;
+
+    font-size: 11px;
+
+    color: #888888;
+}
+
+
+/* =========================
+   CHECKED OPTION
+========================= */
+
+.filter-option:has(
+    input:checked
+) {
+    background: #fff7d6;
+}
+
+
+.filter-option:has(
+    input:checked
+) span {
+    font-weight: 700;
+
+    color: #222222;
+}
+
+
+/* =========================
+   FOCUS
+========================= */
+
+.filter-option input[type="checkbox"]:focus-visible,
+.filter-option input[type="radio"]:focus-visible {
+    outline: 2px solid #f6b400;
+
+    outline-offset: 2px;
+}
+
+
+/* =========================
+   ROOMS LIST
+========================= */
+
+.rooms-list {
+    width: 100%;
+
+    min-width: 0;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1000px) {
+
+    .rooms-container {
+        grid-template-columns:
+            230px
+            minmax(0, 1fr);
+
+        gap: 20px;
+    }
+
+
+    .room-filter {
+        width: 230px;
+
+        padding: 16px;
+    }
+
+
+    .room-filter-header h2 {
+        font-size: 18px;
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .rooms-page {
+        padding:
+            25px 16px
+            50px;
+    }
+
+
+    .rooms-container {
+        width: 100%;
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .room-filter {
+        width: 100%;
+
+        position: static;
+    }
+
+
+    .room-filter-header h2 {
+        font-size: 20px;
+    }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    .room-filter {
+        padding: 15px;
+    }
+
+
+    .room-filter-header {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+
+    .filter-option {
+        padding: 6px 4px;
+    }
+
+}

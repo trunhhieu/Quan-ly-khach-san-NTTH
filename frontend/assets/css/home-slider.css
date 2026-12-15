@@ -1,0 +1,307 @@
+/* =========================
+   HOME SLIDER
+========================= */
+
+.hero-slider {
+    position: relative;
+
+    width: min(1180px, calc(100% - 40px));
+    margin-inline: auto;
+    height: 400px;
+
+    overflow: hidden;
+    border-radius: 14px;
+
+    background: #FFF;
+}
+
+
+/* =========================
+   SLIDES
+========================= */
+
+.slides {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+.hero-slide {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 0.6s ease,
+        visibility 0.6s ease;
+}
+
+
+.hero-slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================
+   BANNER LINK
+========================= */
+
+.banner-link {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+/* =========================
+   IMAGE
+========================= */
+
+.hero-slide img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    user-select: none;
+}
+
+
+/* =========================
+   ARROWS
+========================= */
+
+.slider-arrow {
+    position: absolute;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    z-index: 10;
+
+    width: 50px;
+    height: 50px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        rgba(0, 0, 0, 0.35);
+
+    color: #fff;
+
+    font-size: 26px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.slider-arrow:hover {
+    background:
+        rgba(0, 0, 0, 0.7);
+}
+
+
+.slider-arrow:active {
+    transform:
+        translateY(-50%)
+        scale(0.92);
+}
+
+
+/* Nút trái */
+
+.slider-prev {
+    left: 30px;
+}
+
+
+/* Nút phải */
+
+.slider-next {
+    right: 30px;
+}
+
+
+/* =========================
+   DOTS
+========================= */
+
+.slider-dots {
+    position: absolute;
+
+    left: 50%;
+    bottom: 25px;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 10;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+.slider-dot {
+    width: 11px;
+    height: 11px;
+
+    padding: 0;
+
+    border: 2px solid #fff;
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.slider-dot:hover {
+    transform:
+        scale(1.2);
+}
+
+
+.slider-dot.active {
+    background: #fff;
+
+    transform:
+        scale(1.25);
+}
+
+
+/* =========================
+   NO BANNER
+========================= */
+
+.no-banner {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    background: #f3f3f3;
+
+    color: #777;
+
+    font-size: 18px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 992px) {
+
+    .hero-slider {
+        height: 520px;
+    }
+
+
+    .slider-arrow {
+        width: 44px;
+        height: 44px;
+
+        font-size: 22px;
+    }
+
+
+    .slider-prev {
+        left: 20px;
+    }
+
+
+    .slider-next {
+        right: 20px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .hero-slider {
+        width: min(1180px, calc(100% - 32px));
+        height: 420px;
+    }
+
+
+    .slider-arrow {
+        width: 38px;
+        height: 38px;
+
+        font-size: 18px;
+    }
+
+
+    .slider-prev {
+        left: 12px;
+    }
+
+
+    .slider-next {
+        right: 12px;
+    }
+
+
+    .slider-dots {
+        bottom: 18px;
+
+        gap: 9px;
+    }
+
+
+    .slider-dot {
+        width: 9px;
+        height: 9px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .hero-slider {
+        height: 320px;
+    }
+
+}

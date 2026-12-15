@@ -1,0 +1,475 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+.main-header {
+    width: 100%;
+    height: 80px;
+
+    background-image: url("../images/header-bg.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-bottom: 1px solid #e5e5e5;
+
+    display: flex;
+    align-items: center;
+}
+
+.header-container {
+    width: 90%;
+    max-width: 1400px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+/* =====================
+   LOGO
+===================== */
+
+.logo {
+    text-decoration: none;
+    font-family: "Allura", serif;
+    font-size: 35px;
+    font-weight: 600;
+    color: #1f3a5f;
+    letter-spacing: 1.5px;
+}
+
+/* =====================
+   NAVIGATION
+===================== */
+
+.main-nav {
+    display: flex;
+    align-items: center;
+
+    gap: 40px;
+}
+
+.main-nav a {
+    text-decoration: none;
+
+    color: #333333;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    position: relative;
+
+    transition: 0.25s;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: #c9a96e;
+}
+/* Gạch dưới khi hover */
+
+.main-nav a::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: -8px;
+
+    width: 0;
+    height: 2px;
+
+    background-color: #c9a96e;
+
+    transition: 0.25s;
+}
+
+.main-nav a:hover::after,
+.main-nav a.active::after {
+    width: 100%;
+}
+
+/* =====================
+   ACCOUNT
+===================== */
+
+.account-area {
+    display: flex;
+    align-items: center;
+
+    min-width: 220px;
+
+    justify-content: flex-end;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 2px solid #eeeeee;
+}
+
+/* =====================
+   LOGIN / REGISTER
+===================== */
+
+.auth-links {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-left: 10px;
+}
+
+.auth-links a {
+    text-decoration: none;
+
+    color: #333333;
+
+    font-size: 15px;
+
+    transition: 0.25s;
+}
+
+.auth-links a:hover {
+    color: #c9a96e;
+}
+
+/* =====================
+   USER MENU
+===================== */
+
+.user-menu {
+    position: relative;
+}
+
+.user-button {
+    border: none;
+
+    background: none;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 15px;
+
+    color: #333333;
+}
+
+.arrow {
+    font-size: 11px;
+}
+
+.user-display-name {
+    max-width: min(180px, 35vw);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* =====================
+   DROPDOWN
+===================== */
+
+.user-dropdown {
+    position: absolute;
+
+    top: 55px;
+    right: 0;
+
+    width: 210px;
+
+    background-color: white;
+
+    border-radius: 10px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+
+    padding: 10px 0;
+
+    display: none;
+
+    z-index: 1000;
+}
+
+.user-dropdown.show {
+    display: block;
+}
+
+.user-dropdown a {
+    display: block;
+
+    padding: 12px 18px;
+
+    text-decoration: none;
+
+    color: #333333;
+
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+.user-dropdown a:hover {
+    background-color: #f5f5f5;
+
+    color: #c9a96e;
+}
+
+.dropdown-line {
+    height: 1px;
+
+    background-color: #eeeeee;
+
+    margin: 5px 0;
+}
+
+.logout-link {
+    color: #d9534f !important;
+}
+
+.user-dropdown form {
+    margin: 0;
+}
+
+.user-dropdown button.logout-link {
+    display: block;
+    width: 100%;
+    padding: 12px 18px;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+/* =========================
+   LOGIN MODAL
+========================= */
+
+.modal-overlay {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    display: none;
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 9999;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.login-modal {
+    position: relative;
+
+    width: 90%;
+    max-width: 400px;
+
+    background: white;
+
+    padding: 35px;
+
+    border-radius: 12px;
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.25);
+
+    animation: loginModalShow 0.25s ease;
+}
+
+@keyframes loginModalShow {
+
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Nút X */
+
+.modal-close {
+    position: absolute;
+
+    top: 12px;
+    right: 15px;
+
+    border: none;
+    background: none;
+
+    font-size: 28px;
+    color: #777;
+
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: #000;
+}
+
+
+/* Tiêu đề */
+
+.login-modal h2 {
+    text-align: center;
+
+    margin-bottom: 8px;
+
+    color: #333;
+}
+
+.login-subtitle {
+    text-align: center;
+
+    margin-bottom: 25px;
+
+    color: #777;
+}
+
+
+/* Form */
+
+.login-form-group {
+    margin-bottom: 18px;
+}
+
+.login-form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-weight: bold;
+
+    color: #333;
+}
+
+.login-form-group input {
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccc;
+    border-radius: 6px;
+
+    font-size: 15px;
+}
+
+.login-form-group input:focus {
+    outline: none;
+
+    border-color: #007bff;
+}
+
+
+/* Button */
+
+.modal-login-button {
+    width: 100%;
+
+    padding: 12px;
+
+    border: none;
+    border-radius: 6px;
+
+    background: #007bff;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.modal-login-button:hover {
+    background: #0056b3;
+}
+
+.modal-login-button:disabled {
+    background: #999;
+
+    cursor: not-allowed;
+}
+
+
+/* Result */
+
+#modalLoginResult {
+    display: none;
+
+    margin-top: 15px;
+
+    padding: 10px;
+
+    text-align: center;
+
+    border-radius: 6px;
+}
+
+#modalLoginResult.success {
+    display: block;
+
+    background: #d4edda;
+
+    color: #155724;
+}
+
+#modalLoginResult.error {
+    display: block;
+
+    background: #f8d7da;
+
+    color: #721c24;
+}
+
+
+/* Register link */
+
+.modal-register-link {
+    margin-top: 20px;
+
+    text-align: center;
+
+    color: #666;
+}
+
+.modal-register-link a {
+    color: #007bff;
+
+    font-weight: bold;
+
+    text-decoration: none;
+}

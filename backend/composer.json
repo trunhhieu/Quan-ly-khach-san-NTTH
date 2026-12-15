@@ -1,0 +1,16 @@
+{
+    "require": {
+        "vlucas/phpdotenv": "^5.7",
+        "laravel/framework": "^12.74"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.12"
+        }
+    }
+}

@@ -1,0 +1,181 @@
+.site-footer {
+    background: #142437;
+    color: #c6d1dc;
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+.site-footer-inner {
+    width: min(1120px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+.site-footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .95fr 1.05fr 1.1fr;
+    gap: clamp(20px, 3vw, 38px);
+    padding-block: 44px 32px;
+}
+
+.site-footer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    color: #f3d9a1;
+    text-decoration: underline;
+}
+
+.site-footer a:focus-visible {
+    outline: 2px solid #f3d9a1;
+    outline-offset: 4px;
+}
+
+.site-footer .site-footer-logo {
+    display: inline-block;
+    color: #f3d9a1;
+    font: 600 2.6rem/1 "Allura", Georgia, serif;
+    text-decoration: none;
+    margin-bottom: 9px;
+}
+
+.site-footer h2,
+.site-footer h3 {
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 12px;
+}
+
+.site-footer h3 {
+    font-size: .875rem;
+    margin: 16px 0 7px;
+}
+
+.site-footer-contact,
+.site-footer-links {
+    display: grid;
+    gap: 7px;
+    overflow-wrap: anywhere;
+}
+
+.site-footer-contact {
+    margin-top: 12px;
+    font-style: normal;
+}
+
+.site-footer ul {
+    list-style: none;
+}
+
+.site-footer-social,
+.site-footer-payment-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.site-footer-social a {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #547086;
+}
+
+.site-footer-social svg {
+    width: 19px;
+    height: 19px;
+}
+
+.site-footer-payment-label,
+.site-footer-payment-options li {
+    border: 1px solid #547086;
+    border-radius: 5px;
+    padding: 3px 7px;
+    font-size: .75rem;
+}
+
+.site-footer-payment-label {
+    width: fit-content;
+    color: #f3d9a1;
+}
+
+.site-footer-payment-note {
+    margin: 7px 0 4px;
+    font-size: .75rem;
+}
+
+.site-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    border-top: 1px solid #547086;
+    padding-block: 16px;
+    font-size: .825rem;
+}
+
+.site-footer-bottom a {
+    color: #f3d9a1;
+    white-space: nowrap;
+}
+
+.hotel-info {
+    width: min(760px, calc(100% - 40px));
+    margin-inline: auto;
+    padding-block: clamp(24px, 5vw, 56px);
+    color: #202731;
+    line-height: 1.65;
+}
+
+.hotel-info section {
+    margin-top: 24px;
+    padding: 18px 20px;
+    background: #faf9f6;
+    border: 1px solid #e8e4db;
+    border-radius: 12px;
+    scroll-margin-top: 16px;
+}
+
+.hotel-info h2 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.hotel-info details {
+    padding-block: 8px;
+}
+
+.hotel-info details + details {
+    border-top: 1px solid #e8e4db;
+}
+
+.hotel-info summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.hotel-info details p {
+    margin-top: 6px;
+}
+
+@media (max-width: 880px) {
+    .site-footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .site-footer-inner {
+        width: calc(100% - 32px);
+    }
+
+    .site-footer-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+        padding-block: 28px;
+    }
+}

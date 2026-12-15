@@ -1,0 +1,195 @@
+.room-search-section {
+    --room-search-width: 1180px;
+    width: 100%;
+    padding: 24px 20px;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.room-search-section--detail {
+    --room-search-width: 1200px;
+    background: #f7f8fa;
+}
+
+.room-search-section *,
+.room-search-section *::before,
+.room-search-section *::after {
+    box-sizing: border-box;
+}
+
+.room-search-form {
+    width: min(var(--room-search-width), 100%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) repeat(2, minmax(0, 1fr)) auto;
+    align-items: stretch;
+    gap: 5px;
+    padding: 5px;
+    border-radius: 12px;
+    background: #ffbd17;
+    box-shadow: 0 5px 14px #12213c26;
+}
+
+.room-search-form--auto {
+    grid-template-columns: minmax(0, 1.65fr) repeat(2, minmax(0, 1fr));
+}
+
+.room-search-section--detail .room-search-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.search-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 7px 12px;
+    border-radius: 7px;
+    background: #fff;
+}
+
+.search-field label {
+    line-height: 20px;
+    color: #4a5360;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.search-field input {
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 8px;
+    background: #fff;
+    color: #142437;
+    color-scheme: light;
+    font-size: .95rem;
+    font-weight: 600;
+}
+
+.search-field input[aria-haspopup="dialog"] {
+    cursor: pointer;
+}
+
+.search-field input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+}
+
+.search-field input:focus-visible,
+.search-room-button:focus-visible {
+    outline: 2px solid #0055a6;
+    outline-offset: 1px;
+}
+
+.search-button-wrapper {
+    display: flex;
+}
+
+.search-room-button {
+    width: 100%;
+    min-height: 52px;
+    padding-inline: clamp(14px, 2vw, 28px);
+    border: 0;
+    border-radius: 7px;
+    background: #006bd6;
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.search-room-button:hover {
+    background: #0056ae;
+}
+
+@media (max-width: 740px) {
+    .room-search-section {
+        padding: 16px 16px 0;
+    }
+
+    .room-search-section--detail {
+        padding-bottom: 16px;
+    }
+
+    .room-search-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .room-search-form .province-search-field,
+    .room-search-form .search-button-wrapper {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 650px) {
+    .room-search-section--detail {
+        padding-inline: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .room-search-section--detail .room-search-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.province-search-field { position: relative; min-width: 0; }
+.province-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    margin-top: 6px;
+    padding: 6px;
+    max-height: 260px;
+    overflow-y: auto;
+    background: #fff;
+    color: #222;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.15);
+}
+.province-suggestions[hidden] { display: none; }
+.province-option { padding: 12px; border-radius: 6px; cursor: pointer; font-size: 15px; }
+.province-option:hover,
+.province-option[aria-selected="true"] { background: #edf5ff; color: #095ba9; }
+.province-search-status {
+    font-size: 13px;
+    line-height: 18px;
+    color: #333;
+}
+.province-search-status:empty { display: none; }
+.room-date-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    box-sizing: border-box;
+    width: min(400px, calc(100% - 24px));
+    max-height: calc(100dvh - 32px);
+    padding: 22px;
+    overflow-y: auto;
+    border: 1px solid #e8eaee;
+    border-radius: 14px;
+    background: #fff;
+    color: #26313f;
+    box-shadow: 0 20px 70px #18202e33;
+    font-family: system-ui, sans-serif;
+}
+.room-date-dialog::backdrop { background: #18202e80; }
+.room-date-heading, .room-date-navigation { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.room-date-heading h2 { margin: 0; font-size: 20px; }
+.room-date-dialog button { border: 0; border-radius: 7px; background: #f4f5f7; color: inherit; font: inherit; cursor: pointer; min-height: 38px; min-width: 38px; }
+.room-date-dialog button:focus-visible { outline: 2px solid #99742c; outline-offset: 2px; }
+.room-date-heading button { font-size: 26px; background: transparent; }
+.room-date-weekdays, .room-date-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; text-align: center; }
+.room-date-weekdays { margin-bottom: 8px; font-size: 13px; color: #737b87; }
+.room-date-grid button { padding: 6px 0; min-width: 0; }
+.room-date-grid button:disabled { color: #b6bac1; background: #f7f7f7; text-decoration: line-through; cursor: not-allowed; }
+.room-date-grid button:not(:disabled):hover, .room-date-grid button[aria-pressed="true"]:not(:disabled) { background: #795a1d; color: #fff; }
+.room-date-grid button[aria-current="date"] { box-shadow: inset 0 0 0 1px #99742c; }
+.room-date-navigation button:disabled { opacity: .4; cursor: not-allowed; }
+.room-stay-error { max-width: var(--room-search-width); margin: 12px auto 0; color: #a32e27; font-size: 14px; }
