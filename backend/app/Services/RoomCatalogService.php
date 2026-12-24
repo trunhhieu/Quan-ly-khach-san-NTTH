@@ -32,13 +32,13 @@ class RoomCatalogService
             $query->whereRaw("TRIM(SUBSTRING_INDEX(Address, ',', -1)) = ?", [$filters['province']]);
         }
         if (!empty($filters['discount'])) {
-            $query->whereRaw('EXISTS (SELECT 1 FROM RoomPrices rp WHERE rp.Address = Rooms.Address AND rp.RoomTier = Rooms.RoomTier AND rp.DiscountPercent > 0)');
+            $query->whereRaw('EXISTS (SELECT 1 FROM roomprices rp WHERE rp.Address = rooms.Address AND rp.RoomTier = rooms.RoomTier AND rp.DiscountPercent > 0)');
         }
         if (!empty($filters['check_in']) && !empty($filters['check_out'])) {
             $query->whereNotExists(function ($bookings) use ($filters): void {
                 $bookings->selectRaw('1')
                     ->from('bookings')
-                    ->whereColumn('bookings.RoomId', 'Rooms.Id')
+                    ->whereColumn('bookings.RoomId', 'rooms.Id')
                     ->where('bookings.CheckInDate', '<', $filters['check_out'])
                     ->where('bookings.CheckOutDate', '>', $filters['check_in'])
                     ->where(function ($active): void {

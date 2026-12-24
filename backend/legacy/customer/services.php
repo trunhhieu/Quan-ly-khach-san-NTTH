@@ -24,6 +24,7 @@ $diningMenu = [
 
     <title>Dịch vụ | NTTH Hotel</title>
 
+    <link rel="stylesheet" href="assets/css/design-system.css?v=<?= filemtime(dirname(__DIR__, 3) . '/frontend/assets/css/design-system.css') ?>">
     <link
         rel="stylesheet"
         href="assets/css/header.css"
@@ -39,7 +40,7 @@ $diningMenu = [
     <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/site-footer.css?v=<?= filemtime(dirname(__DIR__, 3) . '/frontend/assets/css/site-footer.css') ?>">
     <link rel="stylesheet" href="assets/css/dining.css?v=<?= filemtime(dirname(__DIR__, 3) . '/frontend/assets/css/dining.css') ?>">
 </head>

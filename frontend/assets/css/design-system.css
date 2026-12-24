@@ -1,0 +1,230 @@
+/* ============================================================================
+   NTTH HOTELS & RESORTS — UNIFIED DESIGN SYSTEM (v1.0)
+   Single source of truth for color tokens, typography, spacing, elevation,
+   motion curves, focus accessibility, and shared UI primitives.
+   ============================================================================ */
+
+:root {
+    /* 1. Brand & Accent Palette */
+    --ntth-navy: #1f3d34;
+    --ntth-navy-900: #1f3d34;
+    --ntth-navy-800: #162b25;
+    --ntth-navy-700: #2c5246;
+    --ntth-navy-soft: #2c5246;
+    --ntth-gold: #c86d51;
+    --ntth-gold-600: #a65339;
+    --ntth-gold-500: #c86d51;
+    --ntth-gold-400: #d8896f;
+    --ntth-gold-light: #f5e2da;
+    --ntth-gold-100: #f9ede8;
+
+    /* 2. Neutrals & Surfaces */
+    --ntth-ivory: #f4f1ec;
+    --ntth-canvas: #f4f1ec;
+    --ntth-surface: #ffffff;
+    --ntth-surface-subtle: #ece7de;
+    --ntth-border: #ded7cb;
+    --ntth-border-strong: #c8bfb0;
+    --ntth-ink: #1a2320;
+    --ntth-ink-secondary: #43524c;
+    --ntth-muted: #64736d;
+
+    /* 3. Semantic States */
+    --ntth-success: #157347;
+    --ntth-success-bg: #ecfdf3;
+    --ntth-success-border: #b7ebd0;
+    --ntth-warning: #92600a;
+    --ntth-warning-bg: #fff8e6;
+    --ntth-warning-border: #f3d796;
+    --ntth-danger: #b42318;
+    --ntth-danger-bg: #fef3f2;
+    --ntth-danger-border: #fecdca;
+    --ntth-info: #175cd3;
+    --ntth-info-bg: #eff8ff;
+    --ntth-info-border: #b2ddff;
+
+    /* 4. Typography */
+    --ntth-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ntth-serif: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    --ntth-brand-script: "Allura", Georgia, serif;
+
+    /* 5. Spacing Scale */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+    --space-12: 48px;
+    --space-16: 64px;
+
+    /* 6. Radii */
+    --radius-xs: 6px;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+    --radius-pill: 999px;
+
+    /* 7. Elevation */
+    --shadow-xs: 0 1px 2px rgba(31, 61, 52, 0.04);
+    --shadow-sm: 0 4px 12px rgba(31, 61, 52, 0.05);
+    --shadow-md: 0 10px 28px rgba(31, 61, 52, 0.08);
+    --shadow-lg: 0 20px 48px rgba(31, 61, 52, 0.14);
+    --shadow-focus: 0 0 0 3px rgba(200, 109, 81, 0.28);
+
+    /* 8. Motion */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --duration-fast: 160ms;
+    --duration-base: 240ms;
+    --duration-slow: 420ms;
+
+    /* 9. Layout */
+    --container-max: 1200px;
+    --container-gutter: clamp(16px, 4vw, 40px);
+}
+
+/* Base polish */
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--ntth-sans);
+    color: var(--ntth-ink);
+    background-color: var(--ntth-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* Tabular numerals for effortless price & KPI comparison */
+.price,
+.featured-room-actions strong,
+.room-card-price,
+.service-price,
+.home-stat strong,
+.metric-card strong,
+.stat-number,
+.totals,
+table td.num,
+table th.num {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Consistent accessible focus indicator */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ntth-gold-500);
+    outline-offset: 2px;
+}
+
+/* Sticky header elevated state toggled by ui-motion.js */
+.main-header.is-scrolled {
+    background: rgba(255, 253, 250, 0.97);
+    border-bottom-color: rgba(200, 109, 81, 0.38);
+    box-shadow: 0 8px 26px rgba(31, 61, 52, 0.08);
+}
+
+/* Refined selection color */
+::selection {
+    background: rgba(200, 109, 81, 0.28);
+    color: var(--ntth-navy-900);
+}
+
+/* Subtle scroll reveal animation (opt-in via .ntth-reveal) */
+.ntth-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity var(--duration-slow) var(--ease-out),
+                transform var(--duration-slow) var(--ease-out);
+}
+
+.ntth-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Reusable semantic badges */
+.ntth-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 0.76rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+.ntth-badge--gold { background: var(--ntth-gold-100); color: #9c462c; border: 1px solid #ebd7aa; }
+.ntth-badge--success { background: var(--ntth-success-bg); color: var(--ntth-success); border: 1px solid var(--ntth-success-border); }
+.ntth-badge--warning { background: var(--ntth-warning-bg); color: var(--ntth-warning); border: 1px solid var(--ntth-warning-border); }
+.ntth-badge--danger { background: var(--ntth-danger-bg); color: var(--ntth-danger); border: 1px solid var(--ntth-danger-border); }
+.ntth-badge--info { background: var(--ntth-info-bg); color: var(--ntth-info); border: 1px solid var(--ntth-info-border); }
+
+/* Destination quick-discovery chips (Homepage) */
+.destination-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: min(var(--container-max), calc(100% - var(--container-gutter) * 2));
+    margin: 22px auto 0;
+}
+
+.destination-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    background: var(--ntth-surface);
+    border: 1px solid var(--ntth-border);
+    color: var(--ntth-navy-800);
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: var(--shadow-xs);
+    transition: border-color var(--duration-fast) var(--ease-out),
+                background-color var(--duration-fast) var(--ease-out),
+                color var(--duration-fast) var(--ease-out),
+                transform var(--duration-fast) var(--ease-out);
+}
+
+.destination-chip:hover {
+    border-color: var(--ntth-gold-500);
+    background: var(--ntth-gold-100);
+    color: var(--ntth-navy-900);
+    transform: translateY(-1px);
+}
+
+/* Custom subtle scrollbars */
+@media (pointer: fine) {
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: var(--ntth-canvas); }
+    ::-webkit-scrollbar-thumb {
+        background: #cfc6b5;
+        border: 2px solid var(--ntth-canvas);
+        border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: #b4a790; }
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .ntth-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

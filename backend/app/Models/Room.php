@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Room extends Model
 {
-    protected $table = 'Rooms';
+    protected $table = 'rooms';
     protected $primaryKey = 'Id';
     public $timestamps = false;
 }

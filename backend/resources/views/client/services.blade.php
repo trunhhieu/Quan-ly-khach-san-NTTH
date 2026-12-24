@@ -1,45 +1,27 @@
 @extends('layouts.client')
 
-@section('title', 'Dịch vụ | NTTH Hotel')
-
-@push('styles')
-<link rel="stylesheet" href="{{ asset('client/css/dining.css') }}">
-@endpush
+@section('title', 'Dịch vụ | NTTH Stays')
 
 @section('content')
-<main class="services-page">
-        <h1>Dịch vụ</h1>
-        <details class="service-disclosure">
-            <summary>Dịch vụ ăn uống</summary>
-            <section class="service-content" id="thuc-don" aria-labelledby="dining-menu-title">
-                <h2 id="dining-menu-title">Thực đơn</h2>
-                <ul class="dining-menu-grid">
-                    
-                        <li>
-                            <h3>Phở bò</h3>
-                            <p>Món ăn tươi ngon được phục vụ tại khách sạn.</p>
-                        </li>
-                    
-                </ul>
-            </section>
-        </details>
-        <details class="service-disclosure">
-            <summary>Dịch vụ giặt quần áo</summary>
-            <section class="service-content" id="giat-quan-ao" aria-labelledby="laundry-rules-title">
-                <h2 id="laundry-rules-title">Quy định giặt quần áo</h2>
-                <ol class="laundry-rules">
-                    <li><strong>Gửi đồ tại lễ tân.</strong> Cho nhân viên biết số phòng, số lượng quần áo và yêu cầu giặt riêng nếu có.</li>
-                    <li><strong>Kiểm tra túi áo, túi quần.</strong> Lấy hết tiền, giấy tờ, thiết bị điện tử và đồ cá nhân trước khi giao.</li>
-                    <li><strong>Báo trước về đồ cần chăm sóc riêng.</strong> Cho nhân viên biết nếu đồ dễ phai màu, có vết bẩn đặc biệt hoặc có nhãn yêu cầu giặt tay hay giặt khô. Nhân viên sẽ xác nhận món đồ có thể nhận giặt.</li>
-                    <li><strong>Xác nhận phí và thời gian trả đồ.</strong> Lễ tân báo giá và giờ trả dự kiến trước khi nhận. Nếu cần lấy gấp hoặc sắp trả phòng, hãy báo thời điểm cần nhận để lễ tân kiểm tra khả năng phục vụ.</li>
-                    <li><strong>Kiểm tra khi nhận lại.</strong> Đối chiếu số lượng và tình trạng quần áo. Báo ngay cho lễ tân nếu thiếu đồ hoặc có vấn đề cần xử lý.</li>
-                </ol>
-            </section>
-        </details>
-    </main>
+<main class="au-shell au-section">
+    <div style="margin-bottom:32px">
+        <p class="au-kicker">Nâng tầm kỳ nghỉ</p>
+        <h1 class="au-heading">Dịch vụ &amp; Trải nghiệm.</h1>
+        <p class="au-sub">Mọi dịch vụ có thể đặt kèm ngay khi chọn phòng hoặc yêu cầu tại quầy lễ tân 24/7.</p>
+    </div>
 
-     
-<!-- =========================
-     MODAL ĐĂNG KÝ
-========================= -->
+    <div class="au-services-grid">
+        @foreach ($services as $svc)
+            <article class="au-panel" style="margin:0;display:flex;flex-direction:column;gap:8px">
+                <span class="au-kicker" style="margin:0">Đặc quyền lưu trú</span>
+                <h2 style="margin:0">{{ $svc->ServiceName }}</h2>
+                <p>{{ $svc->Description ?: 'Dịch vụ chuẩn khách sạn cao cấp phục vụ tại tất cả chi nhánh NTTH Stays.' }}</p>
+                <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between">
+                    <span class="au-card-price"><strong>{{ number_format((float) $svc->Price, 0, ',', '.') }} ₫</strong> / khách / đêm</span>
+                    <a href="{{ route('rooms.index') }}" class="au-arrow-link">Đặt kèm phòng →</a>
+                </div>
+            </article>
+        @endforeach
+    </div>
+</main>
 @endsection

@@ -19,13 +19,14 @@
 .room-list-header h2 {
     font-size: 26px;
     font-weight: 700;
-    color: #222;
-    margin: 0 0 8px;
+    color: var(--ntth-navy, #1f3d34);
+    letter-spacing: -0.02em;
+    margin: 0 0 6px;
 }
 
 .room-list-header p {
     font-size: 14px;
-    color: #777;
+    color: #4b5563;
     margin: 0;
 }
 
@@ -46,23 +47,22 @@
 .room-card {
     display: grid;
     grid-template-columns: 30% minmax(0, 1fr) 215px;
-
     min-height: 245px;
-
     background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 12px;
-
+    border: 1px solid #ded7cb;
+    border-radius: 16px;
     overflow: hidden;
-
+    box-shadow: 0 8px 24px rgba(31, 61, 52, 0.05);
     transition:
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
+        box-shadow 0.24s ease,
+        transform 0.24s ease,
+        border-color 0.24s ease;
 }
 
 .room-card:hover {
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-    transform: translateY(-2px);
+    box-shadow: 0 16px 36px rgba(31, 61, 52, 0.11);
+    border-color: rgba(200, 109, 81, 0.55);
+    transform: translateY(-3px);
 }
 
 /* =========================
@@ -153,16 +153,12 @@
 
 .room-discount {
     align-self: flex-end;
-
-    padding: 5px 10px;
-
-    background: #e8f7ed;
-    color: #16803c;
-
+    padding: 5px 11px;
+    background: #f9ede8;
+    color: #9c462c;
     font-size: 12px;
-    font-weight: 600;
-
-    border-radius: 5px;
+    font-weight: 700;
+    border-radius: 999px;
 }
 
 .room-original-price {

@@ -1,0 +1,93 @@
+/*
+ * Figma-inspired refinement for Admin Console
+ * Reference: Latest Hotel Booking Website Prototype (node 0:336 - Dashboard)
+ * Unified with NTTH Hotel typography (Be Vietnam Pro) & Royal Navy/Gold palette
+ */
+
+body {
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    background: #f5f7fb;
+    color: #222b45;
+}
+
+.metric-card,
+.panel,
+.card,
+.module-card,
+.data-card {
+    background: #ffffff;
+    border: 1px solid #eff4fa;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(31, 61, 52, 0.04);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(31, 61, 52, 0.08);
+}
+
+.metric-card strong {
+    color: #1f3d34;
+    letter-spacing: -0.02em;
+}
+
+/* Table aesthetic matching Figma List Users (0:337) */
+table thead th {
+    background: #eff4fa !important;
+    color: #6b7a99 !important;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid #e4ebf5;
+}
+
+table tbody tr:hover {
+    background: #f8fbff;
+}
+
+table tbody td {
+    border-bottom: 1px solid #eff4fa;
+    color: #222b45;
+}
+
+/* Crisp status badges inspired by Figma role pills */
+.badge,
+.status-badge,
+.status-pill {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 4px 10px;
+}
+
+.refresh-button,
+.primary-button {
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1f3d34, #2c5246);
+    color: #fbf3ef;
+    border: 0;
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+    font-weight: 600;
+    box-shadow: 0 6px 16px rgba(31, 61, 52, 0.18);
+    transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.refresh-button:hover,
+.primary-button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+}
+
+.sidebar .nav-item.active {
+    border-radius: 10px;
+}
+
+.search-box {
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #e4ebf5;
+}
+
+.search-box input {
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+}

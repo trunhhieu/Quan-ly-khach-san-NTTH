@@ -1,170 +1,52 @@
 @extends('layouts.client')
 
-@section('title', 'Hồ sơ cá nhân | NTTH Hotel')
-
-@push('styles')
-<link rel="stylesheet" href="{{ asset('client/css/account.css') }}">
-@endpush
+@section('title', 'Hồ sơ cá nhân | NTTH Stays')
 
 @section('content')
-<!-- =========================
-     MODAL ĐĂNG KÝ
-========================= -->
+<main class="au-shell au-section">
+    <div style="margin-bottom:28px">
+        <p class="au-kicker">Tài khoản NTTH</p>
+        <h1 class="au-heading">Hồ sơ cá nhân.</h1>
+        <p class="au-sub">Cập nhật tên hiển thị và số điện thoại liên hệ cho các đơn đặt phòng tiếp theo.</p>
+    </div>
 
+    <div class="au-search-layout" style="margin-top:0">
+        <nav class="au-filter-panel" aria-label="Menu tài khoản" style="display:grid;gap:8px">
+            <a href="{{ route('bookings.index') }}" class="au-btn au-btn--outline" style="justify-content:flex-start">Lịch sử đặt phòng</a>
+            <a href="{{ route('bookings.lookup') }}" class="au-btn au-btn--outline" style="justify-content:flex-start">Tra cứu đơn</a>
+            <a href="{{ route('profile.show') }}" class="au-btn au-btn--primary" style="justify-content:flex-start">Hồ sơ cá nhân</a>
+            <a href="{{ route('profile.password') }}" class="au-btn au-btn--outline" style="justify-content:flex-start">Đổi mật khẩu</a>
+        </nav>
 
+        <section class="au-panel" style="margin:0">
+            @if (session('status'))
+                <div class="au-auth-msg au-auth-msg--success" role="status" style="margin-bottom:16px">{{ session('status') }}</div>
+            @endif
+            @if ($errors->any())
+                <div class="au-auth-msg au-auth-msg--error" role="alert" style="margin-bottom:16px">{{ $errors->first() }}</div>
+            @endif
 
-
-<main class="account-page account-profile">
-    <div class="profile-layout">
-        <aside class="profile-sidebar">
-            <p class="profile-sidebar-label">TÀI KHOẢN</p>
-            <nav aria-label="Hồ sơ cá nhân">
-                <a href="{{ route('profile.show') }}" data-profile-section="personal" class="profile-nav-link is-active"
-                    aria-current="page">
-                    <svg class="profile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>
-                    <span>Thông tin cá nhân</span>
-                    <span class="profile-nav-arrow" aria-hidden="true">›</span>
-                </a>
-                <a href="{{ route('profile.show') }}?section=password" data-profile-section="password" class="profile-nav-link">
-                    <svg class="profile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/><path d="M12 15v2"/></svg>
-                    <span>Mật khẩu</span>
-                    <span class="profile-nav-arrow" aria-hidden="true">›</span>
-                </a>
-            </nav>
-        </aside>
-        <section class="profile-content" aria-label="Thông tin cá nhân">
-            <header class="profile-content-heading">
-                <h1 id="profileSectionTitle">Thông tin cá nhân</h1>
-            </header>
-            <div class="profile-content-body" id="profilePersonalContent">
-                <div class="profile-avatar-editor">
-                    <img class="profile-avatar" id="profileAvatar" src="{{ asset('client/images/userimange/avata.jpg') }}" alt="Ảnh đại diện" width="160" height="160">
-                    
-                        <form id="profileAvatarForm" action="customer/profile.php" method="post" enctype="multipart/form-data">
-                            <input type="hidden" name="csrf_token" value="Thông tin mẫu">
-                            <input type="file" name="avatar" id="profileAvatarInput" accept="image/jpeg,image/png,image/webp" hidden>
-                            <button type="button" class="profile-avatar-change" id="profileAvatarChange">Thay đổi</button>
-                        </form>
-                    
-                        <p class="profile-avatar-hint">Vui lòng <button type="button" class="profile-avatar-change" data-account-login>đăng nhập</button> để thay đổi ảnh đại diện.</p>
-                    
-                    <p class="profile-avatar-message" id="profileAvatarMessage" role="status" aria-live="polite"></p>
-                </div>
-                
-                    <div class="profile-details">
-                        
-                            <div class="profile-detail-row">
-                                <div class="profile-detail-info">
-                                    <p class="profile-detail-label">Thông tin mẫu</p>
-                                    <p class="profile-detail-value" data-profile-value="" data-value="Thông tin mẫu">Thông tin mẫu</p>
-                                </div>
-                                <button type="button" class="profile-avatar-change" data-profile-edit="" aria-label="Thông tin mẫu">Thay đổi</button>
-                            </div>
-                        
-                    </div>
-                    <dialog id="profileEditDialog" class="profile-edit-dialog" aria-labelledby="profileEditTitle">
-                        <div class="profile-edit-heading">
-                            <h2 id="profileEditTitle">Thay đổi thông tin</h2>
-                            <button type="button" id="profileEditClose" class="profile-edit-close" aria-label="Đóng">&times;</button>
-                        </div>
-                        <form id="profileEditForm" class="account-form" action="routes/profile.php" method="post">
-                            <input type="hidden" name="csrf_token" value="Thông tin mẫu">
-                            <input type="hidden" name="field" id="profileEditField">
-                            <label for="profileEditValue" id="profileEditLabel">Thông tin mới</label>
-                            <input id="profileEditValue" name="value" required aria-describedby="profileEditError">
-                            <div id="profileEmailOtpSection" class="profile-email-otp" hidden>
-                                <p id="profileEmailOtpNotice" class="profile-otp-notice" role="status"></p>
-                                <label for="profileEmailOtp">Mã xác thực</label>
-                                <input id="profileEmailOtp" name="otp" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="Nhập mã 6 chữ số" disabled>
-                                <button type="button" id="profileEmailOtpResend" class="profile-avatar-change">Gửi lại mã</button>
-                            </div>
-                            <p id="profileEditError" class="profile-edit-error" role="alert"></p>
-                            <button type="submit" id="profileEditConfirm" class="account-button">Xác nhận</button>
-                        </form>
-                    </dialog>
-                
-            </div>
-            <div class="profile-content-body" id="profilePasswordContent" hidden>
-                
-                    <div class="profile-details">
-                        <div class="profile-detail-row">
-                            <div class="profile-detail-info">
-                                <p class="profile-detail-label">Mật khẩu</p>
-                                <p class="profile-detail-value" aria-label="Mật khẩu đã được ẩn">********</p>
-                            </div>
-                            <button type="button" class="profile-avatar-change" id="profilePasswordChange">Thay đổi</button>
-                        </div>
-                    </div>
-                    <dialog id="profilePasswordDialog" class="profile-edit-dialog" aria-labelledby="profilePasswordTitle">
-                        <div class="profile-edit-heading">
-                            <h2 id="profilePasswordTitle">Thay đổi mật khẩu</h2>
-                            <button type="button" id="profilePasswordClose" class="profile-edit-close" aria-label="Đóng">&times;</button>
-                        </div>
-                        <form id="profilePasswordForm" class="account-form" action="routes/change-password.php" method="post">
-                            <input type="hidden" name="csrf_token" value="Thông tin mẫu">
-                            <label for="profileCurrentPassword">Mật khẩu cũ</label>
-                            <input type="password" name="current_password" id="profileCurrentPassword" autocomplete="current-password" required aria-describedby="profilePasswordError">
-                            <label for="profileNewPassword">Mật khẩu mới</label>
-                            <input type="password" name="new_password" id="profileNewPassword" autocomplete="new-password" required aria-describedby="profilePasswordError">
-                            <p id="profilePasswordError" class="profile-edit-error" role="alert"></p>
-                            <button type="submit" id="profilePasswordConfirm" class="account-button">Xác nhận</button>
-                        </form>
-                    </dialog>
-                
-                    <p class="account-note">Vui lòng đăng nhập để thay đổi mật khẩu.</p>
-                
-            </div>
+            <form method="post" action="{{ route('profile.update') }}" class="au-auth-form" style="margin-top:0">
+                @csrf
+                <label>
+                    Tên đăng nhập
+                    <input type="text" class="au-field" value="{{ $user->Username }}" disabled style="background:var(--ivory);color:var(--muted)">
+                </label>
+                <label>
+                    Email {{ $user->EmailVerified ? '(Đã xác minh)' : '(Chưa xác minh)' }}
+                    <input type="email" class="au-field" value="{{ $user->Email }}" disabled style="background:var(--ivory);color:var(--muted)">
+                </label>
+                <label>
+                    Họ và tên hiển thị
+                    <input type="text" name="display_name" class="au-field" value="{{ old('display_name', $user->DisplayName ?: $user->Username) }}" required>
+                </label>
+                <label>
+                    Số điện thoại
+                    <input type="tel" name="phone" class="au-field" value="{{ old('phone', $user->Phone) }}" placeholder="0912345678">
+                </label>
+                <button type="submit" class="au-btn au-btn--primary" style="justify-self:start">Lưu thay đổi</button>
+            </form>
         </section>
     </div>
 </main>
 @endsection
-
-@push('scripts')
-<script>
-(() => {
-    const links = document.querySelectorAll('[data-profile-section]');
-    const content = document.querySelector('.profile-content');
-    const sectionTitle = document.getElementById('profileSectionTitle');
-
-    function selectSection(section) {
-        document.getElementById('profilePersonalContent').hidden = section !== 'personal';
-        document.getElementById('profilePasswordContent').hidden = section !== 'password';
-        links.forEach(link => {
-            const active = link.dataset.profileSection === section;
-            link.classList.toggle('is-active', active);
-            if (active) link.setAttribute('aria-current', 'page');
-            else link.removeAttribute('aria-current');
-            if (active) {
-                const label = link.querySelector('span').textContent.trim();
-                content.setAttribute('aria-label', label);
-                sectionTitle.textContent = label;
-            }
-        });
-    }
-
-    links.forEach(link => link.addEventListener('click', event => {
-        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        selectSection(link.dataset.profileSection);
-        const url = new URL(link.href);
-        if (url.href !== window.location.href) window.history.pushState(null, '', url.href);
-    }));
-
-    const initialSection = new URL(window.location.href).searchParams.get('section');
-    selectSection(initialSection === 'password' ? 'password' : 'personal');
-
-    window.addEventListener('popstate', () => {
-        const section = new URL(window.location.href).searchParams.get('section');
-        selectSection(section === 'password' ? 'password' : 'personal');
-    });
-})();
-</script>
-<script src="{{ asset('client/js/profile-avatar.js') }}"></script>
-<script src="{{ asset('client/js/profile-details.js') }}"></script>
-<script src="{{ asset('client/js/profile-password.js') }}"></script>
-<script>
-        document.querySelector("[data-account-login]")?.addEventListener("click", function () {
-            document.getElementById("openLoginModal")?.click();
-        });
-    </script>
-@endpush

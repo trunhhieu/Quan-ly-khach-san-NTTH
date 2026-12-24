@@ -107,6 +107,9 @@ require __DIR__ . '/../includes/account-page-start.php';
                             <dt>Tổng tiền</dt><dd><?= number_format((float) $booking['TotalAmount'], 0, ',', '.') ?>đ</dd>
                         <?php endif; ?>
                     </dl>
+                    <?php if ($booking['BookingStatus'] !== 'Cancelled'): ?>
+                        <a class="account-button" href="bookings/<?= (int) $booking['Id'] ?>/invoice" style="text-decoration:none;display:inline-flex;align-items:center;margin-right:8px;"><?= $booking['PaymentStatus'] === 'Paid' ? 'Xem hoá đơn / In PDF' : 'Hoá đơn &amp; VietQR' ?></a>
+                    <?php endif; ?>
                     <?php if ($canReview): ?>
                         <button type="button" class="account-button" data-booking-review="<?= (int) $booking['Id'] ?>" data-review-room="<?= accountEscape($booking['RoomNumber']) ?>"><?= $booking['ReviewId'] ? 'Xem lại đánh giá' : 'Đánh giá' ?></button>
                     <?php endif; ?>

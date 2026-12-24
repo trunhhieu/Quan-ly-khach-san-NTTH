@@ -1,910 +1,260 @@
 @extends('layouts.client')
 
-@section('title', 'Chi tiết phòng 305 - NTTH Hotel')
-
-@push('styles')
-<link
-        rel="stylesheet"
-        href="{{ asset('client/css/room-search.css') }}"
-    >
-<link
-        rel="stylesheet"
-        href="{{ asset('client/css/room-detail.css') }}"
-    >
-@endpush
+@section('title', 'Phòng ' . $room->RoomNumber . ' · ' . ($room->RoomTier ?: $room->RoomType) . ' | NTTH Stays')
 
 @section('content')
-<!-- =========================
-         HEADER
-    ========================= -->
+<main class="au-shell au-section">
+    <a href="{{ url('/rooms.html?province=' . rawurlencode($room->Province)) }}" class="au-arrow-link" style="margin-bottom:10px">← Quay lại danh sách phòng {{ $room->Province }}</a>
 
-    
-
-
-
-
-
-    <!-- =========================
-         LOGIN / REGISTER MODAL
-    ========================= -->
-
-     
-<!-- =========================
-     MODAL ĐĂNG KÝ
-========================= -->
-
-
-
-
-
-
-    <!-- =========================
-         THANH TÌM KIẾM
-    ========================= -->
-
-    
-
-
-<section class="room-search-section room-search-section--detail">
-
-    <!-- =========================
-         TIÊU ĐỀ
-    ========================= -->
-
-    
-    <div class="room-search-heading">
-
-        <h2>
-            Tìm phòng trống cho chuyến đi của bạn
-        </h2>
-
+    <div class="au-section-head" style="margin-bottom:22px">
+        <div>
+            <p class="au-kicker">{{ $room->BranchName ?: $room->Province }} · {{ $room->Location ?: $room->Address }}</p>
+            <h1 class="au-heading">Phòng {{ $room->RoomNumber }} · {{ $room->RoomTier ?: $room->RoomType }}</h1>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+            <span class="au-rating">
+                <span class="au-score">{{ number_format($avgRating, 1) }}</span>
+                <span>{{ $reviews->count() }} đánh giá</span>
+            </span>
+        </div>
     </div>
-    
 
-
-    <!-- =========================
-         FORM TÌM KIẾM
-    ========================= -->
-
-    <form
-        class="room-search-form room-search-form--auto"
-        action="customer/room-detail.php"
-        method="GET"
-        id="roomSearchForm"
-        data-server-now=""
-        data-auto-search
-    >
-
-        
-            <input type="hidden" name="sort" value="">
-        
-
-
-        <!-- =========================
-             GIỮ THÔNG TIN CHI TIẾT
-        ========================= -->
-
-        
-            
-                <input type="hidden" name="" value="">
-            
-        
-
-
-        
-
-        <!-- =========================
-             NGÀY NHẬN PHÒNG
-        ========================= -->
-
-        <div class="search-field">
-
-            <label for="checkIn">
-                Ngày nhận phòng
-            </label>
-
-            <input
-                type="text"
-                id="checkIn"
-                min="2026-12-10"
-                readonly inputmode="none" aria-haspopup="dialog" placeholder="Chọn ngày"
-                name="check_in"
-                value="2026-12-10"
-                
-            >
-
-        </div>
-
-
-        <!-- =========================
-             NGÀY TRẢ PHÒNG
-        ========================= -->
-
-        <div class="search-field">
-
-            <label for="checkOut">
-                Ngày trả phòng
-            </label>
-
-            <input
-                type="text"
-                id="checkOut"
-                min="2026-12-10"
-                readonly inputmode="none" aria-haspopup="dialog" placeholder="Chọn ngày"
-                name="check_out"
-                value="2026-12-10"
-                
-            >
-
-        </div>
-
-
-        <!-- =========================
-             GIỮ ĐIỀU KIỆN LỌC
-             CHỈ DÙNG CHO rooms.php
-        ========================= -->
-
-        
-
-            <input
-                type="hidden"
-                name="floor"
-                id="searchFloor"
-                value=""
-            >
-
-            <input
-                type="hidden"
-                name="balcony"
-                id="searchBalcony"
-                value=""
-            >
-
-            <input
-                type="hidden"
-                name="discount"
-                id="searchDiscount"
-                value=""
-            >
-
-        
-
-
-        <!-- =========================
-             NÚT TÌM KIẾM TRANG CHỦ
-        ========================= -->
-
-        
-        <div class="search-button-wrapper">
-
-            <button
-                type="submit"
-                class="search-room-button"
-            >
-
-                Tìm phòng
-
+    {{-- Asymmetric 3-photo gallery matching Aurelia hotel page --}}
+    <div class="au-gallery">
+        <button type="button" class="au-gallery-main" data-lightbox="0" aria-label="Xem ảnh chính">
+            <img src="{{ url('/' . ltrim($images[0], '/')) }}" alt="Phòng {{ $room->RoomNumber }}">
+        </button>
+        <div class="au-gallery-side">
+            <button type="button" class="au-gallery-thumb" data-lightbox="1" aria-label="Xem ảnh 2">
+                <img src="{{ url('/' . ltrim($images[1] ?? $images[0], '/')) }}" alt="Không gian phòng {{ $room->RoomNumber }}">
             </button>
-
+            <button type="button" class="au-gallery-thumb" data-lightbox="2" aria-label="Xem ảnh 3">
+                <img src="{{ url('/' . ltrim($images[2] ?? $images[0], '/')) }}" alt="Tiện nghi phòng {{ $room->RoomNumber }}">
+            </button>
         </div>
-        
+        <button type="button" class="au-btn au-gallery-btn" data-lightbox="0">Xem gallery ({{ count($images) }} ảnh)</button>
+    </div>
 
-    </form>
-
-    
-        
-        
-        <dialog id="roomDateDialog" class="room-date-dialog" aria-labelledby="roomDateTitle">
-            <div class="room-date-heading">
-                <h2 id="roomDateTitle">Chọn ngày nhận phòng</h2>
-                <button type="button" id="roomDateClose" aria-label="Đóng">&times;</button>
-            </div>
-            <div class="room-date-navigation">
-                <button type="button" id="roomDatePrevious" aria-label="Tháng trước">&#8249;</button>
-                <strong id="roomDateMonth" aria-live="polite"></strong>
-                <button type="button" id="roomDateNext" aria-label="Tháng sau">&#8250;</button>
-            </div>
-            <div class="room-date-weekdays" aria-hidden="true"><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span></div>
-            <div id="roomDateGrid" class="room-date-grid" role="group" aria-label="Ngày trong tháng"></div>
-        </dialog>
-        <p id="roomStayError" class="room-stay-error" role="alert" hidden></p>
-    
-</section>
-
-
-
-    <!-- =========================
-         NỘI DUNG CHI TIẾT PHÒNG
-    ========================= -->
-
-    <main class="room-detail-page">
-
-        <div class="room-detail-container">
-
-
-            <!-- =========================
-                 ĐƯỜNG DẪN QUAY LẠI
-            ========================= -->
-
-            <div class="room-detail-breadcrumb">
-
-                <a
-                    href="{{ route('rooms.show', ['room' => 305]) }}"
-                >
-                    Danh sách phòng
-                </a>
-
-                <span>/</span>
-
-                <span>
-                    
-                </span>
-
-            </div>
-
-
-            <!-- =========================
-                 TÊN PHÒNG
-            ========================= -->
-
-            <section class="room-detail-heading">
-
-                <div class="room-detail-eyebrow">KHÔNG GIAN LƯU TRÚ</div>
-
-                <h1>
-                    
-                </h1>
-
-                
-                    <a class="room-heading-rating" href="#room-reviews">
-                        
-                            <span class="room-heading-rating-star" aria-hidden="true">★</span>
-                            <strong>4,8 / 5</strong>
-                            <span>· 12 đánh giá</span>
-                        
-                            <span>Chưa có đánh giá</span>
-                        
-                    </a>
-                
-
-                
+    <div class="au-detail-layout">
+        <div class="au-detail-main">
+            {{-- Description & Amenities --}}
+            <section class="au-panel">
+                <h2>Không gian &amp; tiện nghi</h2>
                 <p>
-
-                    
-
-                    |
-
-                    Tầng 
-
-                    |
-
-                    Có ban công
-
+                    Hạng phòng <strong>{{ $room->RoomTier ?: $room->RoomType }}</strong> tại <strong>{{ $room->BranchName ?: 'NTTH Stays' }}</strong>
+                    ({{ $room->Address }}). {{ $room->RoomType === 'Large' ? 'Diện tích rộng rãi, phù hợp cho cặp đôi hoặc gia đình nhỏ.' : 'Thiết kế tinh gọn, ấm cúng, lý tưởng cho chuyến công tác hoặc nghỉ dưỡng.' }}
+                    {{ $room->HasBalcony ? 'Phòng sở hữu ban công riêng đón gió và ánh sáng tự nhiên.' : '' }}
                 </p>
-                
-
+                <div class="au-perk-chips">
+                    <span class="au-perk-chip">✓ {{ $room->RoomType === 'Large' ? 'Phòng rộng (Large)' : 'Phòng tiêu chuẩn (Small)' }}</span>
+                    @if ($room->HasBalcony)<span class="au-perk-chip">✓ Ban công riêng</span>@endif
+                    <span class="au-perk-chip">✓ Wi-Fi tốc độ cao</span>
+                    <span class="au-perk-chip">✓ Điều hoà &amp; Smart TV</span>
+                    <span class="au-perk-chip">✓ Hỗ trợ lễ tân 24/7</span>
+                    <span class="au-perk-chip">✓ VietQR động</span>
+                </div>
             </section>
 
-
-            <!-- =========================
-                 THƯ VIỆN ẢNH PHÒNG
-            ========================= -->
-
-            <section class="room-detail-gallery-section">
-
-    
-
-
-
-
-    <p class="gallery-empty">
-        
-    </p>
-
-
-
-    <p class="gallery-empty">
-        Hạng này hiện chưa có hình ảnh.
-    </p>
-
-
-
-    <div class="room-detail-gallery">
-
-        <!-- =========================
-             ẢNH LỚN BÊN TRÁI
-        ========================= -->
-
-        <div class="gallery-main">
-
-            <button
-                type="button"
-                class="gallery-image-button"
-                data-gallery-index="0"
-                data-image-url="{{ asset('client/images/roomimage/301/room301-1.jpg') }}"
-                aria-label="Xem ảnh phòng số 1"
-            >
-
-                <img
-                    src="{{ asset('client/images/roomimage/301/room301-1.jpg') }}"
-                    alt="Ảnh chính của "
-                >
-
-            </button>
-
-        </div>
-
-
-        <!-- =========================
-             6 ẢNH NHỎ BÊN PHẢI
-        ========================= -->
-
-        <div class="gallery-side">
-
-            
-
-            
-
-                <div
-                    class="gallery-thumb gallery-more"
-                >
-
-                    <button
-                        type="button"
-                        class="gallery-image-button"
-                        data-gallery-index=""
-                        data-image-url="{{ asset('client/images/roomimage/301/room301-1.jpg') }}"
-                        aria-label="Xem ảnh phòng số "
-                    >
-
-                        <img
-                            src="{{ asset('client/images/roomimage/301/room301-1.jpg') }}"
-                            alt="Ảnh  của "
-                            loading="lazy"
-                        >
-
-                        
-
-                            <span class="gallery-overlay">
-                                Xem tất cả ảnh
-                            </span>
-
-                        
-
-                    </button>
-
-                </div>
-
-            
-
-        </div>
-
-    </div>
-
-
-    <!-- =========================
-         CÁC ẢNH CÒN LẠI
-         DÙNG TRONG LIGHTBOX
-    ========================= -->
-
-    <div id="galleryExtraImages" hidden>
-
-        
-
-            <span
-                data-gallery-index=""
-                data-image-url="{{ asset('client/images/roomimage/301/room301-1.jpg') }}"
-            ></span>
-
-        
-
-    </div>
-
-
-    <!-- =========================
-         CỬA SỔ PHÓNG TO ẢNH
-    ========================= -->
-
-    <div
-        class="room-gallery-lightbox"
-        id="roomGalleryLightbox"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Thư viện ảnh phòng"
-        hidden
-    >
-
-        <button
-            type="button"
-            class="gallery-lightbox-close"
-            id="galleryLightboxClose"
-            aria-label="Đóng thư viện ảnh"
-        >
-            &times;
-        </button>
-
-        <button
-            type="button"
-            class="gallery-lightbox-prev"
-            id="galleryLightboxPrev"
-            aria-label="Ảnh trước"
-        >
-            &#10094;
-        </button>
-
-        <div class="gallery-lightbox-content">
-
-            <img
-                id="galleryLightboxImage"
-                alt="Ảnh phòng được phóng to"
-            >
-
-            <p id="galleryLightboxCounter"></p>
-
-        </div>
-
-        <button
-            type="button"
-            class="gallery-lightbox-next"
-            id="galleryLightboxNext"
-            aria-label="Ảnh tiếp theo"
-        >
-            &#10095;
-        </button>
-
-    </div>
-
-
-
-
-</section>
-
-
-            <!-- =========================
-                 THÔNG TIN PHÒNG
-            ========================= -->
-
-            <section class="room-detail-info-section">
-
-                <h2>Thông tin hạng phòng</h2>
-
-                <div class="room-detail-info">
-
-                    
-                        <p>Còn 3 phòng trống</p>
-                        
-                    
-                    <p style="grid-column: 1 / -1; overflow-wrap: anywhere;">
-                        <strong>Địa chỉ:</strong>
-                        
-                    </p>
-
-                    <!-- SỐ PHÒNG -->
-
-                    <p>
-                        <strong>Số phòng:</strong>
-
-                        305
-                    </p>
-
-
-                    <!-- LOẠI PHÒNG -->
-
-                    <p>
-                        <strong>Loại phòng:</strong>
-
-                        
-                    </p>
-
-
-                    <!-- TẦNG -->
-
-                    <p>
-                        <strong>Tầng:</strong>
-
-                        
-                    </p>
-
-
-                    <!-- BAN CÔNG -->
-
-                    <p>
-                        <strong>Ban công:</strong>
-
-                        Có
-                    </p>
-                    
-
-                </div>
-
-            </section>
-
-
-            <!-- =========================
-                 DỊCH VỤ BỔ SUNG
-                 LẤY TỪ DATABASE services
-            ========================= -->
-
-            
-
-
-<section class="room-detail-services-section">
-
-    <h2>Dịch vụ bổ sung cho chuyến đi</h2>
-
-    <p class="room-service-description">
-        Bạn có thể lựa chọn các dịch vụ ăn uống
-        cho thời gian lưu trú của mình.
-    </p>
-
-    
-
-        <p>Không thể tải danh sách dịch vụ.</p>
-
-    
-
-        <p>Hiện chưa có dịch vụ bổ sung.</p>
-
-    
-
-        <div class="room-service-list">
-
-            
-
-                
-
-                <label class="room-service-item">
-
-                    <input
-                        type="checkbox"
-                        class="room-service-checkbox"
-                        name="selected_services[]"
-                        value=""
-                        checked
-                        data-price="1.200.000"
-                    >
-
-                    <div class="room-service-info">
-
-                        <h3>
-                            Thông tin mẫu
-                        </h3>
-
-                        <p>
-                            1.200.000
-                            / người / ngày
-                        </p>
-
+            {{-- Related Rooms in same branch --}}
+            @if ($relatedRooms->count() > 0)
+                <section class="au-panel">
+                    <h2>Phòng khác tại cùng chi nhánh</h2>
+                    <div class="au-related-grid">
+                        @foreach ($relatedRooms as $rel)
+                            @php
+                                $relImg = !empty($rel->ImagePath) ? url('/' . ltrim($rel->ImagePath, '/')) : url('/assets/images/aurelia/room.webp');
+                                $relPrice = round((float) ($rel->PricePerNight ?? 0) * (1 - max(0, min(100, (float) ($rel->DiscountPercent ?? 0))) / 100), 0);
+                            @endphp
+                            <a href="{{ url('/room-detail.html?id=' . $rel->Id) }}" class="au-related-card">
+                                <img src="{{ $relImg }}" alt="Phòng {{ $rel->RoomNumber }}" loading="lazy">
+                                <div>
+                                    <strong>Phòng {{ $rel->RoomNumber }} · {{ $rel->RoomTier ?: $rel->RoomType }}</strong>
+                                    <span>Từ {{ number_format($relPrice, 0, ',', '.') }} ₫ / đêm</span>
+                                </div>
+                            </a>
+                        @endforeach
                     </div>
+                </section>
+            @endif
 
+            {{-- Reviews --}}
+            <section class="au-panel">
+                <h2>Đánh giá từ khách lưu trú</h2>
+                <span class="au-rating">
+                    <span class="au-score">{{ number_format($avgRating, 1) }}</span>
+                    <span>{{ $reviews->count() }} đánh giá thực tế</span>
+                </span>
+                @forelse ($reviews as $rv)
+                    <blockquote class="au-review-item">
+                        <p>“{{ $rv->Comment }}”</p>
+                        <cite>— {{ $rv->DisplayName ?: $rv->Username }} · {{ (int) $rv->Rating }}/5 sao · {{ date('d/m/Y', strtotime($rv->CreatedAt)) }}</cite>
+                    </blockquote>
+                @empty
+                    <p style="margin-top:12px">Chưa có đánh giá cho phòng này. Hãy là người đầu tiên trải nghiệm và chia sẻ cảm nhận!</p>
+                @endforelse
+            </section>
+
+            {{-- Policies --}}
+            <section class="au-panel au-accordion">
+                <h2>Thông tin cần biết</h2>
+                <details open>
+                    <summary>Giờ nhận &amp; trả phòng</summary>
+                    <p>Nhận phòng từ 14:00, trả phòng trước 12:00 (giờ Việt Nam).</p>
+                </details>
+                <details>
+                    <summary>Giữ phòng &amp; thanh toán</summary>
+                    <p>Đơn đặt được giữ phòng trong 1 giờ để xác nhận. Thanh toán nhanh bằng VietQR động hoặc trực tiếp tại quầy.</p>
+                </details>
+                <details>
+                    <summary>Huỷ đặt phòng &amp; đánh giá</summary>
+                    <p>Bạn có thể huỷ đơn trước khi check-in trong mục Lịch sử đặt phòng. Đánh giá mở sau khi hoàn tất thanh toán &amp; check-out.</p>
+                </details>
+            </section>
+        </div>
+
+        {{-- Sticky Booking Card --}}
+        <aside class="au-panel au-detail-aside">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:14px">
+                <div>
+                    @if ($discount > 0)
+                        <s style="color:var(--muted);font-size:0.86rem;display:block">{{ number_format($basePrice, 0, ',', '.') }} ₫</s>
+                    @endif
+                    <strong style="font-family:var(--font-display);font-size:1.9rem;color:var(--forest)">{{ number_format($nightPrice, 0, ',', '.') }} ₫</strong>
+                    <span style="color:var(--muted);font-size:0.86rem"> / đêm</span>
+                </div>
+                @if ($discount > 0)
+                    <span class="au-card-badge" style="position:static">Giảm {{ (int) $discount }}%</span>
+                @endif
+            </div>
+
+            @if ($errors->any())
+                <div class="au-auth-msg au-auth-msg--error" role="alert" style="margin-bottom:12px">
+                    {{ $errors->first() }}
+                </div>
+            @endif
+
+            <form method="post" action="{{ route('rooms.book') }}" id="auBookingForm" style="display:grid;gap:12px">
+                @csrf
+                <input type="hidden" name="room_id" value="{{ $room->Id }}">
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                    <label style="font-size:0.8rem;font-weight:700;display:grid;gap:4px">
+                        Nhận phòng
+                        <input type="date" id="bkCheckIn" name="check_in" class="au-field" min="{{ date('Y-m-d') }}" value="{{ old('check_in', $checkIn) }}" required>
+                    </label>
+                    <label style="font-size:0.8rem;font-weight:700;display:grid;gap:4px">
+                        Trả phòng
+                        <input type="date" id="bkCheckOut" name="check_out" class="au-field" min="{{ date('Y-m-d', strtotime('+1 day')) }}" value="{{ old('check_out', $checkOut) }}" required>
+                    </label>
+                </div>
+
+                <label style="font-size:0.8rem;font-weight:700;display:grid;gap:4px">
+                    Họ tên khách
+                    <input type="text" name="contact_name" class="au-field" value="{{ old('contact_name', session('username', '')) }}" placeholder="Nguyễn Minh Anh" required>
+                </label>
+                <label style="font-size:0.8rem;font-weight:700;display:grid;gap:4px">
+                    Email liên hệ
+                    <input type="email" name="contact_email" class="au-field" value="{{ old('contact_email', session('email', '')) }}" placeholder="ban@email.com" required>
+                </label>
+                <label style="font-size:0.8rem;font-weight:700;display:grid;gap:4px">
+                    Số điện thoại
+                    <input type="tel" name="contact_phone" class="au-field" value="{{ old('contact_phone') }}" placeholder="0912345678" required>
                 </label>
 
-            
-
-        </div>
-
-        <div class="room-service-guests">
-
-            <label for="serviceGuestCount">
-                Số người sử dụng dịch vụ
-            </label>
-
-            <select id="serviceGuestCount">
-
-                
-
-                    <option value="" selected>
-                         người
-                    </option>
-
-                
-
-            </select>
-
-        </div>
-
-        <p class="room-service-note">
-
-            Chi phí dịch vụ được tính theo
-            số người và số ngày lưu trú.
-
-        </p>
-
-        <div class="room-service-summary">
-
-            <span>
-                Tổng chi phí dịch vụ:
-            </span>
-
-            <strong id="serviceTotalDisplay">
-                0đ
-            </strong>
-
-        </div>
-
-    
-
-</section>
-
-
-
-            <!-- =========================
-                 GIÁ PHÒNG VÀ TỔNG TIỀN
-            ========================= -->
-
-            <section
-                class="room-detail-price-section"
-                id="roomPriceSection"
-                data-room-price="1.200.000"
-                data-nights="2"
-                data-tier-detail
-                aria-label="Chi phí lưu trú và thanh toán"
-            >
-
-                <div class="room-price-eyebrow">CHI PHÍ LƯU TRÚ</div>
-
-                <h2>
-                    Giá phòng và tổng tiền
-                </h2>
-
-
-                <!-- =========================
-                     CHƯA CÓ GIÁ
-                ========================= -->
-
-                
-
-                    <p>
-                        Phòng hiện chưa được
-                        thiết lập giá.
-                    </p>
-
-
-                <!-- =========================
-                     ĐÃ CÓ GIÁ
-                ========================= -->
-
-                
-
-
-                    <!-- =========================
-                         GIÁ GỐC VÀ GIẢM GIÁ
-                    ========================= -->
-
-                    
-
-                        <p>
-
-                            Giá gốc mỗi đêm:
-
-                            <del>
-                                1.200.000
-                            </del>
-
-                        </p>
-
-                        <p>
-                            Giảm giá:
-                            10%
-                        </p>
-
-                    
-
-
-                    <!-- =========================
-                         CHI TIẾT GIÁ
-                    ========================= -->
-
-                    <div class="room-price-summary">
-
-
-                        <!-- GIÁ MỖI ĐÊM -->
-
-                        <div class="room-price-row">
-
-                            <span>
-                                Giá phòng mỗi đêm
-                            </span>
-
-                            <strong>
-                                1.200.000
-                            </strong>
-
-                        </div>
-
-
-                        <!-- SỐ ĐÊM -->
-
-                        <div class="room-price-row">
-
-                            <span>
-                                Số đêm lưu trú
-                            </span>
-
-                            <strong id="roomNightCount">
-                                2 đêm
-                            </strong>
-
-                        </div>
-
-
-                        <!-- TIỀN PHÒNG -->
-
-                        <div class="room-price-row">
-
-                            <span>
-                                Tổng tiền phòng
-                            </span>
-
-                            <strong id="roomOnlyTotal">
-
-                                1.200.000
-
-                            </strong>
-
-                        </div>
-
-
-                        <!-- TIỀN DỊCH VỤ -->
-
-                        <div class="room-price-row">
-
-                            <span>
-                                Chi phí dịch vụ bổ sung
-                            </span>
-
-                            <strong id="roomServicePrice">
-                                0đ
-                            </strong>
-
-                        </div>
-
-
-                        <!-- =========================
-                             TỔNG TIỀN CUỐI
-                        ========================= -->
-
-                        <div
-                            class="room-price-row room-price-total"
-                        >
-
-                            <span>
-                                <strong>
-                                    Tổng tiền dự kiến
-                                </strong>
-                            </span>
-
-                            <strong id="roomGrandTotal" aria-live="polite" aria-atomic="true">
-
-                                2
-
-                            </strong>
-
-                        </div>
-
-                        <div class="room-payment-actions">
-                            <p id="roomBookingConflict" class="room-detail-availability-error" role="alert" >Hạng này đã hết phòng trong khoảng ngày đã chọn.</p>
-                            <button
-                                type="button"
-                                class="room-booking-button"
-                                id="roomPaymentButton"
-                                data-logged-in="1"
-                                data-booking-room-id=""
-                                data-booking-conflict="1"
-                                data-booking-check-in="2026-12-10"
-                                data-booking-check-out="2026-12-10"
-                                
-                            >
-                                Thanh toán
-                            </button>
-                        </div>
-
-                    </div>
-
-
-                    <!-- =========================
-                         KIỂM TRA NGÀY
-                    ========================= -->
-
-                    
-
-                        <p class="room-detail-date-error">
-
-                            2026-12-10
-
-                        </p>
-
-                    
-
-                        <p class="room-detail-date-notice">
-
-                            Vui lòng chọn ngày nhận phòng
-                            và ngày trả phòng để tính
-                            tổng tiền chuyến đi.
-
-                        </p>
-
-                    
-
-
-                    <!-- =========================
-                         NÚT ĐẶT PHÒNG
-                         SẼ TRIỂN KHAI SAU
-                    ========================= -->
-
-                    <!--
-                    <button
-                        type="button"
-                        class="room-booking-button"
-                        id="bookRoomButton"
-                    >
-                        Đặt phòng ngay
-                    </button>
-                    -->
-
-
-                
-
-            </section>
-
-
-            <!-- =========================
-                 ĐÁNH GIÁ KHÁCH HÀNG
-            ========================= -->
-
-            
-
-
-        </div>
-
-    </main>
-
-
-
-
-    <!-- =========================
-         JAVASCRIPT
-    ========================= -->
-
-    <dialog id="roomPaymentDialog" class="room-payment-dialog" aria-labelledby="roomPaymentTitle">
-    <div class="room-payment-heading">
-        <h2 id="roomPaymentTitle">Thanh toán</h2>
-        <button type="button" id="roomPaymentClose" class="room-payment-close" aria-label="Đóng">&times;</button>
+                @if ($services->count() > 0)
+                    <fieldset style="border:0;padding:8px 0 0;margin:0;display:grid;gap:6px">
+                        <legend style="font-size:0.8rem;font-weight:700;margin-bottom:4px">Dịch vụ đi kèm (tuỳ chọn)</legend>
+                        @foreach ($services->take(4) as $svc)
+                            <label class="au-service-opt">
+                                <span style="display:flex;align-items:center;gap:8px">
+                                    <input type="checkbox" name="service_ids[]" value="{{ $svc->Id }}" data-price="{{ (float) $svc->EffectivePrice }}">
+                                    <span>{{ $svc->ServiceName }}</span>
+                                </span>
+                                <strong style="color:var(--forest)">+{{ number_format((float) $svc->EffectivePrice, 0, ',', '.') }}đ</strong>
+                            </label>
+                        @endforeach
+                        <label style="font-size:0.8rem;font-weight:600;display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+                            Số khách dùng dịch vụ
+                            <input type="number" id="bkGuests" name="service_guests" min="1" max="6" value="1" class="au-field" style="width:72px;min-height:36px;text-align:center">
+                        </label>
+                    </fieldset>
+                @endif
+
+                <div class="au-price-box" id="auPriceBox" data-night-price="{{ $nightPrice }}">
+                    <div class="au-price-row"><span id="bkNightsLabel">Tiền phòng (2 đêm)</span><span id="bkRoomSum">{{ number_format($nightPrice * 2, 0, ',', '.') }} ₫</span></div>
+                    <div class="au-price-row"><span>Dịch vụ đi kèm</span><span id="bkSvcSum">0 ₫</span></div>
+                    <div class="au-price-row total"><span>Tạm tính</span><span id="bkTotal">{{ number_format($nightPrice * 2, 0, ',', '.') }} ₫</span></div>
+                </div>
+
+                <button type="submit" class="au-btn au-btn--primary" style="width:100%;min-height:48px">Đặt phòng &amp; nhận mã VietQR →</button>
+            </form>
+        </aside>
     </div>
-    <form id="roomPaymentForm" class="room-payment-form">
-        <div class="room-payment-total">
-            <span>Tổng số tiền</span>
-            <strong id="roomPaymentTotal"></strong>
-        </div>
-        <label for="roomPaymentMethod">Phương thức thanh toán</label>
-        <select id="roomPaymentMethod" name="payment_method" required>
-            <option value="pay_at_hotel">Thanh toán tại khách sạn</option>
-        </select>
-        <p class="room-payment-note">Thanh toán khi đến khách sạn. Đơn đặt phòng sẽ chờ nhân viên xác nhận.</p>
-        <label class="room-payment-terms" for="roomPaymentTerms">
-            <input type="checkbox" id="roomPaymentTerms" name="terms_accepted" value="1" required>
-            <span>Tôi đồng ý với <a href="{{ route('policies') }}" target="_blank" rel="noopener">điều khoản và dịch vụ</a> của khách sạn.</span>
-        </label>
-        <button type="submit" id="roomPaymentConfirm" class="room-booking-button" disabled>Xác nhận thanh toán</button>
-    </form>
+</main>
+
+<dialog class="au-lightbox" id="auLightbox" aria-label="Thư viện ảnh phòng">
+    <img id="auLightboxImg" src="{{ url('/' . ltrim($images[0], '/')) }}" alt="Ảnh phòng {{ $room->RoomNumber }}">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px">
+        <button type="button" class="au-btn au-btn--outline" id="auLbPrev">← Trước</button>
+        <span id="auLbCount" style="font-size:0.9rem;color:var(--muted)">1 / {{ count($images) }}</span>
+        <button type="button" class="au-btn au-btn--outline" id="auLbNext">Tiếp →</button>
+        <button type="button" class="au-btn au-btn--primary" id="auLbClose">Đóng</button>
+    </div>
 </dialog>
-
-    
-
-    
-
-    
-
-    
-    
-
-    <!-- TÍNH TIỀN DỊCH VỤ -->
 @endsection
 
 @push('scripts')
-<script type="application/json" id="roomCalendarData"></script>
-<script src="{{ asset('client/js/room-search.js') }}"></script>
-<script src="{{ asset('client/js/room-booking-calendar.js') }}"></script>
-<script src="{{ asset('client/js/room-detail-services.js') }}"></script>
-<script src="{{ asset('client/js/room-detail-gallery.js') }}"></script>
+<script>
+(() => {
+    // 1. Gallery lightbox
+    const images = @json(array_map(fn($p) => url('/' . ltrim($p, '/')), $images));
+    const dialog = document.getElementById('auLightbox');
+    const lbImg = document.getElementById('auLightboxImg');
+    const lbCount = document.getElementById('auLbCount');
+    let idx = 0;
+    const renderLb = () => {
+        if (!lbImg || !lbCount) return;
+        lbImg.src = images[idx];
+        lbCount.textContent = `${idx + 1} / ${images.length}`;
+    };
+    document.querySelectorAll('[data-lightbox]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            idx = Number(btn.dataset.lightbox) || 0;
+            renderLb();
+            dialog?.showModal();
+        });
+    });
+    document.getElementById('auLbPrev')?.addEventListener('click', () => { idx = (idx + images.length - 1) % images.length; renderLb(); });
+    document.getElementById('auLbNext')?.addEventListener('click', () => { idx = (idx + 1) % images.length; renderLb(); });
+    document.getElementById('auLbClose')?.addEventListener('click', () => dialog?.close());
+    dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+    // 2. Live price estimator
+    const box = document.getElementById('auPriceBox');
+    const nightPrice = Number(box?.dataset.nightPrice || 0);
+    const inEl = document.getElementById('bkCheckIn');
+    const outEl = document.getElementById('bkCheckOut');
+    const guestsEl = document.getElementById('bkGuests');
+    const svcChecks = document.querySelectorAll('input[name="service_ids[]"]');
+    const fmt = n => new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 0 }).format(Math.round(n)) + ' ₫';
+
+    const recalc = () => {
+        const d1 = Date.parse(inEl?.value || '');
+        const d2 = Date.parse(outEl?.value || '');
+        const nights = (d1 && d2 && d2 > d1) ? Math.round((d2 - d1) / 86400000) : 1;
+        const guests = Math.max(1, Number(guestsEl?.value || 1));
+        let svcPerNight = 0;
+        svcChecks.forEach(c => { if (c.checked) svcPerNight += Number(c.dataset.price || 0); });
+        const roomSum = nightPrice * nights;
+        const svcSum = svcPerNight * guests * nights;
+        document.getElementById('bkNightsLabel').textContent = `Tiền phòng (${nights} đêm)`;
+        document.getElementById('bkRoomSum').textContent = fmt(roomSum);
+        document.getElementById('bkSvcSum').textContent = fmt(svcSum);
+        document.getElementById('bkTotal').textContent = fmt(roomSum + svcSum);
+    };
+    [inEl, outEl, guestsEl].forEach(el => el?.addEventListener('change', recalc));
+    svcChecks.forEach(el => el.addEventListener('change', recalc));
+    recalc();
+})();
+</script>
 @endpush

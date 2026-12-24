@@ -1,0 +1,66 @@
+/*
+ * Figma-inspired refinement for Login & Register Modals
+ * Reference: Latest Hotel Booking Website Prototype (node 0:268 - Register)
+ */
+
+.modal-overlay {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    background: rgba(31, 61, 52, 0.55) !important;
+}
+
+.login-container,
+.register-container,
+.login-modal {
+    border-radius: 18px !important;
+    border: 1px solid rgba(200, 109, 81, 0.35);
+    box-shadow: 0 28px 65px rgba(31, 61, 52, 0.28) !important;
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+.login-container h1,
+.register-container h1,
+.login-modal h2 {
+    color: #1f3d34 !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em;
+}
+
+.login-container input,
+.register-container input,
+.login-modal input {
+    border: 1px solid #e2d9c8 !important;
+    border-radius: 10px !important;
+    background: #f4f1ec !important;
+    color: #1f3d34 !important;
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-container input:focus,
+.register-container input:focus,
+.login-modal input:focus {
+    outline: none !important;
+    background: #ffffff !important;
+    border-color: #c86d51 !important;
+    box-shadow: 0 0 0 3px rgba(200, 109, 81, 0.18);
+}
+
+.login-button,
+.register-button,
+.modal-login-button {
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #1f3d34, #2c5246) !important;
+    color: #fbf3ef !important;
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+    font-weight: 700 !important;
+    box-shadow: 0 8px 20px rgba(31, 61, 52, 0.22);
+    transition: transform 0.18s ease, filter 0.18s ease;
+}
+
+.login-button:hover,
+.register-button:hover,
+.modal-login-button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+}

@@ -23,11 +23,12 @@
     display: grid;
     grid-template-columns: minmax(0, 1.65fr) repeat(2, minmax(0, 1fr)) auto;
     align-items: stretch;
-    gap: 5px;
-    padding: 5px;
-    border-radius: 12px;
-    background: #ffbd17;
-    box-shadow: 0 5px 14px #12213c26;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid rgba(200, 109, 81, 0.35);
+    box-shadow: 0 22px 50px rgba(31, 61, 52, 0.14);
 }
 
 .room-search-form--auto {
@@ -43,29 +44,39 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: 7px 12px;
-    border-radius: 7px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    background: #f4f1ec;
+    border: 1px solid #e2dbd0;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.search-field:focus-within {
     background: #fff;
+    border-color: #c86d51;
 }
 
 .search-field label {
-    line-height: 20px;
-    color: #4a5360;
-    font-size: .8rem;
-    font-weight: 600;
+    line-height: 18px;
+    color: #6b7280;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
 }
 
 .search-field input {
     width: 100%;
     min-width: 0;
     height: 32px;
-    padding: 0 4px;
+    padding: 0;
     border: 0;
-    border-radius: 8px;
-    background: #fff;
-    color: #142437;
+    border-radius: 6px;
+    background: transparent;
+    color: #1f3d34;
     color-scheme: light;
-    font-size: .95rem;
+    font-family: inherit;
+    font-size: 0.96rem;
     font-weight: 600;
 }
 
@@ -79,8 +90,8 @@
 
 .search-field input:focus-visible,
 .search-room-button:focus-visible {
-    outline: 2px solid #0055a6;
-    outline-offset: 1px;
+    outline: 2px solid #c86d51;
+    outline-offset: 2px;
 }
 
 .search-button-wrapper {
@@ -89,20 +100,26 @@
 
 .search-room-button {
     width: 100%;
-    min-height: 52px;
-    padding-inline: clamp(14px, 2vw, 28px);
+    min-height: 58px;
+    padding-inline: clamp(20px, 2.5vw, 34px);
     border: 0;
-    border-radius: 7px;
-    background: #006bd6;
-    color: #fff;
-    font-size: 1.125rem;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1f3d34, #2c5246);
+    color: #fbf3ef;
+    font-family: inherit;
+    font-size: 0.98rem;
     font-weight: 700;
+    letter-spacing: 0.02em;
     white-space: nowrap;
     cursor: pointer;
+    box-shadow: 0 8px 20px rgba(31, 61, 52, 0.22);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .search-room-button:hover {
-    background: #0056ae;
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(31, 61, 52, 0.3);
+    filter: brightness(1.08);
 }
 
 @media (max-width: 740px) {
