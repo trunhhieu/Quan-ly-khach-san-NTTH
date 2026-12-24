@@ -194,14 +194,14 @@
                 ['Ban công', r.balcony ? 'Có' : 'Không'], ...pricing, ['Lượt hoàn tất', r.completedCount]
             ])}</section>
             ${b ? bookingDetails(b) : '<section class="detail-section"><h3>Lịch đặt phòng</h3><p>Chưa có khách hoặc đơn đặt đang hoạt động.</p></section>'}
-            <div class="drawer-actions">${roomAction}${b ? bookingButtons(b) : ''}</div>`;
+            <div class="drawer-actions">${roomAction}${b ? bookingButtons(b) + `<a class="button" href="${esc(appUrl('bookings/' + b.id + '/invoice').href)}" target="_blank" rel="noopener">Hoá đơn / VietQR</a>` : ''}</div>`;
         if(!drawer.open)drawer.showModal();updateTimers();
     }
     function openBooking(id){
         const b=bookingById(id);if(!b)return;drawer.dataset.kind='booking';drawer.dataset.id=String(id);
         const room = roomByNumber(b.room);
         document.getElementById('drawerEyebrow').textContent='CHI TIẾT ĐẶT PHÒNG';document.getElementById('drawerTitle').textContent=`Đơn #${b.id}`;
-        document.getElementById('drawerContent').innerHTML=`<div class="drawer-room-banner state-${room?.status ?? 'other'}">${icon('bed')}<strong>Phòng ${esc(b.room)} · ${esc(tierLabel(room))}</strong><span>${date(b.in)} → ${date(b.out)}</span></div>${bookingDetails(b)}<div class="drawer-actions">${bookingButtons(b)}</div>`;
+        document.getElementById('drawerContent').innerHTML=`<div class="drawer-room-banner state-${room?.status ?? 'other'}">${icon('bed')}<strong>Phòng ${esc(b.room)} · ${esc(tierLabel(room))}</strong><span>${date(b.in)} → ${date(b.out)}</span></div>${bookingDetails(b)}<div class="drawer-actions">${bookingButtons(b)}<a class="button" href="${esc(appUrl('bookings/' + b.id + '/invoice').href)}" target="_blank" rel="noopener">Hoá đơn / VietQR</a></div>`;
         if(!drawer.open)drawer.showModal();updateTimers();
     }
     function showModal(title,html){document.getElementById('actionTitle').textContent=title;document.getElementById('actionContent').innerHTML=html;if(!modal.open)modal.showModal();}

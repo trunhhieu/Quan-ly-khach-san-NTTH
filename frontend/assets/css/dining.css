@@ -1,84 +1,127 @@
 .services-page {
     width: min(1120px, calc(100% - 48px));
     margin-inline: auto;
-    padding-block: clamp(20px, 4vw, 44px) clamp(36px, 6vw, 64px);
-    color: #202731;
-    line-height: 1.55;
+    padding-block: clamp(32px, 5vw, 56px) clamp(48px, 7vw, 76px);
+    color: var(--ntth-ink, #1a2320);
+    font-family: var(--ntth-sans, "Be Vietnam Pro", system-ui, sans-serif);
+    line-height: 1.65;
 }
 
 .services-page h1 {
-    margin-bottom: 18px;
+    margin-bottom: 24px;
+    font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+    font-weight: 700;
+    color: var(--ntth-navy, #1f3d34);
+    letter-spacing: -0.025em;
 }
 
 .service-disclosure {
-    border: 1px solid #e8e4db;
-    border-radius: 12px;
-    background: #faf9f6;
+    border: 1px solid #ded7cb;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(31, 61, 52, 0.04);
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-disclosure:hover {
+    border-color: rgba(200, 109, 81, 0.55);
+}
+
+.service-disclosure[open] {
+    border-color: #c86d51;
+    box-shadow: 0 14px 34px rgba(31, 61, 52, 0.08);
 }
 
 .service-disclosure + .service-disclosure {
-    margin-top: 12px;
+    margin-top: 14px;
 }
 
 .service-disclosure summary {
-    padding: 14px 20px;
-    border-radius: 12px;
-    color: #142437;
+    padding: 18px 24px;
+    color: var(--ntth-navy, #1f3d34);
+    font-size: 1.04rem;
     font-weight: 700;
     cursor: pointer;
+    list-style-position: inside;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .service-disclosure summary:hover {
-    background: #f2eee5;
+    background: #faf5ea;
+}
+
+.service-disclosure[open] summary {
+    background: linear-gradient(135deg, #1f3d34, #284d42);
+    color: #fbf3ef;
 }
 
 .service-disclosure summary:focus-visible {
-    outline: 2px solid #795a1d;
-    outline-offset: 2px;
+    outline: 2px solid #c86d51;
+    outline-offset: -2px;
 }
 
 .service-content {
-    padding: clamp(16px, 3vw, 28px);
-    border-top: 1px solid #e8e4db;
-    border-radius: 0 0 12px 12px;
+    padding: clamp(20px, 3vw, 32px);
+    border-top: 1px solid #e6dfd3;
     background: #fff;
 }
 
 .service-content h2 {
-    font-size: 1.35rem;
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--ntth-navy, #1f3d34);
+    margin-bottom: 6px;
 }
 
 .dining-menu-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
-    margin-top: 14px;
+    margin-top: 18px;
     list-style: none;
 }
 
 .dining-menu-grid li {
-    padding: 12px 14px;
-    border-top: 1px solid #e8e4db;
+    padding: 16px 18px;
+    border: 1px solid #e2dbd0;
+    border-radius: 12px;
+    background: #f4f1ec;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.dining-menu-grid li:hover {
+    transform: translateY(-2px);
+    border-color: #c86d51;
 }
 
 .dining-menu-grid h3 {
-    color: #142437;
+    color: var(--ntth-navy, #1f3d34);
     font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 4px;
 }
 
 .dining-menu-grid p {
-    color: #535a64;
-    font-size: .9rem;
+    color: #4b5563;
+    font-size: 0.9rem;
 }
 
 .laundry-rules {
     display: grid;
-    gap: 9px;
-    margin-top: 12px;
+    gap: 10px;
+    margin-top: 14px;
     padding-inline-start: 1.4rem;
+    color: #374151;
 }
 
-@media (max-width: 680px) {
+@media (max-width: 780px) {
+    .dining-menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
     .services-page {
         width: calc(100% - 32px);
     }

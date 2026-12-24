@@ -1,0 +1,140 @@
+/*
+ * Figma-inspired refinement for Room Detail page
+ * Reference: Latest Hotel Booking Website Prototype (node 0:41 - Details Page)
+ * Palette harmonized with NTTH Hotel (#1f3d34 Royal Navy, #c86d51 Gold, #f4f1ec Ivory)
+ */
+
+body {
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    color: #1f3d34;
+}
+
+.room-detail-page {
+    background: linear-gradient(180deg, #f4f1ec 0%, #ffffff 220px);
+    padding-bottom: 72px;
+}
+
+.room-detail-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.94rem;
+    color: #8b95a5;
+    margin-bottom: 18px;
+}
+
+.room-detail-breadcrumb a {
+    color: #8b95a5;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.room-detail-breadcrumb a:hover {
+    color: #1f3d34;
+}
+
+.room-detail-breadcrumb span:last-child {
+    color: #1f3d34;
+    font-weight: 600;
+}
+
+.room-detail-heading {
+    text-align: center;
+    max-width: 780px;
+    margin: 0 auto 28px;
+}
+
+.room-detail-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #c86d51;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.room-detail-heading h1 {
+    font-size: clamp(1.85rem, 3.6vw, 2.5rem);
+    font-weight: 700;
+    color: #1f3d34;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 0 0 10px;
+}
+
+.room-heading-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: #f4f1ec;
+    border: 1px solid #ded7cb;
+    color: #1f3d34;
+    font-size: 0.88rem;
+    text-decoration: none;
+}
+
+.room-heading-rating-star {
+    color: #c86d51;
+}
+
+/* Gallery cards rounded-[15px] matching Figma photos (0:47) */
+.room-gallery-main,
+.room-gallery-thumb,
+.room-detail-gallery img {
+    border-radius: 15px !important;
+}
+
+/* Bordered booking panel matching Figma booking box (0:105) */
+.room-booking-card,
+.room-price-box,
+.room-detail-side-card,
+.room-detail-booking-panel {
+    border: 1px solid #e5e5e5;
+    border-radius: 15px;
+    background: #ffffff;
+    box-shadow: 0 14px 38px rgba(31, 61, 52, 0.07);
+}
+
+.room-detail-section,
+.room-detail-card,
+.room-amenities-section,
+.room-reviews-section {
+    border-radius: 15px;
+}
+
+.room-detail-info h2,
+.room-detail-info h3,
+.room-amenities-section h2,
+.room-reviews-section h2 {
+    color: #1f3d34;
+    font-weight: 600;
+}
+
+/* Primary CTA button aligned with Royal Navy */
+.room-book-button,
+.book-now-button {
+    border-radius: 10px;
+    background: linear-gradient(135deg, #1f3d34, #2c5246);
+    color: #fbf3ef;
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(31, 61, 52, 0.22);
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.room-book-button:hover,
+.book-now-button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+}
+
+@media (max-width: 720px) {
+    .room-detail-heading {
+        text-align: left;
+    }
+}

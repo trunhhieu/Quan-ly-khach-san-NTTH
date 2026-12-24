@@ -4,35 +4,50 @@
     box-sizing: border-box;
 }
 
+:root {
+    --ntth-navy: #1f3d34;
+    --ntth-navy-soft: #284d42;
+    --ntth-gold: #c86d51;
+    --ntth-gold-light: #f2d9cf;
+    --ntth-ivory: #f4f1ec;
+    --ntth-surface: #ffffff;
+    --ntth-border: #ded7cb;
+    --ntth-ink: #1a2320;
+    --ntth-muted: #4b5563;
+    --ntth-serif: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+    --ntth-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: var(--ntth-sans);
+    color: var(--ntth-ink);
+    background: var(--ntth-ivory);
+    -webkit-font-smoothing: antialiased;
 }
 
 .main-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
     width: 100%;
-    height: 80px;
-
-    background-image: url("../images/header-bg.png");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    border-bottom: 1px solid #e5e5e5;
-
+    height: 76px;
+    background: rgba(255, 253, 249, 0.92);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(200, 109, 81, 0.28);
+    box-shadow: 0 4px 20px rgba(31, 61, 52, 0.04);
     display: flex;
     align-items: center;
 }
 
 .header-container {
-    width: 90%;
-    max-width: 1400px;
-
+    width: 92%;
+    max-width: 1320px;
     margin: 0 auto;
-
     display: flex;
     align-items: center;
-
     justify-content: space-between;
+    gap: 24px;
 }
 
 /* =====================
@@ -41,11 +56,17 @@ body {
 
 .logo {
     text-decoration: none;
-    font-family: "Allura", serif;
-    font-size: 35px;
+    font-family: "Allura", Georgia, serif;
+    font-size: 38px;
     font-weight: 600;
-    color: #1f3a5f;
-    letter-spacing: 1.5px;
+    color: var(--ntth-navy);
+    letter-spacing: 1px;
+    line-height: 1;
+    transition: color 0.25s ease;
+}
+
+.logo:hover {
+    color: var(--ntth-gold);
 }
 
 /* =====================
@@ -55,48 +76,46 @@ body {
 .main-nav {
     display: flex;
     align-items: center;
-
-    gap: 40px;
+    gap: 6px;
+    padding: 5px;
+    border-radius: 999px;
+    background: rgba(31, 61, 52, 0.04);
+    border: 1px solid rgba(200, 109, 81, 0.28);
 }
 
 .main-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 18px;
+    border-radius: 999px;
     text-decoration: none;
-
-    color: #333333;
-
-    font-size: 16px;
-    font-weight: 500;
-
-    position: relative;
-
-    transition: 0.25s;
+    color: var(--ntth-ink);
+    font-size: 0.92rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition: background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
 }
-
-.main-nav a:hover,
-.main-nav a.active {
-    color: #c9a96e;
-}
-/* Gạch dưới khi hover */
 
 .main-nav a::after {
-    content: "";
-
-    position: absolute;
-
-    left: 0;
-    bottom: -8px;
-
-    width: 0;
-    height: 2px;
-
-    background-color: #c9a96e;
-
-    transition: 0.25s;
+    content: none;
 }
 
-.main-nav a:hover::after,
-.main-nav a.active::after {
-    width: 100%;
+.main-nav a:hover {
+    background: #e6dfd3;
+    color: var(--ntth-navy);
+}
+
+.main-nav a.active {
+    background: linear-gradient(135deg, var(--ntth-navy), var(--ntth-navy-soft));
+    color: #fbf3ef;
+    box-shadow: 0 6px 16px rgba(31, 61, 52, 0.22);
+}
+
+.main-nav a:focus-visible {
+    outline: 2px solid var(--ntth-gold);
+    outline-offset: 2px;
 }
 
 /* =====================
@@ -106,21 +125,20 @@ body {
 .account-area {
     display: flex;
     align-items: center;
-
-    min-width: 220px;
-
+    min-width: 210px;
     justify-content: flex-end;
+    padding: 5px 12px 5px 6px;
+    border-radius: 999px;
+    background: rgba(31, 61, 52, 0.03);
+    border: 1px solid rgba(200, 109, 81, 0.25);
 }
 
 .avatar {
-    width: 42px;
-    height: 42px;
-
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
-
     object-fit: cover;
-
-    border: 2px solid #eeeeee;
+    border: 2px solid var(--ntth-gold-light);
 }
 
 /* =====================
@@ -130,24 +148,28 @@ body {
 .auth-links {
     display: flex;
     align-items: center;
-
     gap: 8px;
-
     margin-left: 10px;
+    color: var(--ntth-muted);
+    font-size: 0.875rem;
 }
 
 .auth-links a {
     text-decoration: none;
-
-    color: #333333;
-
-    font-size: 15px;
-
-    transition: 0.25s;
+    color: var(--ntth-navy);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: color 0.25s ease;
 }
 
 .auth-links a:hover {
-    color: #c9a96e;
+    color: var(--ntth-gold);
+}
+
+@media (max-width: 780px) {
+    .main-nav { gap: 18px; }
+    .main-nav a { font-size: 0.86rem; }
+    .account-area { min-width: auto; }
 }
 
 /* =====================

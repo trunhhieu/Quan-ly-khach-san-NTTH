@@ -31,6 +31,9 @@
       const image = document.createElement('img');
       image.src = safeImageUrl(banner.image) || appUrl('assets/images/banner/banner1.jpg').href;
       image.alt = 'Banner NTTH Hotels & Resorts';
+      image.decoding = 'async';
+      image.loading = index === 0 ? 'eager' : 'lazy';
+      if (index === 0) image.fetchPriority = 'high';
       if (banner.link) {
         const link = document.createElement('a');
         link.className = 'banner-link';
@@ -56,7 +59,15 @@
   function renderFeatured(rooms) {
     const container = document.getElementById('homeFeaturedRooms');
     if (!container || !Array.isArray(rooms)) return;
+    container.setAttribute('aria-busy', 'false');
     container.replaceChildren();
+    if (!rooms.length) {
+      const empty = document.createElement('p');
+      empty.className = 'featured-rooms-empty';
+      empty.textContent = 'Hiện chưa có hạng phòng nổi bật để hiển thị.';
+      container.append(empty);
+      return;
+    }
     const money = new Intl.NumberFormat('vi-VN', {maximumFractionDigits: 0});
     rooms.forEach(room => {
       const article = document.createElement('article');
@@ -70,6 +81,7 @@
         image.width = 360;
         image.height = 210;
         image.loading = 'lazy';
+        image.decoding = 'async';
         photo.append(image);
         article.append(photo);
       }
@@ -174,11 +186,14 @@
       renderIdentity(data.identity);
 
       const options = document.getElementById('provinceOptions');
-      (data.provinces || []).forEach(name => {
-        const option = document.createElement('option');
-        option.value = name;
-        options.append(option);
-      });
+      if (options) {
+        options.replaceChildren();
+        (data.provinces || []).forEach(name => {
+          const option = document.createElement('option');
+          option.value = name;
+          options.append(option);
+        });
+      }
       const branches = document.getElementById('homeFooterBranches');
       if (branches && data.provinces?.length) {
         branches.replaceChildren();
@@ -195,6 +210,15 @@
       }
     } catch (error) {
       console.error('Homepage data:', error);
+      const container = document.getElementById('homeFeaturedRooms');
+      if (container) {
+        container.setAttribute('aria-busy', 'false');
+        container.replaceChildren();
+        const message = document.createElement('p');
+        message.className = 'featured-rooms-empty';
+        message.textContent = 'Chưa tải được dữ liệu hạng phòng. Vui lòng thử lại sau.';
+        container.append(message);
+      }
     }
   });
 })();

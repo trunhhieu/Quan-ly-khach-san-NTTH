@@ -426,6 +426,10 @@ $roomReviewsHtml = ob_get_clean();
 
     <link
         rel="stylesheet"
+        href="assets/css/design-system.css?v=<?= filemtime(dirname(__DIR__, 3) . '/frontend/assets/css/design-system.css') ?>"
+    >
+    <link
+        rel="stylesheet"
         href="assets/css/room-search.css?v=<?= filemtime(dirname(__DIR__, 3) . '/frontend/assets/css/room-search.css') ?>"
     >
 
@@ -437,6 +441,10 @@ $roomReviewsHtml = ob_get_clean();
     <link
         rel="stylesheet"
         href="assets/css/room-detail.css"
+    >
+    <link
+        rel="stylesheet"
+        href="assets/css/room-detail-figma.css?v=<?= filemtime(dirname(__DIR__, 3) . '/frontend/assets/css/room-detail-figma.css') ?>"
     >
 
 
@@ -456,7 +464,7 @@ $roomReviewsHtml = ob_get_clean();
     >
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Allura&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Allura&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
         rel="stylesheet"
     >
 

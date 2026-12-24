@@ -4,24 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NTTH Hotels &amp; Resorts</title>
-  <link rel="stylesheet" href="../../assets/css/header.css">
-  <link rel="stylesheet" href="../../assets/css/home-slider.css">
-  <link rel="stylesheet" href="../../assets/css/room-search.css">
-  <link rel="stylesheet" href="../../assets/css/home.css">
-  <link rel="stylesheet" href="../../assets/css/login-modal.css">
-  <link rel="stylesheet" href="../../assets/css/register-modal.css">
-  <link rel="stylesheet" href="../../assets/css/site-footer.css">
+  <link rel="stylesheet" href="../../assets/css/design-system.css?v=2">
+  <link rel="stylesheet" href="../../assets/css/header.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/home-slider.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/room-search.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/home.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/login-modal.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/register-modal.css?v=6">
+  <link rel="stylesheet" href="../../assets/css/auth-figma.css?v=3">
+  <link rel="stylesheet" href="../../assets/css/site-footer.css?v=6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body class="hotel-home">
 <header class="main-header" id="page-top" tabindex="-1">
   <div class="header-container">
     <a href="../../../home.html" class="logo">NTTH</a>
     <nav class="main-nav" aria-label="Điều hướng chính">
-      <a href="../../../rooms.html">Đặt phòng</a><a href="../../../services.html">Dịch vụ</a>
-      <a href="../../../policies.html">Chính sách</a><a href="../../../support.html">Hỗ trợ</a>
+      <a href="../../../home.html" class="active" aria-current="page">Trang chủ</a>
+      <a href="../../../rooms.html">Đặt phòng</a>
+      <a href="../../../services.html">Dịch vụ</a>
+      <a href="../../../lookup">Tra cứu đơn</a>
+      <a href="../../../policies.html">Chính sách</a>
+      <a href="../../../support.html">Hỗ trợ</a>
     </nav>
     <div class="account-area">
       <img src="../../assets/images/userimange/avata.jpg" alt="" class="avatar">
@@ -32,19 +38,27 @@
 <main>
   <section class="hero-slider" aria-label="Giới thiệu khách sạn">
     <div class="slides" id="homeBanners">
-      <div class="hero-slide active"><img src="../../assets/images/banner/banner1.jpg" alt="Không gian khách sạn NTTH"></div>
+      <div class="hero-slide active"><img src="../../assets/images/banner/banner1.jpg" alt="Không gian khách sạn NTTH" fetchpriority="high" decoding="async"></div>
+    </div>
+    <div class="hero-overlay">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">NTTH Hotels &amp; Resorts · Bộ sưu tập 5 sao</p>
+        <h1 class="hero-title">Nghỉ dưỡng tinh tế giữa <em>phố thị</em> &amp; <em>biển xanh</em></h1>
+        <p class="hero-subtitle">Khám phá 5 điểm đến biểu tượng tại Hà Nội, Đà Nẵng, TP. Hồ Chí Minh, Nha Trang và Đà Lạt.</p>
+      </div>
     </div>
     <button type="button" class="slider-arrow slider-prev" id="sliderPrev" aria-label="Banner trước">&#10094;</button>
     <button type="button" class="slider-arrow slider-next" id="sliderNext" aria-label="Banner tiếp theo">&#10095;</button>
     <div class="slider-dots" id="homeBannerDots"></div>
   </section>
+
   <div class="home-room-search">
     <section class="room-search-section">
       <div class="room-search-heading"><h2>Tìm phòng trống cho chuyến đi của bạn</h2></div>
       <form class="room-search-form" action="../../../rooms.html" method="get" id="roomSearchForm" data-home-search>
         <div class="search-field province-search-field">
           <label for="provinceSearch">Địa điểm</label>
-          <input type="text" id="provinceSearch" name="province" placeholder="Tìm kiếm địa điểm" list="provinceOptions" autocomplete="off" required>
+          <input type="text" id="provinceSearch" name="province" placeholder="Hà Nội, Đà Nẵng, Nha Trang…" list="provinceOptions" autocomplete="off" required>
           <datalist id="provinceOptions"></datalist>
         </div>
         <div class="search-field"><label for="checkIn">Ngày nhận phòng</label><input type="text" id="checkIn" name="check_in" placeholder="Chọn ngày" readonly inputmode="none" aria-haspopup="dialog" required></div>
@@ -60,10 +74,142 @@
       </dialog>
       <p id="roomStayError" class="room-stay-error" role="alert" hidden></p>
     </section>
+    <nav class="destination-strip" aria-label="Điểm đến phổ biến">
+      <a class="destination-chip" href="../../../rooms.html?province=H%C3%A0+N%E1%BB%99i">Hà Nội</a>
+      <a class="destination-chip" href="../../../rooms.html?province=%C4%90%C3%A0+N%E1%BA%B5ng">Đà Nẵng</a>
+      <a class="destination-chip" href="../../../rooms.html?province=TP.+H%E1%BB%93+Ch%C3%AD+Minh">TP. Hồ Chí Minh</a>
+      <a class="destination-chip" href="../../../rooms.html?province=Nha+Trang">Nha Trang</a>
+      <a class="destination-chip" href="../../../rooms.html?province=%C4%90%C3%A0+L%E1%BA%A1t">Đà Lạt</a>
+    </nav>
   </div>
+
+  <section class="home-stats" aria-label="Số liệu nổi bật">
+    <div class="home-stat"><strong>5</strong><span>Thành phố điểm đến</span></div>
+    <div class="home-stat"><strong>20+</strong><span>Phòng nghỉ cao cấp</span></div>
+    <div class="home-stat"><strong>8</strong><span>Dịch vụ đặc quyền</span></div>
+    <div class="home-stat"><strong>4.9<small>/5</small></strong><span>Đánh giá từ khách</span></div>
+  </section>
+
   <section class="featured-rooms" aria-labelledby="featured-rooms-title">
-    <h2 id="featured-rooms-title">Hạng phòng nổi bật</h2>
-    <div class="featured-rooms-grid" id="homeFeaturedRooms"></div>
+    <div class="section-heading">
+      <div>
+        <p class="section-eyebrow">Lựa chọn hàng đầu</p>
+        <h2 id="featured-rooms-title">Hạng phòng nổi bật</h2>
+      </div>
+      <a class="section-link" href="../../../rooms.html">Xem tất cả phòng →</a>
+    </div>
+    <div class="featured-rooms-grid" id="homeFeaturedRooms" aria-busy="true">
+      <div class="featured-room featured-room-skeleton" aria-hidden="true"></div>
+      <div class="featured-room featured-room-skeleton" aria-hidden="true"></div>
+      <div class="featured-room featured-room-skeleton" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="home-highlights" aria-labelledby="highlights-title">
+    <div class="home-section-inner">
+      <div class="section-heading section-heading--center">
+        <p class="section-eyebrow">Vì sao chọn NTTH</p>
+        <h2 id="highlights-title">Trải nghiệm lưu trú xứng tầm</h2>
+      </div>
+      <div class="highlights-grid">
+        <article class="highlight-card">
+          <div class="highlight-icon" aria-hidden="true">◈</div>
+          <h3>Vị trí đắc địa</h3>
+          <p>Toạ lạc ngay trung tâm phố thị và bờ biển đẹp nhất tại 5 thành phố du lịch hàng đầu Việt Nam.</p>
+        </article>
+        <article class="highlight-card">
+          <div class="highlight-icon" aria-hidden="true">✦</div>
+          <h3>Dịch vụ 24/7</h3>
+          <p>Đội ngũ lễ tân và hỗ trợ tận tâm sẵn sàng đồng hành cùng mọi nhu cầu của bạn suốt kỳ nghỉ.</p>
+        </article>
+        <article class="highlight-card">
+          <div class="highlight-icon" aria-hidden="true">❋</div>
+          <h3>Ẩm thực &amp; Spa</h3>
+          <p>Buffet sáng Á – Âu phong phú, bữa tối lãng mạn tại ban công và liệu trình spa thư giãn tinh dầu.</p>
+        </article>
+        <article class="highlight-card">
+          <div class="highlight-icon" aria-hidden="true">◎</div>
+          <h3>Đặt phòng linh hoạt</h3>
+          <p>Kiểm tra phòng trống tức thời, giá minh bạch theo chi nhánh và chính sách huỷ rõ ràng.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-services" aria-labelledby="services-title">
+    <div class="home-section-inner">
+      <div class="section-heading">
+        <div>
+          <p class="section-eyebrow">Nâng tầm kỳ nghỉ</p>
+          <h2 id="services-title">Dịch vụ đi kèm</h2>
+        </div>
+        <a class="section-link" href="../../../services.html">Khám phá dịch vụ →</a>
+      </div>
+      <div class="services-grid">
+        <a class="service-card" href="../../../services.html">
+          <span class="service-tag">Ẩm thực</span>
+          <h3>Bữa sáng Buffet</h3>
+          <p>Á – Âu tươi mới mỗi sáng từ 06:30 đến 10:00</p>
+          <strong class="service-price">Từ 120.000 ₫</strong>
+        </a>
+        <a class="service-card" href="../../../services.html">
+          <span class="service-tag">Di chuyển</span>
+          <h3>Đưa đón sân bay</h3>
+          <p>Xe riêng 4–7 chỗ đón tiễn đúng giờ 24/7</p>
+          <strong class="service-price">Từ 250.000 ₫</strong>
+        </a>
+        <a class="service-card" href="../../../services.html">
+          <span class="service-tag">Thư giãn</span>
+          <h3>Spa &amp; Massage</h3>
+          <p>Liệu trình thảo mộc và tinh dầu 60 phút</p>
+          <strong class="service-price">Từ 350.000 ₫</strong>
+        </a>
+        <a class="service-card" href="../../../services.html">
+          <span class="service-tag">Đặc biệt</span>
+          <h3>Bữa tối lãng mạn</h3>
+          <p>Set menu 5 món kèm rượu vang tại ban công</p>
+          <strong class="service-price">Từ 650.000 ₫</strong>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-reviews" aria-labelledby="reviews-title">
+    <div class="home-section-inner">
+      <div class="section-heading section-heading--center">
+        <p class="section-eyebrow">Cảm nhận thực tế</p>
+        <h2 id="reviews-title">Khách hàng nói gì về NTTH</h2>
+      </div>
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div class="review-stars" aria-label="5 trên 5 sao">★★★★★</div>
+          <p>“Phòng sạch đẹp, view thoáng, nhân viên hỗ trợ rất nhiệt tình từ lúc check-in đến khi trả phòng.”</p>
+          <footer><strong>Nguyễn Minh Anh</strong><span>NTTH Hà Nội · Phòng 301</span></footer>
+        </article>
+        <article class="review-card">
+          <div class="review-stars" aria-label="5 trên 5 sao">★★★★★</div>
+          <p>“Chỉ vài bước ra biển Mỹ Khê, ban công đón bình minh tuyệt vời, bữa sáng buffet rất đa dạng.”</p>
+          <footer><strong>Trần Tuấn Kiệt</strong><span>NTTH Đà Nẵng · Phòng 401</span></footer>
+        </article>
+        <article class="review-card">
+          <div class="review-stars" aria-label="5 trên 5 sao">★★★★★</div>
+          <p>“Không khí se lạnh, sáng mở cửa thấy sương mù trên đồi thông rất chill. Chắc chắn sẽ quay lại!”</p>
+          <footer><strong>Vũ Hoàng Anh</strong><span>NTTH Đà Lạt · Phòng 305</span></footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-cta" aria-labelledby="cta-title">
+    <div class="home-cta-card">
+      <p class="section-eyebrow section-eyebrow--light">Ưu đãi trực tuyến</p>
+      <h2 id="cta-title">Sẵn sàng cho kỳ nghỉ tiếp theo?</h2>
+      <p>Đặt trực tiếp trên website để nhận mức giá ưu đãi lên đến 25% tại 5 chi nhánh toàn quốc.</p>
+      <div class="home-cta-actions">
+        <a class="cta-btn cta-btn--gold" href="../../../rooms.html">Khám phá phòng ngay</a>
+        <a class="cta-btn cta-btn--ghost" href="../../../support.html">Liên hệ tư vấn</a>
+      </div>
+    </div>
   </section>
 </main> <div class="modal-overlay" id="loginModal">
 
@@ -282,6 +428,7 @@
 </footer>
 <script src="../../assets/js/app-paths.js"></script>
 <script src="../../assets/js/home-page.js"></script>
+<script src="../../assets/js/ui-motion.js?v=1" defer></script>
 <script src="../../assets/js/header.js"></script>
 <script src="../../assets/js/login-modal.js?v=admin-login-1"></script>
 <script src="../../assets/js/register-modal.js"></script>

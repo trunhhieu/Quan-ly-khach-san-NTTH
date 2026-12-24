@@ -1,125 +1,92 @@
 @extends('layouts.client')
 
-@section('title', 'Lịch sử đặt phòng | NTTH Hotel')
-
-@push('styles')
-<link rel="stylesheet" href="{{ asset('client/css/account.css') }}">
-@endpush
+@section('title', 'Lịch sử đặt phòng | NTTH Stays')
 
 @section('content')
-<!-- =========================
-     MODAL ĐĂNG KÝ
-========================= -->
+<main class="au-shell au-section">
+    <div style="margin-bottom:28px">
+        <p class="au-kicker">Tài khoản NTTH</p>
+        <h1 class="au-heading">Lịch sử đặt phòng.</h1>
+        <p class="au-sub">Theo dõi trạng thái xác nhận, xem hoá đơn điện tử PDF và mã thanh toán VietQR.</p>
+    </div>
 
+    <div class="au-search-layout" style="margin-top:0">
+        <nav class="au-filter-panel" aria-label="Menu tài khoản" style="display:grid;gap:8px">
+            <a href="{{ route('bookings.index') }}" class="au-btn au-btn--primary" style="justify-content:flex-start">Lịch sử đặt phòng</a>
+            <a href="{{ route('bookings.lookup') }}" class="au-btn au-btn--outline" style="justify-content:flex-start">Tra cứu đơn</a>
+            <a href="{{ route('profile.show') }}" class="au-btn au-btn--outline" style="justify-content:flex-start">Hồ sơ cá nhân</a>
+            <a href="{{ route('profile.password') }}" class="au-btn au-btn--outline" style="justify-content:flex-start">Đổi mật khẩu</a>
+        </nav>
 
+        <section style="display:grid;gap:16px">
+            @if (session('status'))
+                <div class="au-auth-msg au-auth-msg--success" role="status">{{ session('status') }}</div>
+            @endif
+            @if ($errors->any())
+                <div class="au-auth-msg au-auth-msg--error" role="alert">{{ $errors->first() }}</div>
+            @endif
 
+            @forelse ($bookings as $b)
+                @php
+                    $statusLabel = 'Chờ xác nhận';
+                    $badgeStyle = 'background:#fef3c7;color:#92400e';
+                    if ($b->BookingStatus === 'Cancelled') {
+                        $statusLabel = 'Đã huỷ';
+                        $badgeStyle = 'background:#fee2e2;color:#991b1b';
+                    } elseif ($b->CheckedOutAt) {
+                        $statusLabel = 'Đã hoàn tất';
+                        $badgeStyle = 'background:#dcfce7;color:#166534';
+                    } elseif ($b->CheckedInAt) {
+                        $statusLabel = 'Đang lưu trú';
+                        $badgeStyle = 'background:#dbeafe;color:#1e40af';
+                    } elseif ($b->BookingStatus === 'Confirmed') {
+                        $statusLabel = 'Đã xác nhận';
+                        $badgeStyle = 'background:#dcfce7;color:#166534';
+                    }
+                @endphp
+                <article class="au-panel" style="margin:0">
+                    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px">
+                        <div>
+                            <small style="color:var(--muted);font-weight:700;letter-spacing:0.06em">ĐƠN #{{ $b->Id }} · {{ date('H:i d/m/Y', strtotime($b->BookedAt)) }}</small>
+                            <h2 style="margin:4px 0 0">Phòng {{ $b->RoomNumber }} · {{ $b->RoomTier ?: $b->RoomType }}</h2>
+                            <p style="font-size:0.88rem">{{ $b->BranchName ?: $b->Address }}</p>
+                        </div>
+                        <span class="au-card-badge" style="position:static;{{ $badgeStyle }}">{{ $statusLabel }}</span>
+                    </div>
 
-<main class="account-page">
-    
-        <p class="account-message" role="status"></p>
-    
-    <h1>Lịch sử đặt phòng</h1>
-    
-        <section class="account-card">
-            <p>Đăng nhập để xem đơn đặt phòng của bạn.</p>
-            <button type="button" class="account-button" data-account-login>Đăng nhập</button>
-        </section>
-    
-        <p>Bạn chưa có đơn đặt phòng.</p>
-        <a class="account-back" href="{{ route('rooms.index') }}">Tìm phòng</a>
-    
-        
-            <p class="account-message" role="status">Đã gửi yêu cầu đặt phòng #.</p>
-        
-        <div class="account-bookings">
-            
-                
-                <article class="account-card">
-                    
-                        <p class="account-note">Đơn đang giữ phòng, chờ nhân viên xác nhận. Nếu chưa được xác nhận trước 10/12/2026, đơn sẽ tự động bị xóa và phòng được mở đặt lại.</p>
-                    
-                    <h2>Phòng 305 · Đơn #</h2>
-                    <dl class="account-summary">
-                        <dt>Địa điểm phòng</dt><dd>Thông tin mẫu</dd>
-                        <dt>Đặt lúc</dt><dd>10/12/2026</dd>
-                        <dt>Nhận phòng</dt><dd>10/12/2026</dd>
-                        <dt>Trả phòng</dt><dd>10/12/2026</dd>
-                        <dt>Trạng thái đặt phòng</dt><dd>Thông tin mẫu</dd>
-                        <dt>Thanh toán</dt><dd>Thông tin mẫu</dd>
-                        <dt>Email liên hệ</dt><dd>minhanh@example.com</dd>
-                        <dt>Số điện thoại liên hệ</dt><dd>0901234567</dd>
-                        
-                            <dt>Tổng tiền</dt><dd>2.400.000đ</dd>
-                        
-                    </dl>
-                    
-                        <button type="button" class="account-button" data-booking-review="" data-review-room="305">Xem lại đánh giá</button>
-                    
-                    
-                        <button type="button" class="account-button account-button-danger" data-cancel-booking="" data-room-number="305">Hủy đặt phòng</button>
-                    
+                    <div class="au-services-grid" style="gap:10px;margin-bottom:16px">
+                        <div style="padding:10px 14px;border-radius:8px;background:var(--ivory);font-size:0.9rem">
+                            <small style="display:block;color:var(--muted)">Nhận → Trả phòng</small>
+                            <strong>{{ date('d/m/Y', strtotime($b->CheckInDate)) }} → {{ date('d/m/Y', strtotime($b->CheckOutDate)) }}</strong>
+                        </div>
+                        <div style="padding:10px 14px;border-radius:8px;background:var(--ivory);font-size:0.9rem">
+                            <small style="display:block;color:var(--muted)">Thanh toán ({{ $b->PaymentStatus === 'Paid' ? 'Đã thanh toán' : 'Chưa thanh toán' }})</small>
+                            <strong style="color:var(--forest)">{{ number_format((float) $b->TotalAmount, 0, ',', '.') }} ₫</strong>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;flex-wrap:wrap;gap:10px">
+                        @if ($b->BookingStatus !== 'Cancelled')
+                            <a href="{{ route('bookings.invoice', ['booking' => $b->Id]) }}" class="au-btn au-btn--primary">
+                                {{ $b->PaymentStatus === 'Paid' ? 'Xem hoá đơn / In PDF' : 'Hoá đơn & VietQR' }} →
+                            </a>
+                        @endif
+                        @if (in_array($b->BookingStatus, ['Pending', 'Confirmed'], true) && !$b->CheckedInAt)
+                            <form method="post" action="{{ route('bookings.cancel', ['booking' => $b->Id]) }}" onsubmit="return confirm('Bạn chắc chắn muốn huỷ đơn #{{ $b->Id }}?')">
+                                @csrf
+                                <button type="submit" class="au-btn au-btn--outline" style="color:#b42318;border-color:#fecdca">Huỷ đặt phòng</button>
+                            </form>
+                        @endif
+                    </div>
                 </article>
-            
-        </div>
-    
-</main>
-
-    <dialog id="bookingReviewDialog" class="profile-edit-dialog booking-review-dialog" aria-labelledby="bookingReviewTitle">
-        <div class="profile-edit-heading">
-            <h2 id="bookingReviewTitle">Đánh giá phòng</h2>
-            <button type="button" id="bookingReviewClose" class="profile-edit-close" aria-label="Đóng">&times;</button>
-        </div>
-        <form id="bookingReviewForm" class="account-form" action="routes/booking-review.php" method="post">
-            <input type="hidden" name="csrf_token" value="Thông tin mẫu">
-            <input type="hidden" name="booking_id" id="bookingReviewId">
-            <fieldset class="booking-review-stars">
-                <legend>Số sao bạn muốn đánh giá</legend>
-                <div class="booking-star-options">
-                    
-                        <label><input type="radio" name="rating" value="" required><span aria-hidden="true">★</span><span class="booking-star-label"> sao</span></label>
-                    
+            @empty
+                <div class="au-panel" style="text-align:center;padding:48px 24px">
+                    <h2>Bạn chưa có đơn đặt phòng nào</h2>
+                    <p style="margin:8px 0 20px">Khám phá các chi nhánh Hà Nội, Đà Nẵng, TP. Hồ Chí Minh, Nha Trang và Đà Lạt.</p>
+                    <a href="{{ route('rooms.index') }}" class="au-btn au-btn--primary">Tìm phòng ngay →</a>
                 </div>
-                <p id="bookingRatingLabel" aria-live="polite">Chưa chọn số sao</p>
-            </fieldset>
-            <label for="bookingReviewComment">Đánh giá của bạn</label>
-            <textarea id="bookingReviewComment" name="comment" rows="5" maxlength="2000" placeholder="Chia sẻ trải nghiệm lưu trú của bạn…" required></textarea>
-            <p id="bookingReviewError" class="profile-edit-error" role="alert"></p>
-            <div id="bookingReviewDeletePrompt" class="booking-review-delete-prompt" hidden>
-                <p>Bạn có chắc muốn xóa đánh giá này?</p>
-                <button type="button" class="account-button account-button-secondary" id="bookingReviewKeep">Giữ lại</button>
-                <button type="button" class="account-button account-button-danger" id="bookingReviewConfirmDelete">Xác nhận xóa</button>
-            </div>
-            <div class="booking-review-actions">
-                <button type="button" class="account-button account-button-danger" id="bookingReviewDelete" hidden>Xóa đánh giá</button>
-                <button type="submit" class="account-button" id="bookingReviewSave">Gửi đánh giá</button>
-            </div>
-        </form>
-    </dialog>
-    
-    <dialog id="cancelBookingDialog" class="profile-edit-dialog" aria-labelledby="cancelBookingTitle">
-        <div class="profile-edit-heading">
-            <h2 id="cancelBookingTitle">Hủy đặt phòng</h2>
-            <button type="button" class="profile-edit-close" id="cancelBookingClose" aria-label="Đóng">&times;</button>
-        </div>
-        <p id="cancelBookingDescription"></p>
-        <form id="cancelBookingForm" method="post" action="customer/my-bookings.php" aria-describedby="cancelBookingDescription">
-            <input type="hidden" name="csrf_token" value="Thông tin mẫu">
-            <input type="hidden" name="action" value="cancel-booking">
-            <input type="hidden" name="booking_id" id="cancelBookingId">
-            <div class="booking-cancel-actions">
-                <button type="button" class="account-button account-button-secondary" id="cancelBookingBack">Quay lại</button>
-                <button type="submit" class="account-button account-button-danger" id="cancelBookingConfirm">Xác nhận hủy</button>
-            </div>
-        </form>
-    </dialog>
+            @endforelse
+        </section>
+    </div>
+</main>
 @endsection
-
-@push('scripts')
-<script src="{{ asset('client/js/booking-review.js') }}"></script>
-<script src="{{ asset('client/js/booking-cancel.js') }}"></script>
-<script>
-        document.querySelector("[data-account-login]")?.addEventListener("click", function () {
-            document.getElementById("openLoginModal")?.click();
-        });
-    </script>
-@endpush

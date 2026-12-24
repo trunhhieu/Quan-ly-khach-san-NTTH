@@ -74,11 +74,21 @@ $currentPage =
 
 
         <!-- Navigation -->
-        <nav class="main-nav">
+        <nav class="main-nav" aria-label="Điều hướng chính">
+
+            <a
+                href="home.html"
+                class="<?= in_array($currentPage, ['home.php', 'index.php'], true)
+                    ? 'active'
+                    : '' ?>"
+            >
+                Trang chủ
+            </a>
+
 
             <a
                 href="rooms.php"
-                class="<?= $currentPage === 'rooms.php'
+                class="<?= in_array($currentPage, ['rooms.php', 'room-detail.php', 'booking.php'], true)
                     ? 'active'
                     : '' ?>"
             >
@@ -94,6 +104,13 @@ $currentPage =
             >
                 Dịch vụ
             </a>
+
+
+            <?php if ($isLoggedIn || isset($_SESSION['employee_id'])): ?>
+                <a href="lookup">
+                    Tra cứu đơn
+                </a>
+            <?php endif; ?>
 
 
             <a

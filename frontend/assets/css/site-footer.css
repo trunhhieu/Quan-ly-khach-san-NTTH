@@ -1,8 +1,9 @@
 .site-footer {
-    background: #142437;
-    color: #c6d1dc;
+    background: linear-gradient(180deg, #1f3d34 0%, #162b25 100%);
+    color: #c9d3df;
     font-size: .9rem;
-    line-height: 1.6;
+    line-height: 1.65;
+    border-top: 2px solid rgba(200, 109, 81, 0.45);
 }
 
 .site-footer-inner {
@@ -124,42 +125,67 @@
 }
 
 .hotel-info {
-    width: min(760px, calc(100% - 40px));
+    width: min(860px, calc(100% - 40px));
     margin-inline: auto;
-    padding-block: clamp(24px, 5vw, 56px);
-    color: #202731;
-    line-height: 1.65;
+    padding-block: clamp(32px, 5vw, 56px) clamp(48px, 7vw, 76px);
+    color: var(--ntth-ink, #1a2320);
+    font-family: var(--ntth-sans, "Be Vietnam Pro", system-ui, sans-serif);
+    line-height: 1.7;
+}
+
+.hotel-info h1 {
+    font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+    font-weight: 700;
+    color: var(--ntth-navy, #1f3d34);
+    letter-spacing: -0.025em;
+    margin-bottom: 8px;
 }
 
 .hotel-info section {
-    margin-top: 24px;
-    padding: 18px 20px;
-    background: #faf9f6;
-    border: 1px solid #e8e4db;
-    border-radius: 12px;
-    scroll-margin-top: 16px;
+    margin-top: 20px;
+    padding: 24px 26px;
+    background: #fff;
+    border: 1px solid #ded7cb;
+    border-left: 4px solid #c86d51;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(31, 61, 52, 0.04);
+    scroll-margin-top: 96px;
 }
 
 .hotel-info h2 {
     font-size: 1.2rem;
-    margin-bottom: 8px;
+    font-weight: 700;
+    color: var(--ntth-navy, #1f3d34);
+    margin-bottom: 10px;
+}
+
+.hotel-info p {
+    color: #4b5563;
 }
 
 .hotel-info details {
-    padding-block: 8px;
+    padding-block: 12px;
 }
 
 .hotel-info details + details {
-    border-top: 1px solid #e8e4db;
+    border-top: 1px solid #f0e8da;
 }
 
 .hotel-info summary {
     cursor: pointer;
     font-weight: 600;
+    color: var(--ntth-navy, #1f3d34);
+    transition: color 0.2s ease;
+}
+
+.hotel-info summary:hover {
+    color: #a65339;
 }
 
 .hotel-info details p {
-    margin-top: 6px;
+    margin-top: 8px;
+    padding-left: 16px;
+    color: #4b5563;
 }
 
 @media (max-width: 880px) {

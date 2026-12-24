@@ -22,7 +22,7 @@ RewriteRule ^assets/(.*)$ frontend/assets/$1 [END]
 
 # Laravel and legacy staff asset URLs resolve to the single canonical frontend copy.
 RewriteRule ^client/(css|js|images)/(.*)$ frontend/assets/$1/$2 [END]
-RewriteRule ^staff/(css|js)/(.*)$ frontend/assets/staff/$3 [END]
+RewriteRule ^staff/(css|js)/(.*)$ frontend/assets/staff/$2 [END]
 
 # Laravel handles all remaining application URLs. Interface/ remains directly accessible.
 DirectoryIndex index.php index.html

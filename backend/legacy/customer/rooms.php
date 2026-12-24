@@ -421,6 +421,12 @@ if ($searchError === '' && !$locationRequired) {
         href="assets/css/header.css"
     >
 
+    <!-- DESIGN SYSTEM -->
+    <link
+        rel="stylesheet"
+        href="assets/css/design-system.css?v=<?= filemtime(dirname(__DIR__, 3) . '/frontend/assets/css/design-system.css') ?>"
+    >
+
     <!-- THANH TÌM KIẾM -->
     <link
         rel="stylesheet"
@@ -470,7 +476,7 @@ if ($searchError === '' && !$locationRequired) {
     >
 
     <link
-        href="https://fonts.googleapis.com/css2?family=Allura&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Allura&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"
         rel="stylesheet"
     >
 
