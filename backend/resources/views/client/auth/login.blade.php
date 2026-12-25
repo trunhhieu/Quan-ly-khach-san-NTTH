@@ -19,6 +19,10 @@
             <h1 class="au-heading" style="font-size:clamp(2rem,3vw,2.6rem)">Chào mừng trở lại.</h1>
             <p class="au-sub" style="margin-top:8px">Đăng nhập bằng tài khoản khách hàng, nhân viên hoặc quản trị viên.</p>
 
+            @if (session('status'))
+                <div class="au-auth-msg au-auth-msg--success" role="status" style="margin-top:16px">{{ session('status') }}</div>
+            @endif
+
             <form class="au-auth-form" id="auLoginForm">
                 <label>
                     Tên đăng nhập

@@ -26,10 +26,10 @@ class BookingCancellation
                 throw new DomainException('Đơn đã nhận phòng không thể hủy trực tuyến. Vui lòng liên hệ nhân viên.');
             }
             $query = $pdo->prepare("UPDATE bookings SET BookingStatus = 'Cancelled'
-                WHERE Id = ? AND UserId = ? AND RoomId = ? AND BookingStatus IN ('Pending', 'Confirmed')");
+                WHERE Id = ? AND UserId = ? AND RoomId = ? AND BookingStatus IN ('Pending', 'Confirmed') AND PaymentStatus <> 'Paid'");
             $query->execute([$bookingId, $userId, $roomId]);
             if ($query->rowCount() !== 1) {
-                throw new DomainException('Đơn đã bị hủy, đã hết hạn hoặc không còn có thể hủy.');
+                throw new DomainException('Đơn đã thanh toán, đã bị hủy hoặc không còn có thể hủy trực tuyến.');
             }
             $pdo->commit();
         } catch (Throwable $error) {

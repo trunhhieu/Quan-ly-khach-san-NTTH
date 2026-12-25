@@ -219,7 +219,35 @@ class RoomDetailController extends Controller
         $grandTotal = $roomTotal + $servicesTotal;
         $userId = isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : null;
 
+        // Atomic lock + conflict check inside transaction to prevent double-booking race condition
         $bookingId = DB::transaction(static function () use ($userId, $data, $room, $grandTotal, $selectedServices): int {
+            $lockedRoom = DB::table('rooms')->where('Id', $room->Id)->lockForUpdate()->first();
+            if (!$lockedRoom || $lockedRoom->Status !== 'Available') {
+                return -1;
+            }
+            $conflict = DB::table('bookings as b')
+                ->where('b.RoomId', $room->Id)
+                ->where('b.CheckInDate', '<', $data['check_out'])
+                ->where('b.CheckOutDate', '>', $data['check_in'])
+                ->where(function ($active): void {
+                    $active->where(function ($confirmed): void {
+                        $confirmed->where('b.BookingStatus', 'Confirmed')
+                            ->whereNotExists(function ($out): void {
+                                $out->selectRaw('1')
+                                    ->from('staff_booking_operations as ops')
+                                    ->whereColumn('ops.BookingId', 'b.Id')
+                                    ->whereNotNull('ops.CheckedOutAt');
+                            });
+                    })->orWhere(function ($pending): void {
+                        $pending->where('b.BookingStatus', 'Pending')
+                            ->whereRaw('b.BookedAt > DATE_SUB(NOW(), INTERVAL 1 HOUR)');
+                    });
+                })
+                ->exists();
+            if ($conflict) {
+                return 0;
+            }
+
             $id = (int) DB::table('bookings')->insertGetId([
                 'UserId' => $userId,
                 'ContactName' => trim($data['contact_name']),
@@ -240,13 +268,20 @@ class RoomDetailController extends Controller
             return $id;
         });
 
+        if ($bookingId === -1) {
+            return back()->withErrors(['room_id' => 'Phòng hiện không khả dụng để đặt.'])->withInput();
+        }
+        if ($bookingId === 0) {
+            return back()->withErrors(['check_in' => 'Phòng vừa được khách khác đặt trong khoảng ngày này. Vui lòng chọn ngày khác.'])->withInput();
+        }
+
         if ($userId) {
             return redirect()->route('bookings.invoice', ['booking' => $bookingId]);
         }
 
-        return redirect()->route('bookings.lookup', [
-            'code' => $bookingId,
-            'contact' => trim($data['contact_email']),
-        ]);
+        return redirect()->route('login')->with(
+            'status',
+            "Đặt phòng thành công! Mã đơn của bạn là #{$bookingId}. Vui lòng đăng nhập (hoặc liên hệ quầy lễ tân) để xem hoá đơn & mã VietQR."
+        );
     }
 }

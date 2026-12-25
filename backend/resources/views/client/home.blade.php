@@ -225,7 +225,7 @@
                     <button type="button" class="au-dot" data-quote="{{ $i }}" aria-label="Xem đánh giá {{ $i + 1 }}" aria-pressed="{{ $i === 0 ? 'true' : 'false' }}"><span></span></button>
                 @endforeach
             </div>
-            <script type="application/json" id="auTestimonialsData">{!! json_encode($testimonials, JSON_UNESCAPED_UNICODE) !!}</script>
+            <script type="application/json" id="auTestimonialsData">{!! json_encode($testimonials, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
         </div>
     </section>
 

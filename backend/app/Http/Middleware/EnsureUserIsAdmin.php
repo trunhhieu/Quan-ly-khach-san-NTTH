@@ -18,7 +18,7 @@ class EnsureUserIsAdmin
 
         if (!$employee || $employee->Status !== 'Active') {
             $request->session()->forget(['employee_id', 'employee_username', 'employee_csrf']);
-            return redirect()->route('home', ['staff_login' => 1]);
+            return redirect()->route('staff.login');
         }
 
         if (strcasecmp(trim((string) $employee->Position), 'Admin') !== 0) {

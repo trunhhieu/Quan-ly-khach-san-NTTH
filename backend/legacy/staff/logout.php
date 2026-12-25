@@ -9,5 +9,5 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !is_string($token)
 }
 $_SESSION = [];
 session_regenerate_id(true);
-header('Location: ../home.php', true, 303);
+header('Location: ../staff/login', true, 303);
 exit;

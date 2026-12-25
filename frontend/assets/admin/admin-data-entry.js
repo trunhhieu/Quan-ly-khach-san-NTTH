@@ -159,6 +159,8 @@
     if (!actions) {
       actions = document.createElement('div');
       actions.className = 'admin-entry-toolbar';
+      const existingRefresh = heading.querySelector(':scope > .refresh-button');
+      if (existingRefresh) actions.append(existingRefresh);
       heading.append(actions);
     }
     if (type === 'bookings' && !actions.querySelector('[data-admin-create="bookings"]')) addCreateButton(actions,'bookings','Thêm đặt phòng');

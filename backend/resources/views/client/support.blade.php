@@ -18,8 +18,8 @@
                 <p>Nhập thành phố (Hà Nội, Đà Nẵng, TP. Hồ Chí Minh, Nha Trang, Đà Lạt), chọn ngày nhận/trả phòng ngay trên trang chủ hoặc trang Đặt phòng. Hệ thống tự động loại các phòng đã kín lịch.</p>
             </details>
             <details>
-                <summary>Tôi có thể tra cứu đơn đặt phòng ở đâu?</summary>
-                <p>Sau khi đăng nhập tài khoản, bạn có thể vào mục <strong>Tra cứu đơn</strong> (<code>/lookup</code>), nhập mã đặt phòng cùng email hoặc số điện thoại để xem tiến trình và mã VietQR.</p>
+                <summary>Tôi có thể xem lại đơn đặt phòng ở đâu?</summary>
+                <p>Sau khi đăng nhập tài khoản, bạn có thể vào mục <strong>Lịch sử đặt phòng</strong> (<code>/my-bookings</code>) để xem trạng thái xác nhận, hoá đơn PDF và mã thanh toán VietQR. @if (session()->has('employee_id'))Nhân viên có thể dùng mục <strong>Tra cứu đơn</strong> (<code>/lookup</code>) để hỗ trợ khách tại quầy.@endif</p>
             </details>
             <details>
                 <summary>Tôi lấy hoá đơn PDF ở đâu?</summary>
@@ -36,7 +36,11 @@
                 <h2 style="margin-bottom:4px">Cần hỗ trợ trực tiếp?</h2>
                 <p>Hotline lễ tân: <strong>0243 869 1234</strong> · Email: <strong>support@ntth.local</strong></p>
             </div>
-            <a href="{{ route('bookings.lookup') }}" class="au-btn au-btn--primary">Tra cứu đơn ngay →</a>
+            @if (session()->has('employee_id'))
+                <a href="{{ route('bookings.lookup') }}" class="au-btn au-btn--primary">Tra cứu đơn ngay →</a>
+            @else
+                <a href="{{ route('bookings.index') }}" class="au-btn au-btn--primary">Lịch sử đặt phòng →</a>
+            @endif
         </section>
     </div>
 </main>

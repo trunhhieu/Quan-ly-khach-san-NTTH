@@ -17,12 +17,24 @@ class BookingLookupController extends Controller
             session_start();
         }
 
-        $userId = isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : null;
         $employeeId = isset($_SESSION['employee_id']) ? (int) $_SESSION['employee_id'] : null;
 
-        if (!$userId && !$employeeId) {
-            return redirect()->route('login');
+        if (!$employeeId) {
+            if (isset($_SESSION['user_id'])) {
+                abort(403, 'Chức năng tra cứu đơn chỉ dành cho nhân viên và quản trị viên.');
+            }
+            return redirect()->route('staff.login');
         }
+
+        $employee = DB::table('employees')
+            ->where('Id', $employeeId)
+            ->where('Status', 'Active')
+            ->select(['Position', 'WorkAddress'])
+            ->first();
+        if (!$employee) {
+            return redirect()->route('staff.login');
+        }
+        $isAdmin = strcasecmp(trim((string) $employee->Position), 'Admin') === 0;
 
         $codeInput = trim((string) $request->query('code', ''));
         $contactInput = trim((string) $request->query('contact', ''));
@@ -49,8 +61,8 @@ class BookingLookupController extends Controller
                     ->leftJoin('staff_booking_operations as o', 'o.BookingId', '=', 'b.Id')
                     ->where('b.Id', $bookingId);
 
-                if (!$employeeId && $userId) {
-                    $rowQuery->where('b.UserId', $userId);
+                if (!$isAdmin) {
+                    $rowQuery->where('r.Address', (string) ($employee->WorkAddress ?? ''));
                 }
 
                 $row = $rowQuery->select([
@@ -104,14 +116,7 @@ class BookingLookupController extends Controller
                     }
 
                     if ($row->BookingStatus !== 'Cancelled' && $row->PaymentStatus !== 'Paid') {
-                        $vietQrUrl = sprintf(
-                            'https://img.vietqr.io/image/%s-%s-compact2.png?amount=%d&addInfo=%s&accountName=%s',
-                            rawurlencode(env('VIETQR_BANK_BIN', '970422')),
-                            rawurlencode(env('VIETQR_ACCOUNT_NO', '090123456789')),
-                            (int) round((float) $row->TotalAmount),
-                            rawurlencode('NTTH-' . $row->Id),
-                            rawurlencode(env('VIETQR_ACCOUNT_NAME', 'NTTH HOTELS RESORTS')),
-                        );
+                        $vietQrUrl = app(\App\Services\VietQrService::class)->paymentUrl((int) $row->Id, (float) $row->TotalAmount);
                     }
                 }
             }
@@ -128,11 +133,7 @@ class BookingLookupController extends Controller
             'vietQrUrl' => $vietQrUrl,
             'error' => $error,
             'activeStep' => $activeStep,
-            'bankInfo' => [
-                'bankName' => env('VIETQR_BANK_NAME', 'MB Bank (Ngân hàng Quân đội)'),
-                'accountNo' => env('VIETQR_ACCOUNT_NO', '090123456789'),
-                'accountName' => env('VIETQR_ACCOUNT_NAME', 'NTTH HOTELS RESORTS'),
-            ],
+            'bankInfo' => app(\App\Services\VietQrService::class)->bankInfo(),
         ]);
     }
 }

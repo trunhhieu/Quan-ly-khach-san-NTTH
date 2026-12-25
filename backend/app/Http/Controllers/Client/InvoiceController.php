@@ -41,8 +41,18 @@ class InvoiceController extends Controller
         abort_if(!$row, 404, 'Không tìm thấy hoá đơn đặt phòng.');
 
         $isOwner = $userId !== null && $row->UserId !== null && (int) $row->UserId === $userId;
-        $isStaff = $employeeId !== null;
-        abort_if(!$isOwner && !$isStaff, 403, 'Bạn không có quyền xem hoá đơn này.');
+        $isAuthorizedStaff = false;
+        if ($employeeId !== null) {
+            $employee = DB::table('employees')
+                ->where('Id', $employeeId)
+                ->where('Status', 'Active')
+                ->select(['Position', 'WorkAddress'])
+                ->first();
+            if ($employee) {
+                $isAuthorizedStaff = true;
+            }
+        }
+        abort_if(!$isOwner && !$isAuthorizedStaff, 403, 'Bạn không có quyền xem hoá đơn này.');
 
         $services = DB::table('bookingservices')
             ->where('BookingId', $booking)
@@ -64,20 +74,10 @@ class InvoiceController extends Controller
 
         $guestName = trim((string) ($row->ContactName ?: $row->DisplayName ?: $row->Username ?: $row->ContactEmail ?: 'Khách hàng'));
 
-        // Dynamic VietQR configuration (override in backend/.env for real bank account)
-        $bankBin = env('VIETQR_BANK_BIN', '970422'); // MB Bank BIN
-        $accountNo = env('VIETQR_ACCOUNT_NO', '090123456789');
-        $accountName = env('VIETQR_ACCOUNT_NAME', 'NTTH HOTELS RESORTS');
-        $transferMemo = 'NTTH-' . $row->Id;
-        $qrAmount = (int) round($grandTotal);
-        $vietQrUrl = sprintf(
-            'https://img.vietqr.io/image/%s-%s-compact2.png?amount=%d&addInfo=%s&accountName=%s',
-            rawurlencode($bankBin),
-            rawurlencode($accountNo),
-            $qrAmount,
-            rawurlencode($transferMemo),
-            rawurlencode($accountName),
-        );
+        $vietQr = app(\App\Services\VietQrService::class);
+        $bankInfo = $vietQr->bankInfo();
+        $bankInfo['memo'] = $vietQr->memo((int) $row->Id);
+        $vietQrUrl = $vietQr->paymentUrl((int) $row->Id, $grandTotal);
 
         return view('client.bookings.invoice', [
             'booking' => $row,
@@ -91,13 +91,8 @@ class InvoiceController extends Controller
             'roomCharge' => $roomCharge,
             'grandTotal' => $grandTotal,
             'vietQrUrl' => $vietQrUrl,
-            'bankInfo' => [
-                'bankName' => env('VIETQR_BANK_NAME', 'MB Bank (Ngân hàng Quân đội)'),
-                'accountNo' => $accountNo,
-                'accountName' => $accountName,
-                'memo' => $transferMemo,
-            ],
-            'backUrl' => $isStaff && !$isOwner ? url('/staff/dashboard.html') : url('/my-bookings.html'),
+            'bankInfo' => $bankInfo,
+            'backUrl' => $isAuthorizedStaff && !$isOwner ? url('/staff/dashboard.html') : url('/my-bookings.html'),
         ]);
     }
 }

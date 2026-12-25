@@ -19,12 +19,14 @@ class AccountController extends Controller
         return isset($_SESSION['user_id']) ? (int) $_SESSION['user_id'] : null;
     }
 
-    public function myBookings(): View|RedirectResponse
+    public function myBookings(Request $request): View|RedirectResponse
     {
         $userId = $this->currentUserId();
         if (!$userId) {
             return redirect()->route('login');
         }
+
+        $activeTab = $request->query('tab') === 'lookup' || $request->filled('code') ? 'lookup' : 'history';
 
         $bookings = DB::table('bookings as b')
             ->join('rooms as r', 'r.Id', '=', 'b.RoomId')
@@ -43,7 +45,83 @@ class AccountController extends Controller
             ])
             ->get();
 
-        return view('client.bookings.index', ['bookings' => $bookings]);
+        // Inline Lookup panel data when tab === 'lookup'
+        $lookupCode = trim((string) $request->query('code', ''));
+        $lookupContact = trim((string) $request->query('contact', ''));
+        $lookupBooking = null;
+        $lookupServices = collect();
+        $lookupNights = 0;
+        $lookupActiveStep = 0;
+        $lookupError = '';
+        $vietQrUrl = '';
+
+        if ($activeTab === 'lookup' && ($lookupCode !== '' || $lookupContact !== '')) {
+            $bookingId = (int) preg_replace('/\D+/', '', $lookupCode);
+            if ($bookingId <= 0 || $lookupContact === '') {
+                $lookupError = 'Vui lòng nhập đầy đủ mã đơn (VD: 1 hoặc #NTTH-1) và email hoặc số điện thoại.';
+            } else {
+                $row = DB::table('bookings as b')
+                    ->join('rooms as r', 'r.Id', '=', 'b.RoomId')
+                    ->leftJoin('users as u', 'u.Id', '=', 'b.UserId')
+                    ->leftJoin('branches as br', 'br.Address', '=', 'r.Address')
+                    ->leftJoin('staff_booking_operations as o', 'o.BookingId', '=', 'b.Id')
+                    ->where('b.Id', $bookingId)
+                    ->where('b.UserId', $userId)
+                    ->select([
+                        'b.Id', 'b.ContactName', 'b.ContactEmail', 'b.ContactPhone',
+                        'b.CheckInDate', 'b.CheckOutDate', 'b.TotalAmount',
+                        'b.BookingStatus', 'b.PaymentStatus', 'b.BookedAt',
+                        'r.RoomNumber', 'r.RoomType', 'r.RoomTier', 'r.Address',
+                        'u.DisplayName', 'u.Username', 'br.BranchName',
+                        'o.CheckedInAt', 'o.CheckedOutAt',
+                    ])
+                    ->first();
+
+                $norm = mb_strtolower($lookupContact);
+                $digits = preg_replace('/\D+/', '', $lookupContact);
+                $matchesEmail = $row && !empty($row->ContactEmail) && mb_strtolower(trim((string) $row->ContactEmail)) === $norm;
+                $matchesPhone = $row && !empty($row->ContactPhone) && $digits !== '' && preg_replace('/\D+/', '', (string) $row->ContactPhone) === $digits;
+
+                if (!$row || (!$matchesEmail && !$matchesPhone)) {
+                    $lookupError = 'Không tìm thấy đơn đặt phòng của bạn khớp với mã đơn và thông tin liên hệ đã nhập.';
+                } else {
+                    $lookupBooking = $row;
+                    $in = new \DateTimeImmutable($row->CheckInDate);
+                    $out = new \DateTimeImmutable($row->CheckOutDate);
+                    $lookupNights = max(1, (int) $in->diff($out)->format('%a'));
+                    $lookupServices = DB::table('bookingservices')
+                        ->where('BookingId', $bookingId)
+                        ->select(['ServiceName', 'PricePerPersonPerNight', 'GuestCount'])
+                        ->get();
+                    foreach ($lookupServices as $svc) {
+                        $svc->LineTotal = (float) $svc->PricePerPersonPerNight * (int) $svc->GuestCount * $lookupNights;
+                    }
+                    if ($row->BookingStatus === 'Cancelled') $lookupActiveStep = -1;
+                    elseif (!empty($row->CheckedOutAt)) $lookupActiveStep = 4;
+                    elseif (!empty($row->CheckedInAt)) $lookupActiveStep = 3;
+                    elseif ($row->BookingStatus === 'Confirmed') $lookupActiveStep = 2;
+                    else $lookupActiveStep = 1;
+
+                    if ($row->BookingStatus !== 'Cancelled' && $row->PaymentStatus !== 'Paid') {
+                        $vietQrUrl = app(\App\Services\VietQrService::class)->paymentUrl((int) $row->Id, (float) $row->TotalAmount);
+                    }
+                }
+            }
+        }
+
+        return view('client.bookings.index', [
+            'bookings' => $bookings,
+            'activeTab' => $activeTab,
+            'lookupCode' => $lookupCode,
+            'lookupContact' => $lookupContact,
+            'lookupBooking' => $lookupBooking,
+            'lookupServices' => $lookupServices,
+            'lookupNights' => $lookupNights,
+            'lookupActiveStep' => $lookupActiveStep,
+            'lookupError' => $lookupError,
+            'vietQrUrl' => $vietQrUrl,
+            'bankInfo' => app(\App\Services\VietQrService::class)->bankInfo(),
+        ]);
     }
 
     public function cancelBooking(int $booking): RedirectResponse

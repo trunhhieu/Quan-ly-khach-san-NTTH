@@ -25,6 +25,6 @@ class LogoutController extends Controller
             session_regenerate_id(true);
         }
 
-        return redirect()->route('home', ['staff_login' => 1]);
+        return redirect()->route('staff.login');
     }
 }

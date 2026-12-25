@@ -1,6 +1,7 @@
 (() => {
     'use strict';
     let state = JSON.parse(document.getElementById('staffData').textContent);
+    const appUrl = path => new URL(path, window.HotelApp?.root ?? (location.origin + '/'));
     let busy = false, refreshing = false;
     let serverOffset = Number(state.serverNow) - Date.now();
     const csrfInput = document.querySelector('form[action*="staff/logout.html"] input[name="csrf_token"]');
@@ -20,8 +21,8 @@
         reviews: ['Đánh giá của khách', 'Lắng nghe để mỗi kỳ nghỉ ngày một tốt hơn.'],
         notifications: ['Thông báo', 'Những việc cần bạn quan tâm trong ca làm.']
     };
-    const roomLabels = {available:'Trống',occupied:'Đang sử dụng',cleaning:'Chờ dọn',maintenance:'Bảo trì',inactive:'Ngừng hoạt động'};
-    const roomMapLabels = {occupied:roomLabels.occupied, available:roomLabels.available, other:'Khác'};
+    const roomLabels = {available:'Trống',reserved:'Đã đặt',occupied:'Đang sử dụng',cleaning:'Chờ dọn',maintenance:'Bảo trì',inactive:'Ngừng hoạt động'};
+    const roomMapLabels = {occupied:roomLabels.occupied, reserved:roomLabels.reserved, available:roomLabels.available, other:'Khác'};
     const roomMapStatus = status => Object.hasOwn(roomMapLabels, status) ? status : 'other';
     const bookingLabels = {Pending:'Chờ xác nhận',Confirmed:'Đã xác nhận',InHouse:'Đang ở',Completed:'Hoàn tất',Cancelled:'Đã hủy'};
     const bookingColors = {Pending:'pending',Confirmed:'confirmed',InHouse:'occupied',Completed:'completed',Cancelled:'cancelled'};
@@ -186,9 +187,10 @@
             ['Giảm giá', `${r.discountPercent}%`],
             ['Giá mỗi đêm', money(r.price)],
         ];
+        const imageSrc = imagePath ? new URL(imagePath, window.HotelApp?.root ?? (location.origin + '/')).href : '';
         document.getElementById('drawerContent').innerHTML = `
             <div class="drawer-room-banner state-${r.status}">${icon('bed')}<strong>${roomLabels[r.status]}</strong><span>${esc(tierLabel(r))}</span></div>
-            ${imagePath ? `<img class="drawer-room-image" src="../${esc(imagePath)}" alt="Ảnh hạng phòng ${esc(tierLabel(r))}">` : ''}
+            ${imageSrc ? `<img class="drawer-room-image" src="${esc(imageSrc)}" alt="Ảnh hạng phòng ${esc(tierLabel(r))}">` : ''}
             <section class="detail-section"><h3>Thông tin phòng</h3>${detailList([
                 ['Địa chỉ', r.address], ['Tầng', number[0]], ['Loại phòng', typeLabel(r.type)],
                 ['Ban công', r.balcony ? 'Có' : 'Không'], ...pricing, ['Lượt hoàn tất', r.completedCount]

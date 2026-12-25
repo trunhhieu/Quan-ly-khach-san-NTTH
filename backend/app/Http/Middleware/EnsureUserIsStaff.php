@@ -19,7 +19,7 @@ class EnsureUserIsStaff
             ->exists()) {
             $request->session()->forget(['employee_id', 'employee_username', 'employee_csrf']);
 
-            return redirect()->route('home', ['staff_login' => 1]);
+            return redirect()->route('staff.login');
         }
 
         return $next($request);

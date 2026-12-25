@@ -106,13 +106,6 @@ $currentPage =
             </a>
 
 
-            <?php if ($isLoggedIn || isset($_SESSION['employee_id'])): ?>
-                <a href="lookup">
-                    Tra cứu đơn
-                </a>
-            <?php endif; ?>
-
-
             <a
                 href="policies.php"
                 class="<?= $currentPage === 'policies.php'

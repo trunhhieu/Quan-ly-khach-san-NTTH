@@ -15,7 +15,7 @@
 
 
 <main class="account-page">
-    <a class="account-back" href="Thông tin mẫu">← Quay lại hạng phòng</a>
+    <a class="account-back" href="{{ route('rooms.index') }}">← Quay lại hạng phòng</a>
     <h1>Xác nhận đặt phòng</h1>
     
         <p class="account-message account-error" role="alert"></p>

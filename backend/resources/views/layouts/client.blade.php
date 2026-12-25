@@ -9,7 +9,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url('/assets/css/aurelia.css') }}?v=4">
+    <link rel="stylesheet" href="{{ url('/assets/css/design-tokens.css') }}?v=1">
+    <link rel="stylesheet" href="{{ url('/assets/css/aurelia.css') }}?v=9">
     <link rel="stylesheet" href="{{ url('/assets/css/login-modal.css') }}">
     <link rel="stylesheet" href="{{ url('/assets/css/register-modal.css') }}">
     <link rel="stylesheet" href="{{ url('/assets/css/auth-figma.css') }}?v=3">
@@ -24,7 +25,7 @@
     <x-site-footer />
 
     <script src="{{ url('/assets/js/app-paths.js') }}"></script>
-    <script src="{{ url('/assets/js/aurelia.js') }}?v=1" defer></script>
+    <script src="{{ url('/assets/js/aurelia.js') }}?v=3" defer></script>
     <script src="{{ url('/assets/js/login-modal.js') }}" defer></script>
     <script src="{{ url('/assets/js/register-modal.js') }}" defer></script>
     @stack('scripts')

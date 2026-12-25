@@ -96,6 +96,8 @@ class PageController extends Controller
             'room_size' => trim((string) $request->query('room_size', '')),
             'balcony' => $request->boolean('balcony'),
             'discount' => $request->boolean('discount'),
+            'min_price' => $request->filled('min_price') ? max(0, (int) $request->query('min_price')) : null,
+            'max_price' => $request->filled('max_price') ? max(0, (int) $request->query('max_price')) : null,
             'sort' => trim((string) $request->query('sort', 'popular')),
         ];
 
@@ -133,6 +135,12 @@ class PageController extends Controller
         }
         if ($filters['discount']) {
             $query->where('p.DiscountPercent', '>', 0);
+        }
+        if ($filters['min_price'] !== null) {
+            $query->whereRaw('COALESCE(p.PricePerNight, 0) * (1 - COALESCE(p.DiscountPercent, 0) / 100) >= ?', [$filters['min_price']]);
+        }
+        if ($filters['max_price'] !== null) {
+            $query->whereRaw('COALESCE(p.PricePerNight, 0) * (1 - COALESCE(p.DiscountPercent, 0) / 100) <= ?', [$filters['max_price']]);
         }
         if ($filters['check_in'] !== '' && $filters['check_out'] !== '' && $filters['check_out'] > $filters['check_in']) {
             $query->whereNotExists(function ($sub) use ($filters): void {

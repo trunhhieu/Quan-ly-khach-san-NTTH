@@ -14,11 +14,12 @@
             <p class="nav-caption">QUẢN LÝ KHÁCH SẠN</p>
             <nav class="staff-navigation">
                 <a class="is-active" href="{{ route('staff.dashboard') }}"><span>Tổng quan</span></a>
-                <a href="{{ url('staff/index.php') }}"><span>Mở khu vực nghiệp vụ</span></a>
+                <a href="{{ route('home') }}"><span>Về trang khách hàng</span></a>
             </nav>
             <div class="sidebar-bottom">
                 <div class="shift-card"><span class="online-dot"></span><div><strong>{{ $staffName }}</strong><small>Phiên nhân viên đang hoạt động</small></div></div>
-                <form action="{{ url('staff/logout.php') }}" method="post">
+                <form action="{{ route('staff.logout') }}" method="post">
+                    @csrf
                     <input type="hidden" name="csrf_token" value="{{ session('employee_csrf') }}">
                     <button class="button" type="submit">Đăng xuất</button>
                 </form>

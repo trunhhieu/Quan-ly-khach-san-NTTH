@@ -23,6 +23,21 @@ if (preg_match('#^/frontend/admin/pages(?:/|$)#i', $uri)) {
     return true;
 }
 
+// Dispatch legacy PHP endpoints identically to .htaccess
+$legacyScript = null;
+if (preg_match('#^/(booking|change-password|home|my-bookings|policies|profile|room-detail|rooms|services|support)\.php$#i', $uri, $m)) {
+    $legacyScript = $root . '/backend/legacy/customer/' . $m[1] . '.php';
+} elseif (preg_match('#^/routes/(booking-review|change-password|legacy-api|profile)\.php$#i', $uri, $m)) {
+    $legacyScript = $root . '/backend/legacy/routes/' . $m[1] . '.php';
+} elseif (preg_match('#^/staff/(api|auth|index|logout)\.php$#i', $uri, $m)) {
+    $legacyScript = $root . '/backend/legacy/staff/' . $m[1] . '.php';
+}
+if ($legacyScript !== null && is_file($legacyScript)) {
+    chdir(dirname($legacyScript));
+    require $legacyScript;
+    return true;
+}
+
 // Resolve static assets identically to .htaccess
 $mapped = null;
 if (preg_match('#^/staff/assets/(.+)$#', $uri, $m)) {

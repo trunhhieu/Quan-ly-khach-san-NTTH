@@ -3,8 +3,12 @@
 @section('title', 'Phòng ' . $room->RoomNumber . ' · ' . ($room->RoomTier ?: $room->RoomType) . ' | NTTH Stays')
 
 @section('content')
+@php
+    $dateQuery = ($checkIn && $checkOut) ? ['check_in' => $checkIn, 'check_out' => $checkOut] : [];
+    $backRoomsUrl = url('/rooms.html?' . http_build_query(['province' => $room->Province] + $dateQuery));
+@endphp
 <main class="au-shell au-section">
-    <a href="{{ url('/rooms.html?province=' . rawurlencode($room->Province)) }}" class="au-arrow-link" style="margin-bottom:10px">← Quay lại danh sách phòng {{ $room->Province }}</a>
+    <a href="{{ $backRoomsUrl }}" class="au-arrow-link" style="margin-bottom:10px">← Quay lại danh sách phòng {{ $room->Province }}</a>
 
     <div class="au-section-head" style="margin-bottom:22px">
         <div>
@@ -65,7 +69,7 @@
                                 $relImg = !empty($rel->ImagePath) ? url('/' . ltrim($rel->ImagePath, '/')) : url('/assets/images/aurelia/room.webp');
                                 $relPrice = round((float) ($rel->PricePerNight ?? 0) * (1 - max(0, min(100, (float) ($rel->DiscountPercent ?? 0))) / 100), 0);
                             @endphp
-                            <a href="{{ url('/room-detail.html?id=' . $rel->Id) }}" class="au-related-card">
+                            <a href="{{ url('/room-detail.html?' . http_build_query(['id' => $rel->Id] + $dateQuery)) }}" class="au-related-card">
                                 <img src="{{ $relImg }}" alt="Phòng {{ $rel->RoomNumber }}" loading="lazy">
                                 <div>
                                     <strong>Phòng {{ $rel->RoomNumber }} · {{ $rel->RoomTier ?: $rel->RoomType }}</strong>
@@ -119,7 +123,7 @@
                     @if ($discount > 0)
                         <s style="color:var(--muted);font-size:0.86rem;display:block">{{ number_format($basePrice, 0, ',', '.') }} ₫</s>
                     @endif
-                    <strong style="font-family:var(--font-display);font-size:1.9rem;color:var(--forest)">{{ number_format($nightPrice, 0, ',', '.') }} ₫</strong>
+                    <strong style="font-family:var(--font-sans);font-size:1.75rem;font-weight:700;font-variant-numeric:tabular-nums;color:var(--forest)">{{ number_format($nightPrice, 0, ',', '.') }} ₫</strong>
                     <span style="color:var(--muted);font-size:0.86rem"> / đêm</span>
                 </div>
                 @if ($discount > 0)
@@ -133,16 +137,16 @@
                 </div>
             @endif
 
-            <form method="post" action="{{ route('rooms.book') }}" id="auBookingForm" style="display:grid;gap:12px">
+            <form method="post" action="{{ route('rooms.book') }}" id="auBookingForm" style="display:grid;gap:10px">
                 @csrf
                 <input type="hidden" name="room_id" value="{{ $room->Id }}">
 
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-                    <label style="font-size:0.8rem;font-weight:700;display:grid;gap:4px">
+                <div class="au-date-pair">
+                    <label style="font-size:0.78rem;font-weight:700;display:grid;gap:4px">
                         Nhận phòng
                         <input type="date" id="bkCheckIn" name="check_in" class="au-field" min="{{ date('Y-m-d') }}" value="{{ old('check_in', $checkIn) }}" required>
                     </label>
-                    <label style="font-size:0.8rem;font-weight:700;display:grid;gap:4px">
+                    <label style="font-size:0.78rem;font-weight:700;display:grid;gap:4px">
                         Trả phòng
                         <input type="date" id="bkCheckOut" name="check_out" class="au-field" min="{{ date('Y-m-d', strtotime('+1 day')) }}" value="{{ old('check_out', $checkOut) }}" required>
                     </label>
@@ -152,30 +156,34 @@
                     Họ tên khách
                     <input type="text" name="contact_name" class="au-field" value="{{ old('contact_name', session('username', '')) }}" placeholder="Nguyễn Minh Anh" required>
                 </label>
-                <label style="font-size:0.8rem;font-weight:700;display:grid;gap:4px">
-                    Email liên hệ
-                    <input type="email" name="contact_email" class="au-field" value="{{ old('contact_email', session('email', '')) }}" placeholder="ban@email.com" required>
-                </label>
-                <label style="font-size:0.8rem;font-weight:700;display:grid;gap:4px">
-                    Số điện thoại
-                    <input type="tel" name="contact_phone" class="au-field" value="{{ old('contact_phone') }}" placeholder="0912345678" required>
-                </label>
+                <div class="au-date-pair">
+                    <label style="font-size:0.78rem;font-weight:700;display:grid;gap:4px">
+                        Email liên hệ
+                        <input type="email" name="contact_email" class="au-field" value="{{ old('contact_email', session('email', '')) }}" placeholder="ban@email.com" required>
+                    </label>
+                    <label style="font-size:0.78rem;font-weight:700;display:grid;gap:4px">
+                        Số điện thoại
+                        <input type="tel" name="contact_phone" class="au-field" value="{{ old('contact_phone') }}" placeholder="0912345678" required>
+                    </label>
+                </div>
 
                 @if ($services->count() > 0)
-                    <fieldset style="border:0;padding:8px 0 0;margin:0;display:grid;gap:6px">
-                        <legend style="font-size:0.8rem;font-weight:700;margin-bottom:4px">Dịch vụ đi kèm (tuỳ chọn)</legend>
-                        @foreach ($services->take(4) as $svc)
-                            <label class="au-service-opt">
-                                <span style="display:flex;align-items:center;gap:8px">
-                                    <input type="checkbox" name="service_ids[]" value="{{ $svc->Id }}" data-price="{{ (float) $svc->EffectivePrice }}">
-                                    <span>{{ $svc->ServiceName }}</span>
-                                </span>
-                                <strong style="color:var(--forest)">+{{ number_format((float) $svc->EffectivePrice, 0, ',', '.') }}đ</strong>
-                            </label>
-                        @endforeach
-                        <label style="font-size:0.8rem;font-weight:600;display:flex;align-items:center;justify-content:space-between;margin-top:4px">
+                    <fieldset style="border:0;padding:4px 0 0;margin:0;display:grid;gap:6px">
+                        <legend style="font-size:0.78rem;font-weight:700;margin-bottom:4px">Dịch vụ đi kèm (tuỳ chọn)</legend>
+                        <div class="au-services-compact">
+                            @foreach ($services->take(4) as $svc)
+                                <label class="au-service-opt">
+                                    <span style="display:flex;align-items:center;gap:6px">
+                                        <input type="checkbox" name="service_ids[]" value="{{ $svc->Id }}" data-price="{{ (float) $svc->EffectivePrice }}" @checked(in_array($svc->Id, array_map('intval', old('service_ids', [])), true))>
+                                        <span>{{ $svc->ServiceName }}</span>
+                                    </span>
+                                    <strong style="color:var(--forest);padding-left:22px">+{{ number_format((float) $svc->EffectivePrice, 0, ',', '.') }}đ</strong>
+                                </label>
+                            @endforeach
+                        </div>
+                        <label style="font-size:0.78rem;font-weight:600;display:flex;align-items:center;justify-content:space-between;margin-top:2px">
                             Số khách dùng dịch vụ
-                            <input type="number" id="bkGuests" name="service_guests" min="1" max="6" value="1" class="au-field" style="width:72px;min-height:36px;text-align:center">
+                            <input type="number" id="bkGuests" name="service_guests" min="1" max="6" value="{{ old('service_guests', 1) }}" class="au-field" style="width:68px;min-height:34px;padding:4px 8px;text-align:center">
                         </label>
                     </fieldset>
                 @endif
@@ -186,7 +194,7 @@
                     <div class="au-price-row total"><span>Tạm tính</span><span id="bkTotal">{{ number_format($nightPrice * 2, 0, ',', '.') }} ₫</span></div>
                 </div>
 
-                <button type="submit" class="au-btn au-btn--primary" style="width:100%;min-height:48px">Đặt phòng &amp; nhận mã VietQR →</button>
+                <button type="submit" id="bkSubmitBtn" class="au-btn au-btn--primary" style="width:100%;min-height:48px">Đặt phòng &amp; nhận mã VietQR →</button>
             </form>
         </aside>
     </div>
@@ -231,6 +239,14 @@
 
     // 2. Live price estimator
     const box = document.getElementById('auPriceBox');
+    const bkForm = box?.closest('form');
+    const bkBtn = document.getElementById('bkSubmitBtn');
+    bkForm?.addEventListener('submit', () => {
+        if (bkBtn) {
+            bkBtn.disabled = true;
+            bkBtn.textContent = 'Đang xử lý đặt phòng…';
+        }
+    });
     const nightPrice = Number(box?.dataset.nightPrice || 0);
     const inEl = document.getElementById('bkCheckIn');
     const outEl = document.getElementById('bkCheckOut');
