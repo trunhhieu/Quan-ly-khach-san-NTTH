@@ -27,6 +27,7 @@ Route::post('/rooms/book', [RoomDetailController::class, 'book'])->name('rooms.b
 Route::get('/booking', [PageController::class, 'booking'])->name('booking.create');
 Route::get('/my-bookings', [AccountController::class, 'myBookings'])->name('bookings.index');
 Route::post('/my-bookings/{booking}/cancel', [AccountController::class, 'cancelBooking'])->whereNumber('booking')->name('bookings.cancel');
+Route::post('/my-bookings/{booking}/review', [AccountController::class, 'saveReview'])->whereNumber('booking')->name('bookings.review');
 Route::get('/bookings/{booking}/invoice', InvoiceController::class)->whereNumber('booking')->name('bookings.invoice');
 Route::get('/lookup', BookingLookupController::class)->middleware('throttle:30,1')->name('bookings.lookup');
 Route::get('/lookup.html', BookingLookupController::class)->middleware('throttle:30,1')->name('bookings.lookup.html');

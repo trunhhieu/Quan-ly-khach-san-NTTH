@@ -169,6 +169,19 @@
                                     {{ $b->PaymentStatus === 'Paid' ? 'Xem hoá đơn / In PDF' : 'Hoá đơn & VietQR' }} →
                                 </a>
                             @endif
+                            @if (!empty($b->CanReview))
+                                <button
+                                    type="button"
+                                    class="au-btn au-btn--outline"
+                                    data-review-open
+                                    data-booking-id="{{ $b->Id }}"
+                                    data-room-label="Phòng {{ $b->RoomNumber }} · {{ $b->BranchName ?: $b->Address }}"
+                                    data-rating="{{ $b->ReviewRating ?? 5 }}"
+                                    data-comment="{{ $b->ReviewComment ?? '' }}"
+                                >
+                                    {{ $b->ReviewRating ? '★ Sửa đánh giá (' . $b->ReviewRating . '/5)' : '★ Đánh giá phòng' }}
+                                </button>
+                            @endif
                             @if (in_array($b->BookingStatus, ['Pending', 'Confirmed'], true) && $b->PaymentStatus !== 'Paid' && !$b->CheckedInAt)
                                 <form method="post" action="{{ route('bookings.cancel', ['booking' => $b->Id]) }}" onsubmit="return confirm('Bạn chắc chắn muốn huỷ đơn #{{ $b->Id }}?')">
                                     @csrf
@@ -188,4 +201,75 @@
         </section>
     </div>
 </main>
+
+<dialog id="auReviewDialog" style="width:min(480px,calc(100% - 28px));border:1px solid var(--line);border-radius:16px;padding:0;background:#fff;box-shadow:0 24px 64px rgba(17,47,40,0.22)">
+    <form method="post" id="auReviewForm" style="padding:24px;display:grid;gap:14px">
+        @csrf
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+            <div>
+                <p class="au-kicker" style="margin-bottom:4px">Chia sẻ trải nghiệm</p>
+                <h2 style="margin:0;color:var(--forest);font-family:var(--font-display);font-size:1.45rem" id="auReviewTitle">Đánh giá phòng</h2>
+                <small id="auReviewRoom" style="color:var(--muted)"></small>
+            </div>
+            <button type="button" class="au-icon-btn" id="auReviewClose" aria-label="Đóng">×</button>
+        </div>
+
+        <div style="display:grid;gap:6px">
+            <label for="auReviewRating" style="font-size:0.82rem;font-weight:700;color:var(--ink)">Số sao</label>
+            <select id="auReviewRating" name="rating" class="au-field" required>
+                <option value="5">★★★★★ — Tuyệt vời (5/5)</option>
+                <option value="4">★★★★☆ — Rất tốt (4/5)</option>
+                <option value="3">★★★☆☆ — Hài lòng (3/5)</option>
+                <option value="2">★★☆☆☆ — Cần cải thiện (2/5)</option>
+                <option value="1">★☆☆☆☆ — Không hài lòng (1/5)</option>
+            </select>
+        </div>
+
+        <div style="display:grid;gap:6px">
+            <label for="auReviewComment" style="font-size:0.82rem;font-weight:700;color:var(--ink)">Nhận xét của bạn</label>
+            <textarea id="auReviewComment" name="comment" rows="4" maxlength="2000" class="au-field" placeholder="Chia sẻ cảm nhận về phòng, vệ sinh và dịch vụ..." required style="min-height:110px;padding:12px;resize:vertical"></textarea>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px">
+            <button type="button" class="au-btn au-btn--outline" id="auReviewCancel">Huỷ</button>
+            <button type="submit" class="au-btn au-btn--primary" id="auReviewSubmit">Lưu đánh giá</button>
+        </div>
+    </form>
+</dialog>
+
+@push('scripts')
+<script>
+(() => {
+    const dialog = document.getElementById('auReviewDialog');
+    const form = document.getElementById('auReviewForm');
+    const roomEl = document.getElementById('auReviewRoom');
+    const titleEl = document.getElementById('auReviewTitle');
+    const ratingEl = document.getElementById('auReviewRating');
+    const commentEl = document.getElementById('auReviewComment');
+    const submitBtn = document.getElementById('auReviewSubmit');
+    const baseUrl = @json(url('/my-bookings'));
+
+    document.querySelectorAll('[data-review-open]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = btn.dataset.bookingId;
+            form.action = `${baseUrl}/${id}/review`;
+            titleEl.textContent = `Đánh giá đơn #${id}`;
+            roomEl.textContent = btn.dataset.roomLabel || '';
+            ratingEl.value = btn.dataset.rating || '5';
+            commentEl.value = btn.dataset.comment || '';
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Lưu đánh giá'; }
+            dialog?.showModal();
+        });
+    });
+
+    const close = () => dialog?.close();
+    document.getElementById('auReviewClose')?.addEventListener('click', close);
+    document.getElementById('auReviewCancel')?.addEventListener('click', close);
+    dialog?.addEventListener('click', (e) => { if (e.target === dialog) close(); });
+    form?.addEventListener('submit', () => {
+        if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Đang lưu…'; }
+    });
+})();
+</script>
+@endpush
 @endsection

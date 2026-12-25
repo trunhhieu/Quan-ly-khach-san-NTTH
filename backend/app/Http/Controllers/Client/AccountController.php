@@ -32,6 +32,8 @@ class AccountController extends Controller
             ->join('rooms as r', 'r.Id', '=', 'b.RoomId')
             ->leftJoin('branches as br', 'br.Address', '=', 'r.Address')
             ->leftJoin('staff_booking_operations as o', 'o.BookingId', '=', 'b.Id')
+            ->leftJoin('booking_review_links as rl', 'rl.BookingId', '=', 'b.Id')
+            ->leftJoin('reviews as rv', 'rv.Id', '=', 'rl.ReviewId')
             ->where('b.UserId', $userId)
             ->orderByDesc('b.BookedAt')
             ->orderByDesc('b.Id')
@@ -41,9 +43,18 @@ class AccountController extends Controller
                 'b.PaymentStatus', 'b.TotalAmount',
                 'r.RoomNumber', 'r.RoomTier', 'r.RoomType', 'r.Address',
                 'br.BranchName',
-                'o.CheckedInAt', 'o.CheckedOutAt',
+                'o.ConfirmedBy', 'o.ConfirmedAt',
+                'o.CheckedInBy', 'o.CheckedInAt',
+                'o.CheckedOutBy', 'o.CheckedOutAt',
+                'o.PaymentConfirmedBy', 'o.PaymentConfirmedAt',
+                'rv.Rating as ReviewRating', 'rv.Comment as ReviewComment',
             ])
             ->get();
+
+        require_once base_path('app/Legacy/Services/BookingReviewService.php');
+        foreach ($bookings as $item) {
+            $item->CanReview = \BookingReviewService::eligible((array) $item);
+        }
 
         // Inline Lookup panel data when tab === 'lookup'
         $lookupCode = trim((string) $request->query('code', ''));
@@ -122,6 +133,31 @@ class AccountController extends Controller
             'vietQrUrl' => $vietQrUrl,
             'bankInfo' => app(\App\Services\VietQrService::class)->bankInfo(),
         ]);
+    }
+
+    public function saveReview(Request $request, int $booking): RedirectResponse
+    {
+        $userId = $this->currentUserId();
+        if (!$userId) {
+            return redirect()->route('login');
+        }
+
+        require_once base_path('app/Legacy/Services/BookingReviewService.php');
+
+        try {
+            /** @var PDO $pdo */
+            $pdo = DB::connection()->getPdo();
+            \BookingReviewService::ensureSchema($pdo);
+            (new \BookingReviewService($pdo))->save(
+                $userId,
+                $booking,
+                $request->input('rating'),
+                $request->input('comment'),
+            );
+            return redirect()->route('bookings.index')->with('status', 'Đã lưu đánh giá của bạn cho đơn #' . $booking . '. Cảm ơn bạn!');
+        } catch (\DomainException $error) {
+            return redirect()->route('bookings.index')->withErrors([$error->getMessage()]);
+        }
     }
 
     public function cancelBooking(int $booking): RedirectResponse
