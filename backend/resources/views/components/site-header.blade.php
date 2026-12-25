@@ -18,14 +18,14 @@
             <a href="{{ route('rooms.index') }}" class="{{ request()->routeIs('rooms.*', 'pages.rooms') ? 'is-active' : '' }}">Đặt phòng</a>
             <a href="{{ route('home') }}#offers">Ưu đãi</a>
             <a href="{{ route('services') }}" class="{{ request()->routeIs('services', 'pages.services') ? 'is-active' : '' }}">Dịch vụ</a>
-            @if (session()->has('user_id') || session()->has('employee_id'))
+            @if (session()->has('employee_id'))
                 <a href="{{ route('bookings.lookup') }}" class="{{ request()->routeIs('bookings.lookup*') ? 'is-active' : '' }}">Tra cứu đơn</a>
             @endif
         </nav>
 
         <div class="au-header-actions">
             <a href="{{ route('bookings.index') }}" class="au-icon-btn" aria-label="Lịch sử đặt phòng" title="Lịch sử đặt phòng">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.9a5 5 0 0 0-7 0L12 7.7l-1.8-1.8a5 5 0 0 0-7 7L12 21l8.8-8.1a5 5 0 0 0 0-7Z"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 10h18"/><path d="m9 15 2 2 4-4"/></svg>
             </a>
 
             @if (session()->has('user_id') || session()->has('employee_id'))
@@ -36,7 +36,9 @@
                     </button>
                     <div class="au-user-dropdown" id="auUserDropdown" hidden>
                         @if (session()->has('employee_id'))
-                            <a href="{{ route('admin.dashboard') }}">Quản trị hệ thống</a>
+                            @if (!empty($headerIsAdmin))
+                                <a href="{{ route('admin.dashboard') }}">Quản trị hệ thống</a>
+                            @endif
                             <a href="{{ route('staff.dashboard') }}">Không gian nhân viên</a>
                         @else
                             <a href="{{ route('profile.show') }}">Hồ sơ cá nhân</a>
@@ -69,7 +71,7 @@
         <a href="{{ route('rooms.index') }}">Đặt phòng</a>
         <a href="{{ route('home') }}#offers">Ưu đãi</a>
         <a href="{{ route('services') }}">Dịch vụ</a>
-        @if (session()->has('user_id') || session()->has('employee_id'))
+        @if (session()->has('employee_id'))
             <a href="{{ route('bookings.lookup') }}">Tra cứu đơn</a>
         @endif
         <a href="{{ route('policies') }}">Chính sách</a>

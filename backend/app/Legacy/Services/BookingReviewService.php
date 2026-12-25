@@ -30,7 +30,7 @@ class BookingReviewService
             $query->execute([$bookingId, $userId]);
             if (!$query->fetchColumn()) throw new DomainException('Không tìm thấy đơn đặt phòng của bạn.', 404);
         }
-        $query = $this->pdo->prepare('SELECT b.BookingStatus, b.PaymentStatus, r.RoomNumber, u.Username,
+        $query = $this->pdo->prepare('SELECT b.BookingStatus, b.PaymentStatus, r.RoomNumber, r.Address, u.Username,
             o.ConfirmedBy, o.ConfirmedAt, o.CheckedInBy, o.CheckedInAt, o.CheckedOutBy, o.CheckedOutAt,
             o.PaymentConfirmedBy, o.PaymentConfirmedAt
             FROM bookings b JOIN rooms r ON r.Id = b.RoomId JOIN users u ON u.Id = b.UserId
@@ -75,8 +75,8 @@ class BookingReviewService
                 // Clean a stale link if an administrator removed the public review separately.
                 $query = $this->pdo->prepare('DELETE FROM booking_review_links WHERE BookingId = ?');
                 $query->execute([$bookingId]);
-                $query = $this->pdo->prepare('INSERT INTO reviews (Username, RoomNumber, Rating, Comment, CreatedAt) VALUES (?, ?, ?, ?, NOW())');
-                $query->execute([$booking['Username'], $booking['RoomNumber'], $rating, $comment]);
+                $query = $this->pdo->prepare('INSERT INTO reviews (Username, RoomNumber, Address, Rating, Comment, CreatedAt) VALUES (?, ?, ?, ?, ?, NOW())');
+                $query->execute([$booking['Username'], $booking['RoomNumber'], $booking['Address'], $rating, $comment]);
                 $reviewId = (int) $this->pdo->lastInsertId();
                 $query = $this->pdo->prepare('INSERT INTO booking_review_links (BookingId, ReviewId) VALUES (?, ?)');
                 $query->execute([$bookingId, $reviewId]);

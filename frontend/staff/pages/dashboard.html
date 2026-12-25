@@ -4,12 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tổng quan | Nhân viên NTTH Hotel</title>
+    <title>Tổng quan | Nhân viên NTTH Stays</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/css/design-tokens.css?v=1">
     <link rel="stylesheet" href="../../assets/css/design-system.css?v=2">
-    <link rel="stylesheet" href="../../assets/staff/staff.css?v=2">
+    <link rel="stylesheet" href="../../assets/staff/staff.css?v=4">
 </head>
 <body>
 <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -45,7 +46,7 @@
             <a href="#reviews" data-view="reviews"><svg class="icon"><use href="#icon-star"></use></svg><span>Đánh giá</span></a>
             <a href="#notifications" data-view="notifications"><svg class="icon"><use href="#icon-bell"></use></svg><span>Thông báo</span></a>
         </nav>
-        <div class="sidebar-bottom"><div class="shift-card"><span class="online-dot"></span><div><strong>Chúc bạn một ca làm tốt!</strong><small>Mọi chi tiết tạo nên trải nghiệm.</small></div></div><a class="customer-link" href="../../client/pages/home.html"><svg class="icon"><use href="#icon-arrow"></use></svg> Về trang khách hàng</a><form action="../../../staff/logout.html" method="post"><input type="hidden" name="csrf_token" value=""><button type="submit" class="staff-logout">Đăng xuất</button></form></div>
+        <div class="sidebar-bottom"><div class="shift-card"><span class="online-dot"></span><div><strong>Chúc bạn một ca làm tốt!</strong><small>Mọi chi tiết tạo nên trải nghiệm.</small></div></div><a class="customer-link" href="../../../home.html"><svg class="icon"><use href="#icon-arrow"></use></svg> Về trang khách hàng</a><form action="../../../staff/logout.html" method="post"><input type="hidden" name="csrf_token" value=""><button type="submit" class="staff-logout">Đăng xuất</button></form></div>
     </aside>
     <div class="staff-main">
         <header class="staff-topbar">
@@ -68,6 +69,6 @@
 <div id="staffToast" class="staff-toast" role="status" aria-live="polite" hidden></div>
 <script id="staffData" type="application/json">{"today":"","serverNow":0,"employee":{"name":"Nhân viên","role":"Nhân viên","workAddress":"Cơ sở khách sạn","initials":"NV"},"rooms":[],"bookings":[],"services":[],"reviews":[],"loadError":""}</script>
 <script src="../../assets/js/app-paths.js"></script>
-<script src="../../assets/staff/staff.js"></script>
+<script src="../../assets/staff/staff.js?v=20261225-2"></script>
 </body>
 </html>

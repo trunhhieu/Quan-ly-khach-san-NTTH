@@ -13,7 +13,6 @@
     <div class="au-search-layout" style="margin-top:0">
         <nav class="au-filter-panel" aria-label="Menu tài khoản" style="display:grid;gap:8px">
             <a href="{{ route('bookings.index') }}" class="au-btn au-btn--outline" style="justify-content:flex-start">Lịch sử đặt phòng</a>
-            <a href="{{ route('bookings.lookup') }}" class="au-btn au-btn--outline" style="justify-content:flex-start">Tra cứu đơn</a>
             <a href="{{ route('profile.show') }}" class="au-btn au-btn--primary" style="justify-content:flex-start">Hồ sơ cá nhân</a>
             <a href="{{ route('profile.password') }}" class="au-btn au-btn--outline" style="justify-content:flex-start">Đổi mật khẩu</a>
         </nav>

@@ -13,7 +13,7 @@
                 <a href="{{ route('home') }}#destinations">Điểm đến</a>
                 <a href="{{ route('rooms.index') }}">Đặt phòng</a>
                 <a href="{{ route('services') }}">Dịch vụ</a>
-                @if (session()->has('user_id') || session()->has('employee_id'))
+                @if (session()->has('employee_id'))
                     <a href="{{ route('bookings.lookup') }}">Tra cứu đơn</a>
                 @endif
                 <a href="{{ route('policies') }}">Chính sách</a>

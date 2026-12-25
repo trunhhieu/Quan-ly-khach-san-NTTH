@@ -5,29 +5,29 @@
    ============================================================================ */
 
 :root {
-    /* 1. Brand & Accent Palette */
-    --ntth-navy: #1f3d34;
-    --ntth-navy-900: #1f3d34;
-    --ntth-navy-800: #162b25;
-    --ntth-navy-700: #2c5246;
-    --ntth-navy-soft: #2c5246;
-    --ntth-gold: #c86d51;
-    --ntth-gold-600: #a65339;
-    --ntth-gold-500: #c86d51;
-    --ntth-gold-400: #d8896f;
-    --ntth-gold-light: #f5e2da;
-    --ntth-gold-100: #f9ede8;
+    /* 1. Brand & Accent Palette (synced with Aurelia Stays tokens) */
+    --ntth-navy: #173f35;
+    --ntth-navy-900: #173f35;
+    --ntth-navy-800: #112f28;
+    --ntth-navy-700: #255649;
+    --ntth-navy-soft: #255649;
+    --ntth-gold: #c5a46d;
+    --ntth-gold-600: #78592e;
+    --ntth-gold-500: #c5a46d;
+    --ntth-gold-400: #ead0a5;
+    --ntth-gold-light: #f3dfbc;
+    --ntth-gold-100: #fbf7ef;
 
     /* 2. Neutrals & Surfaces */
-    --ntth-ivory: #f4f1ec;
-    --ntth-canvas: #f4f1ec;
+    --ntth-ivory: #f8f6f1;
+    --ntth-canvas: #f8f6f1;
     --ntth-surface: #ffffff;
-    --ntth-surface-subtle: #ece7de;
-    --ntth-border: #ded7cb;
-    --ntth-border-strong: #c8bfb0;
-    --ntth-ink: #1a2320;
-    --ntth-ink-secondary: #43524c;
-    --ntth-muted: #64736d;
+    --ntth-surface-subtle: #f2eee5;
+    --ntth-border: #e3dfd5;
+    --ntth-border-strong: #cfc8b8;
+    --ntth-ink: #222924;
+    --ntth-ink-secondary: #555e56;
+    --ntth-muted: #788078;
 
     /* 3. Semantic States */
     --ntth-success: #157347;

@@ -62,6 +62,28 @@
                 </div>
 
                 <fieldset class="au-filter-group">
+                    <legend>Khoảng giá / đêm</legend>
+                    <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--forest);font-weight:600;margin-bottom:6px">
+                        <span>Tối đa:</span>
+                        <span id="auMaxPriceLabel">{{ number_format($filters['max_price'] ?? 4000000, 0, ',', '.') }} ₫</span>
+                    </div>
+                    <input
+                        type="range"
+                        id="auMaxPriceRange"
+                        min="500000"
+                        max="4000000"
+                        step="100000"
+                        value="{{ $filters['max_price'] ?? 4000000 }}"
+                        class="au-range"
+                        aria-label="Giá tối đa mỗi đêm"
+                    >
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+                        <input type="number" name="min_price" min="0" step="100000" class="au-field" value="{{ $filters['min_price'] ?? '' }}" placeholder="Từ (₫)" style="min-height:38px;padding:6px 10px;font-size:0.84rem">
+                        <input type="number" id="auMaxPriceInput" name="max_price" min="0" step="100000" class="au-field" value="{{ $filters['max_price'] ?? '' }}" placeholder="Đến (₫)" style="min-height:38px;padding:6px 10px;font-size:0.84rem">
+                    </div>
+                </fieldset>
+
+                <fieldset class="au-filter-group">
                     <legend>Hạng phòng</legend>
                     <select name="tier" class="au-field">
                         <option value="">Tất cả hạng phòng</option>
@@ -156,3 +178,29 @@
     </div>
 </main>
 @endsection
+
+@push('scripts')
+<script>
+(() => {
+    const range = document.getElementById('auMaxPriceRange');
+    const input = document.getElementById('auMaxPriceInput');
+    const label = document.getElementById('auMaxPriceLabel');
+    if (!range || !input || !label) return;
+    const fmt = v => new Intl.NumberFormat('vi-VN').format(Number(v) || 0) + ' ₫';
+    range.addEventListener('input', () => {
+        input.value = range.value;
+        label.textContent = fmt(range.value);
+    });
+    input.addEventListener('input', () => {
+        const val = Number(input.value);
+        if (val > 0) {
+            range.value = Math.min(4000000, Math.max(500000, val));
+            label.textContent = fmt(val);
+        } else {
+            range.value = 4000000;
+            label.textContent = fmt(4000000);
+        }
+    });
+})();
+</script>
+@endpush

@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\StoreBookingRequest;
+use App\Services\RoomAvailabilityService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -14,57 +16,47 @@ class AdminDataController extends Controller
 {
     private const TIERS = ['Tiêu chuẩn', 'Cao cấp', 'Sang trọng', 'Thượng hạng'];
 
-    public function storeBooking(Request $request): JsonResponse
+    public function storeBooking(StoreBookingRequest $request, RoomAvailabilityService $availability): JsonResponse
     {
-        $data = $request->validate([
-            'room_id' => ['required', 'integer', 'exists:rooms,Id'],
-            'guest_name' => ['required', 'string', 'max:150'],
-            'contact_email' => ['nullable', 'email', 'max:254'],
-            'contact_phone' => ['nullable', 'string', 'max:32'],
-            'check_in' => ['required', 'date'],
-            'check_out' => ['required', 'date', 'after:check_in'],
-            'status' => ['required', Rule::in(['Pending', 'Confirmed', 'Cancelled'])],
-            'payment_status' => ['required', Rule::in(['Unpaid', 'Paid'])],
-        ]);
+        $data = $request->validated();
 
-        $room = DB::table('rooms')->where('Id', $data['room_id'])->first();
-        if (!$room || $room->Status !== 'Available') {
-            throw ValidationException::withMessages(['room_id' => 'Chỉ có thể tạo đặt phòng cho phòng đang trống.']);
-        }
         $checkIn = new \DateTimeImmutable($data['check_in']);
         $checkOut = new \DateTimeImmutable($data['check_out']);
         $nights = (int) $checkIn->diff($checkOut)->format('%a');
         if ($nights < 1) throw ValidationException::withMessages(['check_out' => 'Ngày trả phòng phải sau ngày nhận phòng.']);
 
-        $conflict = DB::table('bookings')->where('RoomId', $room->Id)
-            ->where('BookingStatus', '<>', 'Cancelled')
-            ->where('CheckInDate', '<', $data['check_out'])
-            ->where('CheckOutDate', '>', $data['check_in'])->exists();
-        if ($conflict && $data['status'] !== 'Cancelled') {
-            throw ValidationException::withMessages(['room_id' => 'Phòng đã có đặt phòng trong khoảng ngày này.']);
-        }
-
-        $price = DB::table('roomprices')->where('Address', $room->Address)->where('RoomTier', $room->RoomTier)->first();
-        if (!$price) throw ValidationException::withMessages(['room_id' => 'Phòng chưa có giá. Hãy thiết lập giá phòng trước.']);
-        $discount = max(0, min(100, (float) $price->DiscountPercent));
-        $total = round((float) $price->PricePerNight * (1 - $discount / 100) * $nights, 2);
-
         $email = $data['contact_email'] ?? null;
         $phone = $data['contact_phone'] ?? null;
         if (!$email && !$phone) throw ValidationException::withMessages(['contact_email' => 'Nhập email hoặc số điện thoại liên hệ.']);
 
-        $id = DB::table('bookings')->insertGetId([
-            'UserId' => null,
-            'ContactName' => trim($data['guest_name']),
-            'RoomId' => $room->Id,
-            'ContactEmail' => $email,
-            'ContactPhone' => $phone,
-            'CheckInDate' => $data['check_in'],
-            'CheckOutDate' => $data['check_out'],
-            'TotalAmount' => $total,
-            'BookingStatus' => $data['status'],
-            'PaymentStatus' => $data['payment_status'],
-        ]);
+        $id = DB::transaction(static function () use ($data, $nights, $email, $phone, $availability): int {
+            $room = DB::table('rooms')->where('Id', $data['room_id'])->lockForUpdate()->first();
+            if (!$room || $room->Status !== 'Available') {
+                throw ValidationException::withMessages(['room_id' => 'Chỉ có thể tạo đặt phòng cho phòng đang trống.']);
+            }
+
+            if ($availability->hasConflict((int) $room->Id, $data['check_in'], $data['check_out']) && $data['status'] !== 'Cancelled') {
+                throw ValidationException::withMessages(['room_id' => 'Phòng đã có đặt phòng trong khoảng ngày này.']);
+            }
+
+            $price = DB::table('roomprices')->where('Address', $room->Address)->where('RoomTier', $room->RoomTier)->first();
+            if (!$price) throw ValidationException::withMessages(['room_id' => 'Phòng chưa có giá. Hãy thiết lập giá phòng trước.']);
+            $discount = max(0, min(100, (float) $price->DiscountPercent));
+            $total = round((float) $price->PricePerNight * (1 - $discount / 100) * $nights, 2);
+
+            return (int) DB::table('bookings')->insertGetId([
+                'UserId' => null,
+                'ContactName' => trim($data['guest_name']),
+                'RoomId' => $room->Id,
+                'ContactEmail' => $email,
+                'ContactPhone' => $phone,
+                'CheckInDate' => $data['check_in'],
+                'CheckOutDate' => $data['check_out'],
+                'TotalAmount' => $total,
+                'BookingStatus' => $data['status'],
+                'PaymentStatus' => $data['payment_status'],
+            ]);
+        });
 
         return response()->json(['success' => true, 'id' => $id, 'message' => 'Đã thêm đặt phòng.'], 201);
     }

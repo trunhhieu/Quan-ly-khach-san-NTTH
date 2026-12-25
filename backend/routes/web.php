@@ -28,8 +28,8 @@ Route::get('/booking', [PageController::class, 'booking'])->name('booking.create
 Route::get('/my-bookings', [AccountController::class, 'myBookings'])->name('bookings.index');
 Route::post('/my-bookings/{booking}/cancel', [AccountController::class, 'cancelBooking'])->whereNumber('booking')->name('bookings.cancel');
 Route::get('/bookings/{booking}/invoice', InvoiceController::class)->whereNumber('booking')->name('bookings.invoice');
-Route::get('/lookup', BookingLookupController::class)->name('bookings.lookup');
-Route::get('/lookup.html', BookingLookupController::class)->name('bookings.lookup.html');
+Route::get('/lookup', BookingLookupController::class)->middleware('throttle:30,1')->name('bookings.lookup');
+Route::get('/lookup.html', BookingLookupController::class)->middleware('throttle:30,1')->name('bookings.lookup.html');
 Route::get('/login', [AuthPageController::class, 'login'])->name('login');
 Route::get('/login.html', [AuthPageController::class, 'login'])->name('login.html');
 Route::get('/register', [AuthPageController::class, 'register'])->name('register');
@@ -41,6 +41,7 @@ Route::post('/change-password', [AccountController::class, 'updatePassword'])->n
 Route::get('/services', [PageController::class, 'services'])->name('services');
 Route::get('/policies', [PageController::class, 'policies'])->name('policies');
 Route::get('/support', [PageController::class, 'support'])->name('support');
+Route::view('/design-system', 'client.design-system')->name('design-system');
 Route::post('/logout', LogoutController::class)->name('logout');
 // Keeps standalone frontend HTML copies usable while the live headers use POST.
 Route::get('/logout.html', LogoutController::class)->name('logout.html');

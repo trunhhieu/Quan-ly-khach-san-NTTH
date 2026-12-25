@@ -9,6 +9,13 @@
             menuBtn.setAttribute('aria-expanded', String(!expanded));
             mobileNav.hidden = expanded;
         });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !mobileNav.hidden) {
+                mobileNav.hidden = true;
+                menuBtn.setAttribute('aria-expanded', 'false');
+                menuBtn.focus();
+            }
+        });
     }
 
     // 2. Account dropdown toggle
@@ -78,5 +85,94 @@
             const btn = newsletterForm.querySelector('button[type="submit"]');
             if (btn) btn.disabled = true;
         });
+    }
+
+    // 6. Custom styled dropdowns for filter selects (keeps native <select> synced for form submit)
+    const customSelects = [];
+    document.querySelectorAll('.au-filter-panel select.au-field').forEach((native) => {
+        if (native.dataset.customized) return;
+        native.dataset.customized = '1';
+
+        const wrap = document.createElement('div');
+        wrap.className = 'au-select';
+        native.parentNode.insertBefore(wrap, native);
+        wrap.appendChild(native);
+        native.classList.add('au-select-native');
+        native.tabIndex = -1;
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'au-select-trigger';
+        trigger.setAttribute('aria-haspopup', 'listbox');
+        trigger.setAttribute('aria-expanded', 'false');
+
+        const labelSpan = document.createElement('span');
+        labelSpan.textContent = native.options[native.selectedIndex]?.text || '';
+        const chevron = document.createElement('span');
+        chevron.className = 'au-select-chevron';
+        chevron.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+        trigger.append(labelSpan, chevron);
+
+        const menu = document.createElement('ul');
+        menu.className = 'au-select-menu';
+        menu.setAttribute('role', 'listbox');
+
+        const close = () => {
+            wrap.classList.remove('is-open');
+            trigger.setAttribute('aria-expanded', 'false');
+        };
+
+        const renderOptions = () => {
+            menu.replaceChildren();
+            Array.from(native.options).forEach((opt) => {
+                const li = document.createElement('li');
+                li.setAttribute('role', 'none');
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'au-select-option';
+                btn.setAttribute('role', 'option');
+                btn.setAttribute('aria-selected', String(opt.selected));
+                const txt = document.createElement('span');
+                txt.textContent = opt.text;
+                const chk = document.createElement('span');
+                chk.className = 'au-select-check';
+                chk.textContent = '✓';
+                btn.append(txt, chk);
+                btn.addEventListener('click', () => {
+                    native.value = opt.value;
+                    native.dispatchEvent(new Event('change', { bubbles: true }));
+                    labelSpan.textContent = opt.text;
+                    renderOptions();
+                    close();
+                    trigger.focus();
+                });
+                li.appendChild(btn);
+                menu.appendChild(li);
+            });
+        };
+
+        renderOptions();
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const willOpen = !wrap.classList.contains('is-open');
+            customSelects.forEach((c) => c.close());
+            if (willOpen) {
+                wrap.classList.add('is-open');
+                trigger.setAttribute('aria-expanded', 'true');
+            }
+        });
+        wrap.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                close();
+                trigger.focus();
+            }
+        });
+
+        wrap.append(trigger, menu);
+        customSelects.push({ close });
+    });
+
+    if (customSelects.length) {
+        document.addEventListener('click', () => customSelects.forEach((c) => c.close()));
     }
 })();

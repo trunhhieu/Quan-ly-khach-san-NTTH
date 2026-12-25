@@ -37,8 +37,8 @@ class StaffHotelService
                 ORDER BY i.SortOrder, i.Id LIMIT 1) AS PrimaryImage
             FROM rooms r LEFT JOIN roomprices p ON p.Address = r.Address AND p.RoomTier = r.RoomTier
             LEFT JOIN staff_room_operations o ON o.RoomId = r.Id
-            WHERE TRIM(r.Address) = ? ORDER BY r.RoomNumber, r.Id");
-        $query->execute([$address]);
+            ORDER BY r.Address, r.RoomNumber, r.Id");
+        $query->execute();
         $rooms = [];
         foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $row) {
             $discount = max(0, min(100, (float) ($row['DiscountPercent'] ?? 0)));
@@ -60,8 +60,8 @@ class StaffHotelService
             UNIX_TIMESTAMP(DATE_ADD(b.BookedAt, INTERVAL 1 HOUR)) AS ExpiresAt
             FROM bookings b JOIN rooms r ON r.Id = b.RoomId LEFT JOIN users u ON u.Id = b.UserId
             LEFT JOIN staff_booking_operations o ON o.BookingId = b.Id
-            WHERE TRIM(r.Address) = ? ORDER BY b.BookedAt DESC, b.Id DESC');
-        $query->execute([$address]);
+            ORDER BY b.BookedAt DESC, b.Id DESC');
+        $query->execute();
         $bookings = [];
         foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $row) {
             $status = $row['BookingStatus'];
@@ -75,13 +75,25 @@ class StaffHotelService
                 'total' => (float) ($row['TotalAmount'] ?? 0), 'expires' => $status === 'Pending' ? (int) $row['ExpiresAt'] : null,
                 'services' => [],
             ];
-            if ($status === 'InHouse' && isset($rooms[(int) $row['RoomId']])) {
-                $rooms[(int) $row['RoomId']]['status'] = 'occupied';
+            $roomId = (int) $row['RoomId'];
+            if (isset($rooms[$roomId])) {
+                if ($status === 'InHouse') {
+                    $rooms[$roomId]['status'] = 'occupied';
+                } elseif (
+                    $rooms[$roomId]['status'] === 'available'
+                    && $row['CheckOutDate'] > $this->today()
+                    && (
+                        $status === 'Confirmed'
+                        || ($status === 'Pending' && ($row['PaymentStatus'] === 'Paid' || (int) $row['ExpiresAt'] > time()))
+                    )
+                ) {
+                    $rooms[$roomId]['status'] = 'reserved';
+                }
             }
         }
         $query = $this->pdo->prepare('SELECT bs.BookingId, bs.ServiceName FROM bookingservices bs
-            JOIN bookings b ON b.Id = bs.BookingId JOIN rooms r ON r.Id = b.RoomId WHERE TRIM(r.Address) = ? ORDER BY bs.BookingId');
-        $query->execute([$address]);
+            JOIN bookings b ON b.Id = bs.BookingId JOIN rooms r ON r.Id = b.RoomId ORDER BY bs.BookingId');
+        $query->execute();
         $servicesByBooking = [];
         foreach ($query->fetchAll(PDO::FETCH_ASSOC) as $row) $servicesByBooking[(int) $row['BookingId']][] = $row['ServiceName'];
         foreach ($bookings as &$booking) $booking['services'] = $servicesByBooking[$booking['id']] ?? [];
@@ -90,16 +102,17 @@ class StaffHotelService
         $services = array_map(static fn($s) => ['id' => (int) $s['Id'], 'name' => $s['ServiceName'], 'price' => (float) $s['Price']], $services);
         $query = $this->pdo->prepare("SELECT v.RoomNumber, COALESCE(NULLIF(TRIM(u.DisplayName), ''), v.Username) AS DisplayName,
             v.Rating, v.Comment, v.CreatedAt
-            FROM reviews v JOIN rooms r ON r.RoomNumber = v.RoomNumber AND r.Address = v.Address
-            LEFT JOIN users u ON u.Username = v.Username
-            WHERE TRIM(r.Address) = ? ORDER BY v.CreatedAt DESC, v.Id DESC");
-        $query->execute([$address]);
+            FROM reviews v LEFT JOIN users u ON u.Username = v.Username
+            ORDER BY v.CreatedAt DESC, v.Id DESC");
+        $query->execute();
         $reviews = array_map(static fn($r) => [
             'room' => (string) $r['RoomNumber'], 'name' => $r['DisplayName'], 'rating' => max(1, min(5, (int) $r['Rating'])),
             'comment' => (string) $r['Comment'], 'date' => substr($r['CreatedAt'], 0, 10),
         ], $query->fetchAll(PDO::FETCH_ASSOC));
+        $identity = Employee::publicIdentity($employee);
+        $identity['workAddress'] = 'Tất cả cơ sở (5 chi nhánh)';
         return ['today' => $this->today(), 'minimumCheckIn' => BookingAvailability::earliestCheckIn(), 'serverNow' => (int) (microtime(true) * 1000),
-            'employee' => Employee::publicIdentity($employee), 'rooms' => array_values($rooms), 'bookings' => $bookings,
+            'employee' => $identity, 'rooms' => array_values($rooms), 'bookings' => $bookings,
             'services' => $services, 'reviews' => $reviews];
     }
 
@@ -107,10 +120,10 @@ class StaffHotelService
     {
         $query = $this->pdo->prepare('SELECT r.*, p.PricePerNight, p.DiscountPercent FROM rooms r
             LEFT JOIN roomprices p ON p.Address = r.Address AND p.RoomTier = r.RoomTier
-            WHERE r.Id = ? AND TRIM(r.Address) = ? FOR UPDATE');
-        $query->execute([$id, $address]);
+            WHERE r.Id = ? FOR UPDATE');
+        $query->execute([$id]);
         $room = $query->fetch(PDO::FETCH_ASSOC);
-        if (!$room) throw new DomainException('Phòng không thuộc cơ sở làm việc của bạn.', 403);
+        if (!$room) throw new DomainException('Không tìm thấy phòng.', 404);
         return $room;
     }
 
@@ -288,7 +301,7 @@ class StaffHotelService
             if (!$guestCount) {
                 throw new DomainException('Số khách sử dụng dịch vụ vượt sức chứa phòng hoặc không hợp lệ.', 422);
             }
-            $services = ServicePricing::forAddress($this->pdo, $address, $serviceIds, true);
+            $services = ServicePricing::forAddress($this->pdo, (string) $room['Address'], $serviceIds, true);
             if (count($services) !== count($serviceIds)) {
                 throw new DomainException('Một dịch vụ không còn tồn tại. Vui lòng tải lại trang và chọn lại.', 422);
             }

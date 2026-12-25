@@ -70,3 +70,158 @@
     object-fit: cover;
     border-radius: 12px;
 }
+
+
+/* ============================================================================
+ * NTTH STAYS — Staff Portal Aurelia Stays Unified Theme
+ * Palette: Forest #173f35 · Ivory #f8f6f1 · Gold #c5a46d · Ink #222924
+ * Typography: Playfair Display (display/brand) + Be Vietnam Pro (UI/body)
+ * ============================================================================ */
+:root {
+    --nav: #173f35;
+    --nav-hover: #255649;
+    --nav-muted: rgba(234, 208, 165, 0.72);
+    --ink: #222924;
+    --muted: #555e56;
+    --line: #e3dfd5;
+    --paper: #ffffff;
+    --background: #f8f6f1;
+    --gold: #c5a46d;
+    --gold-soft: #ead0a5;
+    --gold-ink: #78592e;
+    --green: #1e6b52;
+    --red: #9e3d35;
+}
+
+body {
+    background: var(--background);
+    color: var(--ink);
+    font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+:where(a, button, input, select):focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+}
+
+.staff-sidebar {
+    background: linear-gradient(180deg, #173f35 0%, #12332b 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.brand {
+    font-family: "Playfair Display", Georgia, serif;
+    letter-spacing: 0.12em;
+}
+
+.brand-mark {
+    border-color: var(--gold);
+    border-radius: 6px;
+    background: rgba(197, 164, 109, 0.12);
+    color: var(--gold-soft);
+    font-family: "Playfair Display", Georgia, serif;
+}
+
+.staff-navigation a.is-active {
+    background: rgba(197, 164, 109, 0.17);
+    color: var(--gold-soft);
+    box-shadow: inset 3px 0 var(--gold);
+}
+
+.nav-count {
+    background: var(--gold);
+    color: #173f35;
+}
+
+.staff-topbar {
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+    color: var(--gold-ink);
+}
+
+.workspace-heading h1,
+.drawer-header h2,
+.dialog-header h2,
+.panel-header h2 {
+    color: var(--nav);
+    font-family: "Playfair Display", Georgia, serif;
+}
+
+.button-primary,
+.filter-tab.is-active {
+    background: var(--nav);
+    border-color: var(--nav);
+    color: #fff;
+}
+
+.button-primary:hover,
+.filter-tab.is-active:hover {
+    background: var(--nav-hover);
+    border-color: var(--nav-hover);
+    filter: none;
+}
+
+.button-gold {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #173f35;
+}
+
+.global-search {
+    background: #fbfaf7;
+    border-color: var(--line);
+}
+
+.global-search:focus-within {
+    background: #fff;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(197, 164, 109, 0.16);
+}
+
+.stat-card,
+.panel {
+    border-color: var(--line);
+    box-shadow: 0 2px 10px rgba(23, 63, 53, 0.04);
+}
+
+.stat-number {
+    color: var(--nav);
+    font-variant-numeric: tabular-nums;
+}
+
+.avatar-circle {
+    background: #f2eee5;
+    border: 1px solid rgba(197, 164, 109, 0.45);
+    color: var(--gold-ink);
+}
+
+th {
+    background: #f2eee5;
+    color: var(--muted);
+    border-bottom-color: var(--line);
+}
+
+.staff-toast {
+    background: var(--nav);
+    border: 1px solid rgba(197, 164, 109, 0.35);
+}
+
+.tip-card {
+    background: #fbf7ef;
+    border: 1px solid rgba(197, 164, 109, 0.35);
+    color: var(--muted);
+}
+
+.tip-card strong {
+    color: var(--gold-ink);
+}
+
+/* Derived room status for active Confirmed / held Pending bookings */
+.state-reserved {
+    --state-color: #8c6223;
+    --state-border: #ebd2a2;
+    --state-bg: #faf2e2;
+}
