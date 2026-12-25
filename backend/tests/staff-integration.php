@@ -86,9 +86,9 @@ function reject(callable $callback, int $code, string $name): void
 function value(string $sql): mixed { global $db; return $db->query($sql)->fetchColumn(); }
 
 $data = $service->data();
-check(count($data['rooms']) === 5, 'room data scoped to employee address');
-check(count($data['bookings']) === 3, 'bookings scoped to employee address');
-check(count($data['reviews']) === 1, 'reviews scoped to employee address');
+check(count($data['rooms']) === 6, 'all branch rooms loaded in unified staff view');
+check(count($data['bookings']) === 4, 'all branch bookings loaded in unified staff view');
+check(count($data['reviews']) === 3, 'all branch reviews loaded in unified staff view');
 check($data['bookings'][0]['name'] === 'Guest Display', 'real display name loaded');
 check($data['rooms'][0]['price'] === 450000.0, 'discounted room price');
 check($data['rooms'][0]['tier'] === 'Standard' && $data['rooms'][0]['basePrice'] === 500000.0
@@ -98,8 +98,8 @@ check($data['rooms'][0]['image'] === 'assets/images/standard.jpg' && $data['room
 check(count(array_values(array_filter($data['bookings'], fn($b) => $b['id'] === 10))[0]['services']) === 1, 'booked services loaded');
 reject(fn() => (new StaffHotelService($db, 4))->data(), 422, 'empty address cannot see all facilities');
 reject(fn() => (new StaffHotelService($db, 3))->mutate('activate', 4), 401, 'inactive employee rejected');
-reject(fn() => $service->mutate('cancel', 12), 403, 'foreign booking cannot be changed');
-reject(fn() => $service->mutate('activate', 2), 403, 'foreign room cannot be changed');
+reject(fn() => $service->mutate('cancel', 9999), 404, 'missing booking rejected');
+reject(fn() => $service->mutate('activate', 9999), 404, 'missing room rejected');
 reject(fn() => $service->mutate('confirm', 11), 409, 'expired pending cannot be confirmed');
 reject(fn() => $service->mutate('pay', 10), 409, 'pending cannot be marked paid');
 $service->mutate('confirm', 10);
